@@ -67,7 +67,7 @@ Depende de las horas, el tamaño del grupo, la modalidad y los servicios incluid
 
 ### ¿Cómo calcular el presupuesto de capacitación en inglés de un equipo?
 
-Multiplique las horas de instrucción del programa por la tarifa por hora y sume evaluaciones, materiales y reportes si se cobran aparte. Después, defina cuántos grupos necesita según el nivel y las tareas de cada área, y confirme con el proveedor cómo se cobra cada grupo y qué ocurre si una sesión se cancela.
+Multiplique las horas de instrucción por la tarifa por hora y sume evaluaciones, materiales y reportes si se cobran aparte. Después, defina cuántos grupos necesita según el nivel de cada persona, que puede conocer con un [diagnóstico de nivel para equipos](https://s-peak.com/diagnostico/), y confirme cómo se cobra cada grupo y qué ocurre si una sesión se cancela.
 
 ### ¿Conviene presupuestar todo el programa de una vez o por etapas?
 
