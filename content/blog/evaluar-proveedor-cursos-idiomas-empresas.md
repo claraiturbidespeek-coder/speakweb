@@ -7,8 +7,8 @@ excerpt: "Diez preguntas para comparar propuestas de capacitación en idiomas: q
 category: "Selección de proveedor"
 categorySlug: "seleccion-de-proveedor"
 tags: []
-featuredImage: "/images/blog/evaluar-proveedor-cursos-idiomas-empresas-portada.webp"
-featuredImageAlt: "Mujer con auriculares gesticula frente a una laptop en un escritorio, con un globo terráqueo y una pizarra al fondo."
+featuredImage: "/images/blog/portada-evaluar-proveedor-cursos-idiomas-empresas.webp"
+featuredImageAlt: "Ilustración isométrica de una balanza, una lupa, una hoja de calificación y globos de diálogo."
 seoTitle: "Cómo evaluar a un proveedor de capacitación en idiomas | %%sitename%%"
 seoDescription: "Cómo evaluar a un proveedor de capacitación en idiomas: 10 preguntas para RH, con señales de alerta para comparar propuestas. Contacte a un asesor."
 focusKeyword: "cómo evaluar a un proveedor de capacitación en idiomas"

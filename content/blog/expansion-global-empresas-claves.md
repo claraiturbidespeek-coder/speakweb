@@ -7,8 +7,8 @@ excerpt: "Cuatro claves para sostener la expansión internacional con idiomas: c
 category: "Nearshoring y expansión"
 categorySlug: "nearshoring-y-expansion"
 tags: []
-featuredImage: "/images/blog/expansion-global-empresas-claves-portada.webp"
-featuredImageAlt: "Una ejecutiva con una tableta estrecha la mano de una persona mientras dos hombres sonríen a su lado en una oficina luminosa."
+featuredImage: "/images/blog/portada-expansion-global-empresas-claves.webp"
+featuredImageAlt: "Ilustración isométrica de un globo terráqueo, una maleta, un avión de papel y globos de diálogo."
 seoTitle: "Estrategia de expansión global: 4 claves con idiomas | %%sitename%%"
 seoDescription: "Descubra 4 claves para una estrategia de expansión global con idiomas: cultura, estrategia, equipos y mejora continua. Contacte a un asesor."
 focusKeyword: "estrategia de expansión global"

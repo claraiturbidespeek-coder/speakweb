@@ -7,8 +7,8 @@ excerpt: "Cinco errores de comunicación que suelen aparecer en el primer año d
 category: "Nearshoring y expansión"
 categorySlug: "nearshoring-y-expansion"
 tags: []
-featuredImage: "/images/blog/errores-comunicacion-nearshoring-en-mexico-portada.webp"
-featuredImageAlt: "Dos manos sostienen una tableta con un mapamundi y una señala con bolígrafo; en la mesa hay un mapa impreso y una laptop."
+featuredImage: "/images/blog/portada-errores-comunicacion-nearshoring-en-mexico.webp"
+featuredImageAlt: "Ilustración isométrica de dos laptops unidas por una línea punteada, con un globo de diálogo roto y una señal de advertencia."
 seoTitle: "Nearshoring en México: 5 errores de comunicación | %%sitename%%"
 seoDescription: "Conozca los 5 errores de comunicación más comunes en el primer año de nearshoring en México y cómo evitarlos. Contacte a un asesor."
 focusKeyword: "Nearshoring en México"

@@ -7,8 +7,8 @@ excerpt: "Datos de exportaciones e inversión extranjera en México y un método
 category: "Diagnóstico de necesidades"
 categorySlug: "diagnostico-de-necesidades"
 tags: []
-featuredImage: "/images/blog/mejores-idiomas-para-empresas-portada.webp"
-featuredImageAlt: "Una mujer con saco gris y lentes habla por teléfono frente a un mapamundi físico y político."
+featuredImage: "/images/blog/portada-mejores-idiomas-para-empresas.webp"
+featuredImageAlt: "Ilustración isométrica de un globo terráqueo con gráficas de barras, una lupa y globos de diálogo de colores."
 seoTitle: "Idiomas para empresas: cómo elegir además del inglés | %%sitename%%"
 seoDescription: "Descubra qué idiomas necesita su empresa además del inglés, con datos de exportaciones e inversión en México y un método de tres pasos para decidir."
 focusKeyword: "idiomas para empresas"

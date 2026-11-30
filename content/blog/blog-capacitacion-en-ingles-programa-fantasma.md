@@ -7,8 +7,8 @@ excerpt: "Seis causas por las que un programa de capacitación en inglés termin
 category: "Resultados y ROI"
 categorySlug: "resultados-y-roi"
 tags: []
-featuredImage: "/images/blog/blog-capacitacion-en-ingles-programa-fantasma-portada.webp"
-featuredImageAlt: "Una mujer de pie observa a un grupo que escribe en hojas, sentado a una mesa con una bandera del Reino Unido."
+featuredImage: "/images/blog/portada-blog-capacitacion-en-ingles-programa-fantasma.webp"
+featuredImageAlt: "Ilustración isométrica de una silla de oficina vacía junto a una gráfica con flecha descendente y libros apilados."
 seoTitle: "Por qué fracasan los programas de inglés en las empresas | %%sitename%%"
 seoDescription: "Conozca las seis causas por las que los programas de capacitación en inglés se vacían y las señales para detectarlas y corregirlas a tiempo."
 focusKeyword: "Capacitación en inglés"

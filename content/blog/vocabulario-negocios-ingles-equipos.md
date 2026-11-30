@@ -7,8 +7,8 @@ excerpt: "Términos por área, 20 palabras clave, frases para llamadas y errores
 category: "Implementación del programa"
 categorySlug: "implementacion-del-programa"
 tags: []
-featuredImage: "/images/blog/vocabulario-negocios-ingles-equipos-portada.webp"
-featuredImageAlt: "Dos personas de traje se dan la mano en una oficina luminosa."
+featuredImage: "/images/blog/portada-vocabulario-negocios-ingles-equipos.webp"
+featuredImageAlt: "Ilustración isométrica de un libro abierto con un lápiz, tarjetas de estudio y dos globos de diálogo."
 seoTitle: "Vocabulario de negocios en inglés: términos y frases | %%sitename%%"
 seoDescription: "Guía de vocabulario de negocios en inglés para equipos: términos por área, 20 palabras clave, frases para llamadas y errores de traducción que evitar."
 focusKeyword: "vocabulario de negocios en inglés"

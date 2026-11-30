@@ -7,8 +7,8 @@ excerpt: "El liderazgo global exige comunicación impecable. Conozca las situaci
 category: "Diagnóstico de necesidades"
 categorySlug: "diagnostico-de-necesidades"
 tags: []
-featuredImage: "/images/blog/evaluacion-de-ingles-ejecutivos-portada.webp"
-featuredImageAlt: "Un hombre de saco gris sostiene cuadernos ante cuatro personas sentadas frente a computadoras, con un mapamundi al fondo."
+featuredImage: "/images/blog/portada-evaluacion-de-ingles-ejecutivos.webp"
+featuredImageAlt: "Ilustración isométrica de un portafolios, una laptop, una hoja de evaluación y un cronómetro."
 seoTitle: "Evaluación de inglés para ejecutivos: 6 situaciones | %%sitename%%"
 seoDescription: "¿Su equipo directivo realmente domina el idioma? Conozca las 6 situaciones críticas y por qué una evaluación de inglés protege su negocio."
 focusKeyword: "evaluación de inglés"
