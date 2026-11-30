@@ -71,6 +71,6 @@ En S-Peak, entendemos la velocidad a la que se mueve la alta dirección en Méxi
 
 ### Transforme el tiempo de sus líderes en un activo global.
 
-Permítanos diseñar una solución formativa que su equipo de dirección sí pueda completar. Póngase en [contacto con nuestros asesores](#contacto) hoy mismo y solicite una propuesta a la medida de los objetivos y tiempos de su organización.
+Permítanos diseñar una [capacitación de idiomas para directivos y gerencia](https://s-peak.com/equipo/directivos/) que su equipo de dirección sí pueda completar. Póngase en [contacto con nuestros asesores](#contacto) hoy mismo y solicite una propuesta a la medida de los objetivos y tiempos de su organización.
 
 Descubra las mejores prácticas en liderazgo multilingüe, capital humano de alto rendimiento y tendencias de nearshoring en México. Síganos en nuestra comunidad de [LinkedIn](https://mx.linkedin.com/company/s-peak).
