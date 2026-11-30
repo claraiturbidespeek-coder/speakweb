@@ -95,6 +95,6 @@ Vincúlela con los objetivos del negocio y mídala, en lugar de ofrecerla como u
 
 ## ¿Cómo prevenir estos errores desde el primer año?
 
-Un programa diseñado por puesto, con avance medible y reportes para Recursos Humanos, permite corregir cada uno de estos errores con evidencia. Si desea revisar qué necesita cada área de su operación, [póngase en contacto con un asesor](#contacto).
+Un programa diseñado por puesto, con avance medible y reportes para Recursos Humanos, como la [capacitación de idiomas para Operaciones y Logística](https://s-peak.com/equipo/operaciones-y-logistica/) o para [Tecnología e Ingeniería](https://s-peak.com/equipo/tecnologia-e-ingenieria/), permite corregir cada uno de estos errores con evidencia. Si desea revisar qué necesita cada área de su operación, [póngase en contacto con un asesor](#contacto).
 
 Y si desea seguir más contenido sobre capacitación y desarrollo de talento, puede encontrarnos en [LinkedIn](https://mx.linkedin.com/company/s-peak).
