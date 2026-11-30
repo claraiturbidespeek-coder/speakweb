@@ -233,6 +233,32 @@ const nextConfig: NextConfig = {
         destination: "/blog/",
         statusCode: 301,
       },
+      {
+        source: "/clases-de-idiomas-para-empresas",
+        destination: "/",
+        statusCode: 301,
+      },
+      {
+        source: "/cursos-de-idiomas-para-empresas",
+        destination: "/",
+        statusCode: 301,
+      },
+      {
+        source: "/clases-de-idiomas-para-ejecutivos",
+        destination: "/equipo/directivos/",
+        statusCode: 301,
+      },
+      {
+        source: "/aprende-ingles-rapido",
+        destination: "/idioma/ingles-para-empresas/",
+        statusCode: 301,
+      },
+      // Mismo destino que /convenios, su plural, unas líneas más arriba.
+      {
+        source: "/convenio",
+        destination: "/",
+        statusCode: 301,
+      },
       /* Exámenes del WordPress viejo. El mapa vive en redirects-examenes.json:
          sumar un examen es sumar una línea ahí. Como las de arriba, aceptan la
          ruta con y sin slash y conservan la query, también hacia el dominio

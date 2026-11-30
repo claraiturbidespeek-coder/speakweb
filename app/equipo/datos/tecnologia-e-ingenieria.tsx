@@ -256,7 +256,7 @@ const datos: DatosEquipo = {
 
   faq: {
     titulo:
-      "Preguntas frecuentes sobre capacitación de idiomas para Tecnología e Ingeniería",
+      "Sus dudas sobre capacitación de idiomas para Tecnología e Ingeniería",
     texto: "Resolvemos las dudas más comunes antes de que tenga que buscarlas.",
     preguntas: [
       {

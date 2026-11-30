@@ -271,7 +271,7 @@ const datos: DatosEquipo = {
 
   faq: {
     titulo:
-      "Preguntas frecuentes sobre capacitación de idiomas para Directivos",
+      "Sus dudas sobre capacitación de idiomas para Directivos",
     texto: "Resolvemos las dudas más comunes antes de que tenga que buscarlas.",
     preguntas: [
       {

@@ -659,31 +659,6 @@
   color: var(--color-navy);
 }
 
-/* ---------- Franja de idiomas ---------- */
-
-/* La franja compartida reparte dos columnas, texto e idiomas. Aquí van en
-   una: el titular arriba y las etiquetas debajo, todo centrado, con un
-   hueco de titular a contenido y no el de columna a columna. */
-.franjaInner {
-  grid-template-columns: 1fr;
-  gap: 24px;
-}
-
-/* El titular, con el tamaño y el blanco de .sp-franja-texto h2, centrado y
-   repartido en líneas parejas si se parte (en celular, dos). */
-.franjaTitulo {
-  text-align: center;
-}
-
-.franjaTitulo h2 {
-  margin: 0;
-  text-wrap: balance;
-}
-
-.franjaInner :global(.sp-franja-idiomas) {
-  justify-content: center;
-}
-
 /* ---------- FAQ ---------- */
 
 .faqInner {

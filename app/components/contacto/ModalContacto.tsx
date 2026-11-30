@@ -81,14 +81,14 @@ const TEXTOS_COTIZACION = {
 const TEXTOS_DIAGNOSTICO = {
   titulo: "Solicite su diagnóstico sin costo",
   subtitulo:
-    "Le escribimos en menos de 24 horas hábiles para definir el idioma y enviarle el acceso al examen.",
+    "Le escribimos en menos de 24 horas hábiles para definir el idioma y enviarle los accesos para su equipo.",
   enviar: "Solicitar diagnóstico",
   exito:
-    "Recibimos su solicitud. Le escribimos en menos de 24 horas hábiles para enviarle el acceso al examen.",
-  preguntaContacto: "¿A quién le enviamos el acceso al examen?",
+    "Recibimos su solicitud. Le escribimos en menos de 24 horas hábiles para enviarle los accesos para su equipo.",
+  preguntaContacto: "¿A quién le enviamos los accesos para su equipo?",
   herramienta: "solicitar_diagnostico",
   descripcionHerramienta:
-    "Solicite un diagnóstico de nivel de idioma sin costo para el equipo de su empresa con S-Peak. Cada colaborador presenta un examen en línea; le escribimos en menos de 24 horas hábiles para definir el idioma y enviarle el acceso al examen. Una persona revisa y confirma el envío.",
+    "Solicite un diagnóstico de nivel de idioma sin costo para el equipo de su empresa con S-Peak. Cada colaborador presenta un examen en línea; le escribimos en menos de 24 horas hábiles para definir el idioma y enviarle los accesos para su equipo. Una persona revisa y confirma el envío.",
   nombreParametro: "Nombre y apellido de la persona que solicita el diagnóstico.",
 };
 

@@ -235,7 +235,7 @@ export default function Page() {
   <div className={styles.faqInner}>
     <div className={`${styles.faqLeft} reveal`}>
       <div className="sp-eyebrow">Preguntas frecuentes</div>
-      <h2>Preguntas frecuentes sobre cursos de español para extranjeros</h2>
+      <h2>Sus dudas sobre cursos de español para extranjeros</h2>
       <p>Hemos recopilado las dudas más comunes de nuestros clientes para brindarle claridad desde el primer momento.</p>
       <TarjetaDudas />
     </div>

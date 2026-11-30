@@ -336,7 +336,7 @@ const datos: DatosEquipo = {
 
   faq: {
     titulo:
-      "Preguntas frecuentes sobre capacitación de idiomas para Atención a Clientes",
+      "Sus dudas sobre capacitación de idiomas para Atención a Clientes",
     texto: "Resolvemos las dudas más comunes antes de que tenga que buscarlas.",
     preguntas: [
       {

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import AnimacionesEntrada from "@/app/components/AnimacionesEntrada";
 import BandaLogos from "@/app/components/BandaLogos";
 import BotonContacto from "@/app/components/contacto/BotonContacto";
-import CasosDeExito from "@/app/components/proyectos/CasosDeExito";
 import Icono from "@/app/components/Icono";
 import SelloSTPS from "@/app/components/SelloSTPS";
 import TarjetaDudas from "@/app/components/TarjetaDudas";
@@ -13,7 +12,7 @@ import TitularIdiomas from "./TitularIdiomas";
 /* /diagnostico/: el diagnóstico de nivel sin costo.
 
    Sigue el sistema visual de las landings de idioma —hero, secciones sp-*,
-   franja de idiomas, FAQ y CTA final— pero se renderiza en el servidor, como
+   FAQ y CTA final— pero se renderiza en el servidor, como
    las páginas de /equipo/: los únicos trozos de cliente son los botones de
    contacto, AnimacionesEntrada, el titular con el idioma que rota
    (TitularIdiomas) y la animación del hero (AnimacionDiagnostico).
@@ -108,21 +107,10 @@ const RECIBE = [
 
 const PASOS = [
   "Platicamos con usted y definimos en qué idioma evaluar a su equipo.",
-  "Damos de alta a su empresa y creamos su acceso al examen, en el idioma acordado.",
+  "Damos de alta a su empresa y creamos los accesos al examen para su equipo, en el idioma acordado.",
   "Le enviamos el enlace para que lo comparta con su equipo.",
   "Cada colaborador lo presenta en línea. Le toma de 5 minutos a una hora, según su nivel.",
   "En cuanto su equipo termine, agendamos con usted la junta de resultados: todo lo que se enlista en «Qué recibe».",
-];
-
-/* En el orden en que los nombra esta página, no en el de secciones.ts. Las
-   rutas son las de las seis landings, igual que en la franja de las demás. */
-const IDIOMAS = [
-  { nombre: "Inglés", ruta: "/idioma/ingles-para-empresas/" },
-  { nombre: "Francés", ruta: "/idioma/frances-para-empresas/" },
-  { nombre: "Español para extranjeros", ruta: "/idioma/espanol-para-empresas/" },
-  { nombre: "Italiano", ruta: "/idioma/italiano-para-empresas/" },
-  { nombre: "Portugués", ruta: "/idioma/portugues-para-empresas/" },
-  { nombre: "Alemán", ruta: "/idioma/aleman-para-empresas/" },
 ];
 
 /* Las respuestas son texto plano, así que el mismo texto sirve para el markup
@@ -131,11 +119,11 @@ const FAQ = [
   {
     pregunta: "¿Tiene costo?",
     respuesta:
-      "El examen escrito y la clase muestra, no. La evaluación oral se cotiza, y no tiene costo si contrata el programa.",
+      "El examen en línea y la clase muestra no tienen costo. La evaluación oral se cotiza, y no tiene costo si contrata el programa.",
   },
   {
     pregunta: "¿Hacer el diagnóstico me obliga a contratar?",
-    respuesta: "No. El examen escrito es sin costo, contrate o no.",
+    respuesta: "No. El examen en línea no tiene costo, contrate o no.",
   },
   {
     pregunta: "¿Cuánto tiempo le quita a mi equipo?",
@@ -259,11 +247,6 @@ export default function Diagnostico() {
           </div>
         </section>
 
-        {/* CASOS DE ÉXITO: la sección compartida con el resto del sitio
-            (CasosDeExito). Sus bloques entran con .reveal, que ya activa
-            AnimacionesEntrada. */}
-        <CasosDeExito />
-
         {/* CÓMO FUNCIONA */}
         <section className={`sp-seccion ${styles.pasosSeccion}`} id="como-funciona">
           <div className="sp-inner">
@@ -357,36 +340,19 @@ export default function Diagnostico() {
           </div>
         </section>
 
-        {/* FRANJA DE IDIOMAS — un titular centrado y las etiquetas debajo. No
-            usa FranjaIdiomas porque ese componente reparte titular y texto en
-            dos columnas, y esta página no lleva texto. El titular toma el
-            estilo de las demás franjas (.sp-franja-texto h2). */}
-        <section className="sp-franja" aria-labelledby="franja-idiomas-titulo">
-          <div className={`sp-franja-inner ${styles.franjaInner}`}>
-            <div className={`sp-franja-texto ${styles.franjaTitulo} reveal`}>
-              <h2 id="franja-idiomas-titulo">Capacitamos a su equipo en estos idiomas</h2>
-            </div>
-            <div className="sp-franja-idiomas reveal">
-              {IDIOMAS.map((i) => (
-                <a key={i.ruta} className="sp-pill" href={i.ruta}>
-                  {i.nombre}
-                </a>
-              ))}
-            </div>
-          </div>
-        </section>
-
         {/* FAQ */}
         <section className="sp-seccion" id="faq">
           <div className={styles.faqInner}>
             <div className={`${styles.faqLeft} reveal`}>
               <div className="sp-eyebrow">Preguntas frecuentes</div>
-              <h2>Preguntas frecuentes sobre el diagnóstico de nivel</h2>
+              <h2>Sus dudas sobre el diagnóstico de nivel</h2>
               <p>
-                Lo que nos preguntan las áreas de Recursos Humanos antes de solicitar el
-                diagnóstico.
+                Lo que nos preguntan las áreas de Recursos Humanos antes de solicitarlo.
               </p>
-              <TarjetaDudas />
+              <TarjetaDudas
+                texto="Un asesor se las resuelve y agenda con usted su diagnóstico sin costo."
+                boton={CTA}
+              />
             </div>
             <div className="sp-faq-lista reveal">
               {FAQ.map((f, i) => (
