@@ -114,7 +114,7 @@ Deben entrar todos los costos del programa: el desarrollo, la impartición y el 
 
 Un programa apoya la retención cuando parte de las necesidades de cada rol, se mide con indicadores y se vincula con el desarrollo profesional del equipo. Estos son los elementos que conviene definir:
 
--   **Diagnóstico inicial:** medir el nivel de inglés y las necesidades específicas según los roles y los objetivos de negocio.
+-   **Diagnóstico inicial:** medir el nivel de inglés con un [diagnóstico de nivel para equipos](https://s-peak.com/diagnostico/) y las necesidades específicas según los roles y los objetivos de negocio.
 -   **Objetivos claros y medibles:** comunicación en reuniones, negociación internacional, redacción de correos profesionales y participación en proyectos globales.
 -   **Metodología adaptada:** combinar sesiones en línea y presenciales con prácticas aplicadas a situaciones reales.
 -   **Seguimiento y evaluación:** establecer indicadores de participación, progreso en competencias, aplicación práctica de habilidades y satisfacción del colaborador.
