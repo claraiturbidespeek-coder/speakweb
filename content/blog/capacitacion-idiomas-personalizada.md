@@ -7,8 +7,8 @@ excerpt: "Qué se adapta en un programa de idiomas por puesto (contenido, nivel,
 category: "Implementación del programa"
 categorySlug: "implementacion-del-programa"
 tags: []
-featuredImage: "/images/blog/capacitacion-idiomas-personalizada-portada.webp"
-featuredImageAlt: "Cinco profesionales de traje sonríen en una mesa con documentos; al fondo, un mapamundi y una pizarra."
+featuredImage: "/images/blog/portada-capacitacion-idiomas-personalizada.webp"
+featuredImageAlt: "Ilustración isométrica de una laptop, una diana, una cinta métrica y una pieza de rompecabezas."
 seoTitle: "Capacitación de idiomas personalizada por puesto y área | %%sitename%%"
 seoDescription: "Capacitación de idiomas personalizada: vea qué se adapta por puesto y área para que RH alinee el programa con el trabajo real. Contacte a un asesor."
 focusKeyword: "Capacitación de idiomas personalizada"

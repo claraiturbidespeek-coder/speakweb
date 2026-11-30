@@ -7,8 +7,8 @@ excerpt: "El auge del nearshoring en México representa una oportunidad históri
 category: "Nearshoring y expansión"
 categorySlug: "nearshoring-y-expansion"
 tags: []
-featuredImage: "/images/blog/blog-nearshoring-mexico-ingles-empresas-portada.webp"
-featuredImageAlt: "Tres colegas trabajan en un escritorio de oficina; uno de ellos señala un mapamundi en un monitor."
+featuredImage: "/images/blog/portada-nearshoring-mexico-ingles-empresas.webp"
+featuredImageAlt: "Ilustración isométrica de una fábrica, un contenedor de carga, un globo terráqueo y un marcador de ubicación."
 seoTitle: "Nearshoring: ¿Qué es y por qué exige inglés empresarial? | %%sitename%%"
 seoDescription: "¿Su empresa está lista para el nearshoring? Descubra qué es y por qué el inglés empresarial es clave para captar inversiones internacionales."
 focusKeyword: "Nearshoring que es"

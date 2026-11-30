@@ -7,8 +7,8 @@ excerpt: "Tres formas de cotizar inglés corporativo, qué debe incluir una prop
 category: "Selección de proveedor"
 categorySlug: "seleccion-de-proveedor"
 tags: []
-featuredImage: "/images/blog/blog-ingles-corporativo-mexico-precio-portada.webp"
-featuredImageAlt: "Una mano sostiene una tarjeta y otra teclea en una calculadora, junto a una laptop, monedas y gráficas."
+featuredImage: "/images/blog/portada-blog-ingles-corporativo-mexico-precio.webp"
+featuredImageAlt: "Ilustración isométrica de una cotización revisada con lupa, junto a una calculadora y una etiqueta de precio."
 seoTitle: "Costo del inglés corporativo: cómo auditar una cotización | %%sitename%%"
 seoDescription: "Aprenda a comparar cotizaciones de inglés corporativo en México: qué debe incluir cada propuesta, cómo calcular el costo total y qué pedir por escrito."
 focusKeyword: "Inglés corporativo"

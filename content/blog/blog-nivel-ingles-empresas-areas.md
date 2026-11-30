@@ -7,8 +7,8 @@ excerpt: "Cada área usa el inglés para tareas distintas. Conozca los niveles d
 category: "Diagnóstico de necesidades"
 categorySlug: "diagnostico-de-necesidades"
 tags: []
-featuredImage: "/images/blog/blog-nivel-ingles-empresas-areas-portada.webp"
-featuredImageAlt: "Un hombre con lentes y camisa azul clara escribe con un lápiz en un cuaderno, con dos personas desenfocadas al fondo."
+featuredImage: "/images/blog/portada-blog-nivel-ingles-empresas-areas.webp"
+featuredImageAlt: "Ilustración isométrica de escalones de colores que suben hacia una laptop, con un engrane y un megáfono."
 seoTitle: "Inglés para empresas: qué nivel necesita cada área | %%sitename%%"
 seoDescription: "Qué nivel de inglés necesita cada área de su empresa: niveles A1 a C2 del MCER, referencias para Ventas, TI y Dirección, y cómo hacer el diagnóstico."
 focusKeyword: "Inglés para empresas"

@@ -7,8 +7,8 @@ excerpt: "Cinco prácticas para que el aprendizaje de idiomas forme parte del tr
 category: "Resultados y ROI"
 categorySlug: "resultados-y-roi"
 tags: []
-featuredImage: "/images/blog/capacitacion-idiomas-cultura-corporativa-portada.webp"
-featuredImageAlt: "Una mujer de pie presenta frente a un pizarrón con notas adhesivas mientras dos personas la escuchan en primer plano."
+featuredImage: "/images/blog/portada-capacitacion-idiomas-cultura-corporativa.webp"
+featuredImageAlt: "Ilustración isométrica de un edificio de oficinas con una planta, una taza y un globo de diálogo con estrella."
 seoTitle: "Capacitación en idiomas en la cultura corporativa | %%sitename%%"
 seoDescription: "Capacitación en idiomas en la cultura corporativa: 5 prácticas para que RH integre el aprendizaje al trabajo diario. Contacte a un asesor."
 focusKeyword: "Capacitación en idiomas en la cultura corporativa"

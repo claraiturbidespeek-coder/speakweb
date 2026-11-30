@@ -7,8 +7,8 @@ excerpt: "La falta de tiempo es la barrera número uno en la capacitación direc
 category: "Implementación del programa"
 categorySlug: "implementacion-del-programa"
 tags: []
-featuredImage: "/images/blog/como-aprende-ingles-un-ejecutivo-ocupado-metodologia-tiempos-y-expectativas-reales-portada.webp"
-featuredImageAlt: "Una persona de saco gris sostiene un cuaderno y libros, junto a cuatro personas sentadas ante computadoras."
+featuredImage: "/images/blog/portada-como-aprende-ingles-un-ejecutivo-ocupado-metodologia-tiempos-y-expectativas-reales.webp"
+featuredImageAlt: "Ilustración isométrica de una laptop, un reloj, un portafolios, una taza y unos audífonos."
 seoTitle: "Inglés para ejecutivos: ¡Aprenda sin perder tiempo! | %%sitename%%"
 seoDescription: "¿Busca inglés para ejecutivos? Conozca la metodología ideal para agendas saturadas y optimice el tiempo de sus líderes."
 focusKeyword: "Inglés para ejecutivos"

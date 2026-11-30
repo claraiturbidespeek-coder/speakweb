@@ -7,8 +7,8 @@ excerpt: "Cinco pasos para implementar una capacitación en inglés en su empres
 category: "Implementación del programa"
 categorySlug: "implementacion-del-programa"
 tags: []
-featuredImage: "/images/blog/como-implementar-capacitacion-en-ingles-empresas-portada.webp"
-featuredImageAlt: "Dos personas se dan la mano junto a una pared de ladrillo mientras otras tres conversan en una mesa con banderas."
+featuredImage: "/images/blog/portada-como-implementar-capacitacion-en-ingles-empresas.webp"
+featuredImageAlt: "Ilustración isométrica de una escalera que sube hacia una bandera, con una lista de verificación y un globo de diálogo."
 seoTitle: "Cómo implementar una capacitación en inglés en su empresa | %%sitename%%"
 seoDescription: "Cómo implementar una capacitación en inglés en una empresa en cinco pasos: necesidades, nivel, modalidad, indicadores e incentivos. Hable con un asesor."
 focusKeyword: "cómo implementar una capacitación en inglés en una empresa"

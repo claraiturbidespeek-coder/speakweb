@@ -7,8 +7,8 @@ excerpt: "Gamificación, métricas de avance y una comparación de modelos para 
 category: "Implementación del programa"
 categorySlug: "implementacion-del-programa"
 tags: []
-featuredImage: "/images/blog/capacitacion-personal-programa-idiomas-portada.webp"
-featuredImageAlt: "Una mujer de pie explica ante una pizarra a cuatro personas sentadas que toman notas en cuadernos."
+featuredImage: "/images/blog/portada-capacitacion-personal-programa-idiomas.webp"
+featuredImageAlt: "Ilustración isométrica de un calendario con días marcados, bloques de avance y un trofeo."
 seoTitle: "Capacitación de personal: seguimiento de idiomas | %%sitename%%"
 seoDescription: "Capacitación de personal en idiomas: gamificación y métricas de seguimiento para que RH vea el avance de su equipo. Contacte a un asesor."
 focusKeyword: "capacitación de personal"

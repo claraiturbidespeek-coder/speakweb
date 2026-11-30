@@ -7,8 +7,8 @@ excerpt: "Los cinco errores que más se repiten al contratar cursos de idiomas p
 category: "Selección de proveedor"
 categorySlug: "seleccion-de-proveedor"
 tags: []
-featuredImage: "/images/blog/blog-errores-cursos-idiomas-empresas-portada.webp"
-featuredImageAlt: "Una mujer con auriculares sostiene una carpeta azul ante una laptop, junto a un pizarrón de gramática en inglés."
+featuredImage: "/images/blog/portada-blog-errores-cursos-idiomas-empresas.webp"
+featuredImageAlt: "Ilustración isométrica de un contrato con pluma, una señal de advertencia, una lupa y una etiqueta de precio."
 seoTitle: "Errores al contratar cursos de idiomas para empresas | %%sitename%%"
 seoDescription: "Conozca los 5 errores al contratar cursos de idiomas para empresas en México y qué pedir al proveedor para evitarlos. Hable con un asesor."
 focusKeyword: "errores al contratar cursos de idiomas para empresas"

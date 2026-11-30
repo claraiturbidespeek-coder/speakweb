@@ -7,8 +7,8 @@ excerpt: "El inglés ya no es suficiente para la alta competencia en México. Co
 category: "Nearshoring y expansión"
 categorySlug: "nearshoring-y-expansion"
 tags: []
-featuredImage: "/images/blog/aprender-idiomas-nearshoring-mexico-portada.webp"
-featuredImageAlt: "Una mujer con traje a rayas sonríe mientras lee un cuaderno; detrás, dos personas trabajan con una laptop en una mesa."
+featuredImage: "/images/blog/portada-aprender-idiomas-nearshoring-mexico.webp"
+featuredImageAlt: "Ilustración isométrica de un globo terráqueo con globos de diálogo de colores y un marcador de ubicación."
 seoTitle: "Aprender idiomas: el impacto del nearshoring | %%sitename%%"
 seoDescription: "Aprender idiomas es vital para su empresa. Conozca qué lenguas demanda el mercado por el nearshoring y proteja su competitividad hoy."
 focusKeyword: "aprender idiomas"

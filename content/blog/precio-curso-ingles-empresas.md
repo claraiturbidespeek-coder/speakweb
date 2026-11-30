@@ -7,8 +7,8 @@ excerpt: "Qué define el precio de un curso de inglés para empresas, cómo calc
 category: "Resultados y ROI"
 categorySlug: "resultados-y-roi"
 tags: []
-featuredImage: "/images/blog/precio-curso-ingles-empresas-portada.webp"
-featuredImageAlt: "Una mano entrega una tarjeta de crédito a un hombre con una terminal de pago, sobre un escritorio de madera."
+featuredImage: "/images/blog/portada-precio-curso-ingles-empresas.webp"
+featuredImageAlt: "Ilustración isométrica de una calculadora, una etiqueta de precio, monedas apiladas y gráficas de barras."
 seoTitle: "Precio de un curso de inglés para empresas: presupuesto | %%sitename%%"
 seoDescription: "Qué factores definen el precio de un curso de inglés para empresas, cómo calcular el presupuesto de su equipo y qué pedir en una cotización."
 focusKeyword: "cuánto cuesta un curso de inglés para empresas"
