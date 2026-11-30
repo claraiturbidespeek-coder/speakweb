@@ -59,7 +59,7 @@ Para corregirlo, diseñe los ejercicios con tareas reales: una llamada de seguim
 
 Juntar a un ingeniero de desarrollo, a un ejecutivo de ventas y a un analista de compras porque obtuvieron un puntaje similar en un examen escrito deja a cada uno con contenido que usa poco. Cada área se comunica en un inglés distinto: finanzas analiza estados contables, ventas negocia y persuade, y el área técnica describe software y resuelve incidencias.
 
-Para corregirlo, arme los grupos por área y por nivel. La guía sobre [el nivel de inglés que requiere cada área de la empresa](https://s-peak.com/blog-nivel-ingles-empresas-areas/) ayuda a definir ese punto de partida.
+Para corregirlo, arme los grupos por área y por nivel. La guía sobre [el nivel de inglés que requiere cada área de la empresa](https://s-peak.com/blog-nivel-ingles-empresas-areas/) ayuda a definir ese punto de partida, y un [diagnóstico de nivel para equipos](https://s-peak.com/diagnostico/) entrega el nivel de cada colaborador y una propuesta de grupos.
 
 ![Mujer sonriente con audífonos en un ambiente casero tipo sala de estar, con notas adhesivas de vocabulario sobre la mesa.](/images/blog/blog-capacitacion-en-ingles-programa-fantasma-01.webp)
 
