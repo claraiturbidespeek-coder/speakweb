@@ -57,7 +57,7 @@ Las áreas de un vistazo:
 
 ### Ventas y desarrollo de negocios
 
-El equipo comercial es la cara de la empresa ante el mercado internacional, y un malentendido o la falta de matices puede costar un cliente estratégico. Para este perfil conviene un nivel B2 alto o C1, enfocado en inglés de negocios. Sus colaboradores deben poder:
+El equipo comercial es la cara de la empresa ante el mercado internacional, y un malentendido o la falta de matices puede costar un cliente estratégico. Para este perfil conviene un nivel B2 alto o C1, enfocado en inglés de negocios para [equipos de Ventas y Marketing](https://s-peak.com/equipo/ventas-y-marketing/). Sus colaboradores deben poder:
 
 -   **Negociar:** sostener llamadas de negociación complejas sin vacilar.
 -   **Proponer:** redactar propuestas comerciales con un vocabulario persuasivo y formal.
@@ -66,7 +66,7 @@ El equipo comercial es la cara de la empresa ante el mercado internacional, y un
 
 ### TI y áreas técnicas
 
-Ingenieros, desarrolladores y especialistas en soporte técnico usan el inglés sobre todo de forma instrumental y escrita. Para estas áreas, un nivel B1 o B2 funcional suele ser operativo. El programa debe priorizar:
+Ingenieros, desarrolladores y especialistas en soporte técnico usan el inglés sobre todo de forma instrumental y escrita. Para estas áreas, un nivel B1 o B2 funcional suele ser operativo. El programa de idiomas para [equipos de Tecnología e Ingeniería](https://s-peak.com/equipo/tecnologia-e-ingenieria/) debe priorizar:
 
 -   **Leer:** documentación técnica, manuales y metodologías ágiles.
 -   **Redactar:** reportes de incidencias y correos de soporte sin ambigüedad.
@@ -74,7 +74,7 @@ Ingenieros, desarrolladores y especialistas en soporte técnico usan el inglés 
 
 ### Dirección y alta gerencia
 
-Directores, gerentes senior y tomadores de decisiones enfrentan escenarios donde la precisión lingüística define el rumbo de la empresa, como presentar resultados ante inversionistas extranjeros o alinear estrategias con la casa matriz. Para este grupo conviene un nivel C1 o C2, y la capacitación se enfoca en habilidades directivas más que en gramática:
+Directores, gerentes senior y tomadores de decisiones enfrentan escenarios donde la precisión lingüística define el rumbo de la empresa, como presentar resultados ante inversionistas extranjeros o alinear estrategias con la casa matriz. Para este grupo conviene un nivel C1 o C2, y la [capacitación de idiomas para directivos y gerencia](https://s-peak.com/equipo/directivos/) se enfoca en habilidades directivas más que en gramática:
 
 -   **Presentar:** oratoria y presentaciones ejecutivas de alto impacto.
 -   **Decidir:** gestión de crisis y debates en comités internacionales.
@@ -106,7 +106,7 @@ Una prueba escrita de opción múltiple o un "inglés 80 %" en un currículum no
 
 ### Paso 3: Asignar bandas de nivel y priorizar el presupuesto
 
-Con las tareas y los resultados, defina una banda de nivel por departamento y destine el presupuesto primero a las áreas que generan ingresos o sostienen la continuidad de la operación. Si va a contratar un proveedor, revise antes [los errores más comunes al contratar cursos de idiomas para empresas](https://s-peak.com/blog-errores-cursos-idiomas-empresas/).
+Con las tareas y los resultados, defina una banda de nivel por departamento y destine el presupuesto primero a las áreas que generan ingresos o sostienen la continuidad de la operación. Si aún no tiene el nivel de cada persona, un [diagnóstico de nivel para equipos](https://s-peak.com/diagnostico/) lo entrega por colaborador y propone grupos por nivel. Si va a contratar un proveedor, revise antes [los errores más comunes al contratar cursos de idiomas para empresas](https://s-peak.com/blog-errores-cursos-idiomas-empresas/).
 
 ## Preguntas frecuentes sobre el nivel de inglés por área
 
