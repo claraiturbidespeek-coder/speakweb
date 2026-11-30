@@ -53,7 +53,7 @@ Una capacitación de idiomas para empresas puede apoyarse en tecnología para ad
 
 ### 4\. Más allá del inglés: El valor del multilingüismo
 
-El inglés es el estándar, pero no es el único idioma que abre mercados. El estudio ELAN, encargado por la Comisión Europea y realizado con pymes exportadoras europeas, encontró que el inglés es clave para acceder a mercados de exportación, aunque el panorama es más complejo: el ruso se usa ampliamente en Europa del Este, el francés en áreas de África y el español en América Latina ([CILT para la Comisión Europea, ELAN, 2006](https://ec.europa.eu/assets/eac/languages/policy/strategic-framework/documents/elan_en.pdf)). Esto ilustra por qué la elección de idiomas debe seguir a los mercados de cada empresa.
+El inglés es el estándar, pero no es el único idioma que abre mercados. El estudio ELAN, encargado por la Comisión Europea y realizado con pymes exportadoras europeas, encontró que el inglés es clave para acceder a mercados de exportación, aunque el panorama es más complejo: el ruso se usa ampliamente en Europa del Este, el francés en áreas de África y el español en América Latina ([CILT para la Comisión Europea, ELAN, 2006](https://ec.europa.eu/assets/eac/languages/policy/strategic-framework/documents/elan_en.pdf)). Esto ilustra por qué la [elección de idiomas para empresas](https://s-peak.com/idioma/) debe seguir a los mercados de cada empresa.
 
 ### 5\. Retención de talento y salario emocional
 
