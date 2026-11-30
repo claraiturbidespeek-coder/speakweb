@@ -78,8 +78,22 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 
        El silencio no se extiende: React solo lo aplica al elemento que lo
        lleva —sus atributos y su texto—, no a los hijos. Cualquier otro
-       desajuste del árbol se sigue avisando. */
-    <html lang="es" className={montserrat.variable} suppressHydrationWarning>
+       desajuste del árbol se sigue avisando.
+
+       `data-scroll-behavior="smooth"`: base.css pone `scroll-behavior: smooth`
+       en <html>, y desde Next 16 el router ya no lo desactiva al cambiar de
+       ruta salvo que este atributo se lo pida. Sin él, el salto arriba al
+       navegar salía animado: Next comprobaba la posición antes de que la
+       animación avanzara, creía que la página nueva seguía fuera de vista y la
+       recolocaba con scrollIntoView, dejando la nota bajo el header fijo o
+       a media página. Con él, el cambio de ruta abre arriba al instante y las
+       anclas de la misma página siguen siendo suaves. */
+    <html
+      lang="es"
+      className={montserrat.variable}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <body>
         {/* Modo landing, antes del primer pintado.
 
