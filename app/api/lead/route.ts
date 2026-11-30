@@ -318,6 +318,7 @@ async function sendLeadToKommo({
   detalles,
   sourceName,
   fuenteVisita,
+  etiqueta,
   request,
 }: {
   nombre: string;
@@ -327,6 +328,8 @@ async function sendLeadToKommo({
   detalles: string;
   sourceName: string;
   fuenteVisita: string;
+  /** Etiqueta que se añade al lead ya creado, o null para ninguna. */
+  etiqueta: string | null;
   request: Request;
 }): Promise<void> {
   const token = process.env.KOMMO_TOKEN;
@@ -471,7 +474,39 @@ async function sendLeadToKommo({
       );
     }
   }
+
+  /* La etiqueta, también aparte y después del alta, como la nota: si Kommo la
+     rechaza, el lead ya existe y solo se pierde la etiqueta. No va dentro del
+     POST a unsorted/forms para que un rechazo por ella no tumbe el lead
+     entero. Va por nombre con tags_to_add: si la etiqueta no existe en
+     Kommo, la crea con este primer lead. */
+  if (leadId && etiqueta) {
+    try {
+      const tagRes = await kommoFetch(`${base}/leads/${leadId}`, token, "PATCH", {
+        _embedded: { tags_to_add: [{ name: etiqueta }] },
+      });
+      if (!tagRes.ok) {
+        const tagText = await tagRes.text().catch(() => "");
+        console.error(
+          `Kommo: lead creado pero falló la etiqueta "${etiqueta}":`,
+          tagRes.status,
+          tagText
+        );
+      }
+    } catch (err) {
+      console.error(
+        `Kommo: lead creado pero excepción al agregar la etiqueta "${etiqueta}":`,
+        String((err as Error)?.message || err)
+      );
+    }
+  }
 }
+
+/* La etiqueta de Kommo de los leads del formulario de diagnóstico: el modal de
+   contacto abierto en /diagnostico/, que lo marca con `formulario:
+   "diagnostico"`. Se exige además el origen del modal para que ningún otro
+   formulario la reciba aunque mande el campo. */
+const KOMMO_ETIQUETA_DIAGNOSTICO = "Diagnóstico";
 
 /* Envío al CRM de SCNDAL. Aislado como el de Kommo: no lanza nunca, tiene su
    propio timeout y su resultado no altera la respuesta al visitante. Si esto
@@ -853,6 +888,10 @@ export async function POST(request: Request): Promise<Response> {
     detalles: text,
     sourceName,
     fuenteVisita,
+    etiqueta:
+      origen === "Formulario principal" && campo(body.formulario) === "diagnostico"
+        ? KOMMO_ETIQUETA_DIAGNOSTICO
+        : null,
     request,
   }).catch((err) => {
     console.error(

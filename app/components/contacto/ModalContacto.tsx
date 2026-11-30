@@ -487,6 +487,10 @@ export default function ModalContacto({
       event_id: idEvento,
       obref: leerObref(),
       oppref: leerOppref(),
+      /* La marca del diagnóstico, con el mismo criterio que los textos: el
+         modal abierto en /diagnostico/. El endpoint la convierte en la
+         etiqueta «Diagnóstico» de Kommo. */
+      ...(textos === TEXTOS_DIAGNOSTICO ? { formulario: "diagnostico" as const } : {}),
       // El elegido; el de la ruta solo por si no llegara ninguno.
       ...recogerAtribucion(idioma || texto("idioma") || idiomaDeRuta(ruta)),
     };

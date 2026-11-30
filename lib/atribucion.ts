@@ -417,6 +417,10 @@ export type PayloadLead = {
   /* El identificador de atribución de OpenAI (parámetro oppref o cookie
      __oppref), o vacío. El endpoint lo manda a nivel de evento. */
   oppref: string;
+  /* Solo el modal de contacto abierto en /diagnostico/ lo manda, con el valor
+     "diagnostico". El endpoint le pone al lead de Kommo la etiqueta
+     «Diagnóstico». Los demás envíos no lo llevan. */
+  formulario?: "diagnostico";
 } & Atribucion;
 
 // Lanza si la respuesta no es ok.
