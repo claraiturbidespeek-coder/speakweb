@@ -42,7 +42,7 @@ Para traducir esa definición en contenido por puesto, consulte la guía sobre [
 
 ### Práctica 2: Fomentar la participación activa de la alta dirección
 
-Cuando los líderes participan, el equipo entiende que el idioma es una prioridad de la empresa y no una actividad opcional. La capacitación no debe limitarse a niveles operativos: ejecutivos y directivos pueden ser los primeros en demostrar su compromiso y en incluir los idiomas en sus planes de desarrollo y de carrera.
+Cuando los líderes participan, el equipo entiende que el idioma es una prioridad de la empresa y no una actividad opcional. La capacitación no debe limitarse a niveles operativos: ejecutivos y directivos pueden ser los primeros en demostrar su compromiso, por ejemplo con una [capacitación de idiomas para directivos y gerencia](https://s-peak.com/equipo/directivos/), y en incluir los idiomas en sus planes de desarrollo y de carrera.
 
 > **Dato clave:** El artículo 153-E de la Ley Federal del Trabajo establece que las empresas con más de 50 trabajadores constituyan **Comisiones Mixtas de Capacitación, Adiestramiento y Productividad**, con igual número de representantes de trabajadores y patrones, encargadas de vigilar, instrumentar, operar y mejorar los sistemas y programas de capacitación
 > ([Cámara de Diputados, 2026](https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf)).
