@@ -269,11 +269,6 @@ export default function Diagnostico() {
           <div className="sp-inner">
             <div className="sp-seccion-top reveal">
               <h2>Cómo funciona, paso a paso</h2>
-              <p>
-                Usted nos indica el idioma y el equipo; nosotros damos de alta su empresa y le
-                enviamos el enlace del examen. Cuando todos terminan, agendamos la junta para
-                presentarle los resultados.
-              </p>
             </div>
             <ol className={`${styles.pasos} reveal stagger`}>
               {PASOS.map((texto, i) => (

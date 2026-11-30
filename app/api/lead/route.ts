@@ -328,7 +328,7 @@ async function sendLeadToKommo({
   detalles: string;
   sourceName: string;
   fuenteVisita: string;
-  /** Etiqueta que se añade al lead ya creado, o null para ninguna. */
+  /** Etiqueta con la que nace el lead, o null para ninguna. */
   etiqueta: string | null;
   request: Request;
 }): Promise<void> {
@@ -379,6 +379,7 @@ async function sendLeadToKommo({
     name: string;
     pipeline_id: number;
     custom_fields_values?: CampoLead[];
+    _embedded?: { tags: { name: string }[] };
   } = { name: leadName, pipeline_id: KOMMO_PIPELINE_ID };
   const canalWeb = await valorCanalWeb(base, token, fuenteVisita);
   if (canalWeb) {
@@ -399,10 +400,17 @@ async function sendLeadToKommo({
     embedded.companies = [{ name: empresa }];
   }
 
-  const payload = [
+  /* Un mismo source_uid para el alta y su posible reintento: es el mismo
+     envío del formulario. */
+  const sourceUid = `web-${nowSec}-${Math.random().toString(36).slice(2, 10)}`;
+
+  /* El cuerpo del alta. La etiqueta va dentro del lead, en _embedded.tags y
+     por nombre, para que el lead nazca ya etiquetado; si la etiqueta no existe
+     en Kommo, la crea con este primer lead. */
+  const cuerpoAlta = (conEtiqueta: boolean) => [
     {
       source_name: sourceName,
-      source_uid: `web-${nowSec}-${Math.random().toString(36).slice(2, 10)}`,
+      source_uid: sourceUid,
       created_at: nowSec,
       pipeline_id: KOMMO_PIPELINE_ID,
       metadata: {
@@ -412,27 +420,34 @@ async function sendLeadToKommo({
         form_page: referer || "https://s-peak.com",
         ip,
       },
-      _embedded: embedded,
+      _embedded: {
+        ...embedded,
+        leads: [
+          conEtiqueta && etiqueta
+            ? { ...lead, _embedded: { tags: [{ name: etiqueta }] } }
+            : lead,
+        ],
+      },
     },
   ];
 
-  let leadId: number | null = null;
-  try {
+  /* El alta. Devuelve el id del lead (null si se creó pero no se pudo leer),
+     o, si Kommo respondió con error, su código y su cuerpo. Las
+     excepciones (red, timeout) las deja pasar al llamador. */
+  const alta = async (
+    conEtiqueta: boolean
+  ): Promise<
+    { ok: true; leadId: number | null } | { ok: false; status: number; text: string }
+  > => {
     const res = await kommoFetch(
       `${base}/leads/unsorted/forms`,
       token,
       "POST",
-      payload
+      cuerpoAlta(conEtiqueta)
     );
     const text = await res.text().catch(() => "");
-    if (!res.ok) {
-      console.error(
-        "Kommo: fallo al crear el lead (unsorted/forms):",
-        res.status,
-        text
-      );
-      return;
-    }
+    if (!res.ok) return { ok: false, status: res.status, text };
+    let leadId: number | null = null;
     try {
       const data = JSON.parse(text);
       const unsorted =
@@ -441,6 +456,35 @@ async function sendLeadToKommo({
     } catch {
       // Si no podemos parsear el ID, el lead ya se creó; solo perderíamos la nota.
     }
+    return { ok: true, leadId };
+  };
+
+  let leadId: number | null = null;
+  try {
+    let resultado = await alta(Boolean(etiqueta));
+
+    /* Si el alta con etiqueta falla, se reintenta UNA vez sin ella, para que
+       el lead no se pierda por la etiqueta. Solo ante una respuesta de error
+       de Kommo: con una excepción (red, timeout) no se sabe si el lead llegó a
+       crearse, y reintentar podría duplicarlo. */
+    if (!resultado.ok && etiqueta) {
+      console.error(
+        `Kommo: rechazó el alta con la etiqueta "${etiqueta}"; se reintenta sin ella:`,
+        resultado.status,
+        resultado.text
+      );
+      resultado = await alta(false);
+    }
+
+    if (!resultado.ok) {
+      console.error(
+        "Kommo: fallo al crear el lead (unsorted/forms):",
+        resultado.status,
+        resultado.text
+      );
+      return;
+    }
+    leadId = resultado.leadId;
   } catch (err) {
     console.error(
       "Kommo: excepción al crear el lead (unsorted/forms):",
@@ -470,32 +514,6 @@ async function sendLeadToKommo({
     } catch (err) {
       console.error(
         "Kommo: lead creado pero excepción al agregar la nota:",
-        String((err as Error)?.message || err)
-      );
-    }
-  }
-
-  /* La etiqueta, también aparte y después del alta, como la nota: si Kommo la
-     rechaza, el lead ya existe y solo se pierde la etiqueta. No va dentro del
-     POST a unsorted/forms para que un rechazo por ella no tumbe el lead
-     entero. Va por nombre con tags_to_add: si la etiqueta no existe en
-     Kommo, la crea con este primer lead. */
-  if (leadId && etiqueta) {
-    try {
-      const tagRes = await kommoFetch(`${base}/leads/${leadId}`, token, "PATCH", {
-        _embedded: { tags_to_add: [{ name: etiqueta }] },
-      });
-      if (!tagRes.ok) {
-        const tagText = await tagRes.text().catch(() => "");
-        console.error(
-          `Kommo: lead creado pero falló la etiqueta "${etiqueta}":`,
-          tagRes.status,
-          tagText
-        );
-      }
-    } catch (err) {
-      console.error(
-        `Kommo: lead creado pero excepción al agregar la etiqueta "${etiqueta}":`,
         String((err as Error)?.message || err)
       );
     }
