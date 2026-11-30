@@ -52,7 +52,7 @@ Con ese enfoque, el programa deja de medirse por horas contratadas y se mide por
 
 Un proveedor genérico basta cuando la necesidad es puntual y de bajo riesgo para la operación, por ejemplo, un colaborador que desea practicar vocabulario general o un curso corto sin impacto directo en clientes ni auditorías. En esos casos, un programa estándar cubre el objetivo y no justifica una inversión mayor.
 
-La situación cambia cuando el idioma interviene en negociaciones, reportes o juntas con socios extranjeros. Allí conviene un programa por puesto y con seguimiento. Para revisar los fallos más frecuentes en esa decisión, lea los [errores al contratar cursos de idiomas para empresas](https://s-peak.com/blog-errores-cursos-idiomas-empresas/).
+La situación cambia cuando el idioma interviene en negociaciones, reportes o juntas con socios extranjeros. Allí conviene un programa por puesto y con seguimiento, como los [programas de idiomas para empresas](https://s-peak.com/idioma/). Para revisar los fallos más frecuentes en esa decisión, lea los [errores al contratar cursos de idiomas para empresas](https://s-peak.com/blog-errores-cursos-idiomas-empresas/).
 
 ## ¿Qué debe tener un proveedor para acompañar a un equipo de trabajo?
 
