@@ -84,7 +84,7 @@ Sí. Un mismo plan de la empresa puede incluir un contenido, un nivel de entrada
 
 ### ¿Cómo se define el nivel de cada colaborador?
 
-Con una evaluación de entrada por colaborador y por área, que ubica el punto de partida y permite formar grupos con un nivel parecido. El resultado orienta el contenido y el ritmo de cada equipo, y sirve de línea base para comparar el avance más adelante.
+Con un [diagnóstico de nivel para equipos](https://s-peak.com/diagnostico/), que ubica el punto de partida de cada colaborador y permite formar grupos con un nivel parecido. El resultado orienta el contenido y el ritmo de cada equipo, y sirve de línea base para comparar el avance más adelante.
 
 ### ¿Qué indicadores puede revisar el área de RH?
 
