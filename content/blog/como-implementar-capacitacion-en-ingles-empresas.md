@@ -16,98 +16,86 @@ readingTime: 6
 hasLeadForm: true
 ---
 
-Imagine que la dirección general aprueba el presupuesto para el desarrollo de talento bilingüe y la responsabilidad de lanzar el programa cae por completo en capital humano: hay que decidir por dónde empezar, y buscar cotizaciones escolares estándar o comprar licencias masivas en aplicaciones móviles no responde esa pregunta. Para implementar una capacitación en inglés en una empresa de modo que su equipo no la abandone, conviene seguir cinco pasos: auditar las necesidades por puesto, evaluar el nivel real, elegir la modalidad, definir indicadores operativos y vincular la participación con incentivos y cultura de aprendizaje. Los preparamos desde la experiencia de S-Peak, que capacita a equipos de empresas en México con programas diseñados por puesto.
+Imagine este escenario: una empresa de manufactura en Querétaro firma un contrato con un cliente estadounidense. A las dos semanas, el equipo de compras y el de calidad reciben correos, especificaciones y llamadas semanales en inglés. Nadie sabe con certeza quién domina qué, la capacitación se contrata de forma general y, a los tres meses, las personas que más lo necesitan siguen evitando las llamadas.
 
-Implementar una estrategia de inglés para negocios sin un método sistemático puede ser contraproducente. Conviene basar el proyecto en datos y no en suposiciones académicas. Antes de dar el primer paso, vale la pena revisar [cómo medir el ROI de la formación en idiomas](https://s-peak.com/roi-capacitacion-idiomas/), que ayuda a sustentar el programa ante las auditorías de la Dirección. Y si ya lanzó un programa que su equipo abandonó, revise [por qué se abandonan los cursos de idiomas de la empresa](https://s-peak.com/blog-capacitacion-en-ingles-programa-fantasma/).
+Una capacitación en inglés funciona mejor cuando se implementa por etapas: se define qué necesita cada puesto, se mide el nivel real, se elige la modalidad, se da seguimiento a los avances y se cuida la motivación del equipo. Estos son los cinco pasos.
 
 ## ¿Cómo implementar una capacitación en inglés en una empresa en cinco pasos?
 
-Los cinco pasos son auditar las necesidades, evaluar el nivel real, elegir la modalidad, definir indicadores y vincular incentivos y cultura de aprendizaje.
+Se implementa en cinco pasos: auditar las necesidades por puesto, evaluar el nivel real, elegir la modalidad, medir resultados y motivar la participación. Cada paso da información al siguiente.
 
-Los pasos de un vistazo:
+**Los pasos de un vistazo**
 
-| Paso | Qué decide RH | Indicador |
-| --- | --- | --- |
-| Auditoría de necesidades | Qué puestos interactúan con clientes extranjeros, cuáles redactan reportes técnicos y cuáles solo leen correos | Alineación entre los objetivos de aprendizaje y los del negocio |
-| Evaluación del nivel real | Sustituir los exámenes de opción múltiple por evaluaciones orales y escritas en vivo | Brechas lingüísticas reales frente a las tareas del puesto |
-| Modalidad de entrega | Formato presencial, híbrido o en línea según el espacio de trabajo | Ausentismo formativo |
-| KPIs operativos | Qué resultados de la operación medirán el programa, además de la asistencia | Tiempo de resolución de incidencias, autonomía en juntas internacionales y cierre de propuestas bilingües |
-| Incentivos y corresponsabilidad | Vincular el aprovechamiento con los planes de carrera o las evaluaciones de desempeño | Participación sostenida en el programa |
+| Paso | Qué se hace | Qué se obtiene |
+|---|---|---|
+| 1. Auditoría de necesidades | Identificar en qué tareas el equipo usa inglés | Lista de puestos y situaciones prioritarias |
+| 2. Evaluación situacional | Medir el nivel en tareas reales | Punto de partida por persona o grupo |
+| 3. Modalidad | Elegir formato, horario y duración | Programa que cabe en la jornada laboral |
+| 4. Indicadores | Definir cómo se medirá el avance | Metas y responsables de seguimiento |
+| 5. Incentivos | Dar sentido y apoyo a la participación | Asistencia sostenida |
 
-Estructurar un proyecto de formación bilingüe exitoso requiere seguir una metodología clara que alinee las horas de clase con los objetivos de rendimiento de la organización. Por lo tanto, es indispensable que usted no trate este proceso como un simple curso escolar genérico, sino como una inversión estratégica diseñada específicamente para erradicar las ineficiencias operativas y potenciar la competitividad global de su plantilla en los mercados internacionales.
+### Paso 1. Realizar una auditoría de necesidades
 
-### 1\. Auditoría de necesidades para la capacitación en inglés
+La auditoría consiste en identificar qué puestos usan inglés, para qué tareas y con qué frecuencia: reportes, llamadas, correos, auditorías o negociaciones. Con esa lista se decide a quién capacitar primero y qué vocabulario priorizar.
 
-**Antes de evaluar a las personas, evalúe las posiciones.** Defina qué puestos interactúan directamente con clientes extranjeros, cuáles redactan reportes técnicos y cuáles solo leen correos automatizados. Esto le permitirá segmentar a su plantilla en grupos de prioridad estratégica, asegurando que los recursos atiendan primero a las áreas críticas para la facturación.
+> **Dato clave:** Según una encuesta a 277 profesionales de desarrollo de talento, solo el 43% afirma que los objetivos de negocio y los de aprendizaje de su organización están alineados ([ATD y Zensai, 2025](https://www.td.org/content/press-release/atd-research-organizations-struggle-with-measuring-the-impact-of-training)).
 
-En una encuesta de ATD, patrocinada por Zensai, a 277 profesionales de desarrollo de talento, se midió qué tan alineados están los objetivos de aprendizaje con los del negocio.
+Una auditoría bien hecha reduce esa distancia, porque parte de los objetivos del negocio. Si desea profundizar en cómo detectar este error, puede leer [por qué un programa de inglés puede quedar sin resultados](https://s-peak.com/blog-capacitacion-en-ingles-programa-fantasma/).
 
-> **Dato clave:** Solo **43 %** de los profesionales de desarrollo de talento afirma que sus objetivos de negocio y de aprendizaje están alineados ([ATD, 2025](https://www.prweb.com/releases/atd-research-organizations-struggle-with-measuring-the-impact-of-training-302441494.html)).
+### Paso 2. Evaluar el nivel de inglés en situaciones reales
 
-Esa alineación empieza por el análisis de puestos; para adaptar el contenido a cada equipo, consulte [capacitación de idiomas personalizada](https://s-peak.com/capacitacion-idiomas-personalizada/).
+Conviene medir el nivel con tareas parecidas a las del puesto: leer un correo técnico, entender una llamada, redactar una respuesta. Así se obtiene un punto de partida por persona, útil para formar grupos de nivel similar.
 
-### 2\. Evaluación situacional del nivel real
+La expresión oral suele evaluarse por separado, con una conversación breve con un evaluador. Si la empresa necesita conocer el nivel de speaking, puede agregarlo como segunda etapa.
 
-Por otra parte, sustituya los exámenes de opción múltiple por evaluaciones orales y escritas en vivo. Saber que un empleado domina la gramática en papel no sirve de nada si se congela durante una llamada telefónica con un proveedor extranjero o durante una auditoría técnica en la planta. Asimismo, este tipo de auditorías situacionales le permitirá a usted identificar las brechas lingüísticas reales de su equipo, asegurando que su inversión no se diluya en aprobaciones escolares ficticias que no aportan valor a la operación diaria de su empresa.
+Para equipos grandes, un [diagnóstico de nivel](https://s-peak.com/diagnostico/) ayuda a ordenar los grupos antes de iniciar. Cada área tiene necesidades distintas, algo que se aborda en la nota sobre [capacitación de idiomas personalizada](https://s-peak.com/capacitacion-idiomas-personalizada/).
 
-### 3\. Selección estratégica de la modalidad de entrega
+### Paso 3. Elegir la modalidad adecuada
 
-Dependiendo del diseño de su espacio de trabajo (Home Office, presencial o mixto), el formato de las sesiones influye en el ausentismo formativo. Le sugerimos conocer en qué consiste cada una en nuestra nota sobre [las tres modalidades en que se imparte la capacitación en idiomas: presencial, híbrida y en línea](https://s-peak.com/modalidad-capacitacion-idiomas-empresas/).
+La modalidad (presencial, en línea o mixta) depende del horario del equipo, el número de participantes y los objetivos. Conviene decidirla después de conocer el nivel, no antes.
 
-**TIP:** No obligue a un equipo que opera 100% en home office a asistir a clases sabatinas presenciales, ni sature con plataformas de elearning automáticas a personal operativo que prefiere la interacción directa de un profesor en vivo.
+> **Dato clave:** Un metaanálisis de Sitzmann y colegas encontró que la instrucción en línea fue 6% más efectiva que la presencial para el conocimiento declarativo y similar para el procedimental. La ventaja subió a 19% cuando las personas controlaban su avance, el curso era largo y había práctica con retroalimentación ([Sitzmann et al., 2006](https://digitalcommons.memphis.edu/facpubs/12083)).
 
-Un metaanálisis de Sitzmann y colaboradores, publicado en *Personnel Psychology*, reúne estudios que comparan la instrucción en web con la de aula.
+Para comparar opciones, puede consultar [cómo elegir la modalidad de capacitación](https://s-peak.com/modalidad-capacitacion-idiomas-empresas/).
 
-> **Dato clave:** La instrucción en web fue **19 % más eficaz** que la de aula para enseñar conocimiento declarativo (información y conceptos que se aprenden y se recuerdan) cuando las personas tenían control de su aprendizaje, en cursos largos y con práctica y retroalimentación ([Sitzmann et al., 2006](https://digitalcommons.memphis.edu/facpubs/12083)).
+### Paso 4. Definir indicadores y dar seguimiento
 
-Esas condiciones (control, práctica y retroalimentación) sirven como criterios al elegir la modalidad.
+Los indicadores pueden incluir asistencia, avance de nivel, uso del inglés en tareas del puesto y satisfacción del equipo. Conviene fijarlos antes de empezar y asignar a una persona responsable de revisarlos.
 
-### 4\. Definición de KPIs operativos en el inglés empresarial
+> **Dato clave:** Solo el 45% de las organizaciones encuestadas cuenta con una persona dedicada a evaluar sus programas de aprendizaje ([ATD y Zensai, 2025](https://www.td.org/content/press-release/atd-research-organizations-struggle-with-measuring-the-impact-of-training)).
 
-No mida el éxito de su programa basándose únicamente en la asistencia a una plataforma. **Establezca indicadores clave de rendimiento operativos:**
+Contar con alguien a cargo del seguimiento facilita comparar resultados con las metas. Para vincularlos con el negocio, vea la nota sobre el [retorno de inversión de la capacitación en idiomas](https://s-peak.com/roi-capacitacion-idiomas/).
 
--   **Incidencias:** reducción del tiempo de resolución de incidencias documentadas en inglés.
--   **Juntas internacionales:** autonomía de los mandos medios en juntas internacionales sin la intervención de un traductor.
--   **Propuestas comerciales:** incremento en la tasa de cierre de propuestas comerciales bilingües.
+### Paso 5. Motivar la participación del equipo
 
-Según ATD, 45 % de las organizaciones tiene una persona dedicada a evaluar sus programas de aprendizaje ([ATD, 2025](https://www.prweb.com/releases/atd-research-organizations-struggle-with-measuring-the-impact-of-training-302441494.html)).
+La asistencia se sostiene cuando las personas ven para qué sirve el curso en su trabajo y cuentan con tiempo dentro de la jornada.
 
-### 5\. Plan de incentivos y cultura de corresponsabilidad
+> **Dato clave:** El 56% de las personas encuestadas dijo que dedicaría más tiempo a aprender si su jefe les indicara un curso ([LinkedIn Workplace Learning Report, 2018](https://news.linkedin.com/2018/2/linkedin-workplace-learning-report-2018)).
 
-Finalmente, recuerde que la capacitación es un esfuerzo compartido. Vincule el aprovechamiento del programa con los planes de carrera internos o las evaluaciones de desempeño anuales. **Cuando el colaborador ve que su aprovechamiento cuenta para su carrera, tiene un motivo para mantener su participación.** El Workplace Learning Report de LinkedIn, una encuesta a más de 4,000 profesionales (empleados, ejecutivos, gerentes y profesionales de desarrollo de talento), midió qué impulsaría a los empleados a dedicar más tiempo a aprender.
-
-> **Dato clave:** **56 %** de los empleados afirma que dedicaría más tiempo a aprender si su gerente le indicara completar un curso específico ([LinkedIn, 2018](https://news.linkedin.com/2018/2/linkedin-workplace-learning-report-2018)).
-
-Esa orientación del gerente es parte de la corresponsabilidad. Para diseñar un programa que el equipo complete, consulte [capacitación de personal en idiomas](https://s-peak.com/capacitacion-personal-programa-idiomas/).
-
--   **Mentores lingüísticos:** considere mentores dentro de la empresa para practicar el idioma de forma natural en el trabajo diario.
-
-Para profundizar en cómo integrar el aprendizaje a la cultura de la empresa, incluido el reconocimiento de logros y la práctica diaria, consulte [cómo integrar la capacitación en idiomas en la cultura corporativa](https://s-peak.com/capacitacion-idiomas-cultura-corporativa/).
+El respaldo de la dirección y de los líderes de área pesa en la participación. Esa relación se explica en [capacitación de idiomas y cultura corporativa](https://s-peak.com/capacitacion-idiomas-cultura-corporativa/).
 
 ![Tres personas sonríen en una mesa con laptops, vasos de café y una nota adhesiva; una de ellas señala hacia una pantalla.](/images/blog/como-implementar-capacitacion-en-ingles-empresas-01.webp)
 
-## Preguntas frecuentes sobre cómo implementar una capacitación en inglés
+## Preguntas frecuentes
 
-### ¿Por qué evaluar los puestos antes que a las personas?
+### ¿Cuánto tiempo toma implementar una capacitación en inglés?
 
-Porque no todos los puestos usan el inglés de la misma forma. Definir qué puestos interactúan con clientes extranjeros, cuáles redactan reportes técnicos y cuáles solo leen correos automatizados le permite segmentar a su plantilla por prioridad y atender primero a las áreas críticas para la facturación, alineando el aprendizaje con el negocio.
+Depende del tamaño del equipo y de cuántos puestos se incluyan. La auditoría y la evaluación inicial suelen resolverse antes de arrancar los grupos. Conviene programar el inicio solo cuando ya se conozca el nivel de cada persona y la modalidad esté definida.
 
-### ¿Qué tipo de evaluación de nivel conviene aplicar?
+### ¿Quién debe participar en la auditoría de necesidades?
 
-Conviene sustituir los exámenes de opción múltiple por evaluaciones orales y escritas en vivo. Saber que un empleado domina la gramática en papel no sirve si se congela en una llamada con un proveedor extranjero. Las evaluaciones situacionales muestran las brechas reales de su equipo y evitan invertir en aprobaciones que no aportan a la operación.
+Participan Recursos Humanos, los líderes de las áreas que usan inglés y, de ser posible, algunas personas del equipo. Los líderes conocen las tareas del puesto, y Recursos Humanos coordina presupuesto y horarios. Con esa información se priorizan los grupos y el vocabulario.
 
-### ¿Qué indicadores sirven para medir el programa?
+### ¿Qué conviene medir durante la capacitación?
 
-Además de la asistencia, mida indicadores operativos: la reducción del tiempo de resolución de incidencias documentadas en inglés, la autonomía de los mandos medios en juntas internacionales sin traductor y el incremento en la tasa de cierre de propuestas comerciales bilingües. Así puede mostrar a la Dirección qué cambió en la operación y no solo quién asistió.
+Conviene medir asistencia, avance de nivel y uso del inglés en tareas reales del puesto, como reportes, llamadas o correos. Fijar estos indicadores antes de empezar permite comparar el punto de partida con el resultado y detectar a tiempo si algún grupo necesita ajustes.
 
-### ¿Cómo lograr que el equipo no abandone la capacitación?
+### ¿Cómo evitar que el equipo abandone el curso?
 
-Vincule el aprovechamiento con los planes de carrera o las evaluaciones de desempeño, para que el colaborador tenga un motivo para seguir. La orientación del gerente también pesa: en el Workplace Learning Report de LinkedIn, 56 % de los empleados dijo que dedicaría más tiempo a aprender si su gerente se lo indicara.
+Ayuda programar las sesiones dentro de la jornada, formar grupos de nivel similar y que los líderes apoyen la participación. Explicar al equipo para qué tareas del puesto se usará el inglés da sentido al curso y sostiene la asistencia durante todo el programa.
 
 ## ¿Cómo empezar?
 
-Se empieza por el primer paso: auditar qué puestos necesitan el inglés y para qué tareas, antes de evaluar a las personas. Capacitamos a equipos de empresas en México con programas diseñados por puesto. Cada programa avanza por Sprints de 26 horas ancladas al lenguaje del sector del equipo y cierra con evidencia real (una simulación, un correo, una presentación), evaluada con rúbrica y documentada en una Tarjeta de Resultados para la Dirección. Los instructores son especialistas en idioma de negocios, nativos o bilingües, con experiencia en entornos corporativos.
-
-Si su área de RH quiere estructurar su programa de idiomas con estos pasos, [póngase en contacto con un asesor](#contacto).
+Si desea saber en qué punto se encuentra su equipo, puede solicitar un [diagnóstico de nivel para su equipo, sin costo](https://s-peak.com/diagnostico/) y conocer los programas de [inglés para empresas](https://s-peak.com/idioma/ingles-para-empresas/) de S-Peak. [Contáctenos](#contacto) y platiquemos qué necesita su empresa.
 
 Y si desea seguir más contenido sobre capacitación y desarrollo de talento, puede encontrarnos en [LinkedIn](https://mx.linkedin.com/company/s-peak).
