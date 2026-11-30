@@ -58,12 +58,12 @@ Cuando un cliente, una casa matriz o un proveedor clave opera en ese idioma y su
 
 Imagine una empresa de autopartes cuyo cliente principal, de capital alemán, entrega especificaciones técnicas en alemán. Ese caso justifica capacitar a ingeniería y calidad, pero no a toda la plantilla. Use estas preguntas para evaluar cada idioma:
 
--   **Alemán:** revise si algún cliente, casa matriz o proveedor entrega manuales, especificaciones o auditorías en alemán.
--   **Francés:** revise si tiene operaciones con Canadá francófono o con corporativos franceses y qué idioma usan en sus contratos.
--   **Portugués:** revise si sus compradores o proveedores en Brasil negocian en portugués y quién los atiende hoy.
+-   **[Cursos de alemán para empresas](https://s-peak.com/idioma/aleman-para-empresas/):** revise si algún cliente, casa matriz o proveedor entrega manuales, especificaciones o auditorías en alemán.
+-   **[Cursos de francés para empresas](https://s-peak.com/idioma/frances-para-empresas/):** revise si tiene operaciones con Canadá francófono o con corporativos franceses y qué idioma usan en sus contratos.
+-   **[Cursos de portugués para empresas](https://s-peak.com/idioma/portugues-para-empresas/):** revise si sus compradores o proveedores en Brasil negocian en portugués y quién los atiende hoy.
 -   **Japonés u otro idioma:** revise si el cliente exige comunicación en su idioma o acepta el inglés como lengua de trabajo.
 
-Si la respuesta a todas es que se trabaja en inglés, el programa más rentable es el de inglés empresarial. Para ver qué nivel necesita cada puesto, revise [el nivel de inglés que requiere cada área de la empresa](https://s-peak.com/blog-nivel-ingles-empresas-areas/).
+Si la respuesta a todas es que se trabaja en inglés, el programa más rentable es el de [inglés para empresas](https://s-peak.com/idioma/ingles-para-empresas/). Para ver qué nivel necesita cada puesto, revise [el nivel de inglés que requiere cada área de la empresa](https://s-peak.com/blog-nivel-ingles-empresas-areas/).
 
 ![Un vaso de madera con banderas de varios países sobre un escritorio, y una mujer sonriente con una laptop al fondo.](/images/blog/mejores-idiomas-para-empresas-01.webp)
 
