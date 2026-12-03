@@ -1,7 +1,7 @@
 ---
 title: "Capacitación de personal: cómo diseñar un programa de idiomas que sí completen"
 slug: "capacitacion-personal-programa-idiomas"
-date: "2026-10-30T14:00:18"
+date: "2026-12-03T14:00:18"
 author: "Andrea Ríos"
 excerpt: "Gamificación, métricas de avance y una comparación de modelos para que el seguimiento de un programa de idiomas motive al equipo a terminarlo."
 category: "Implementación del programa"
@@ -63,6 +63,8 @@ Seguimiento del programa de un vistazo:
 | Reconocimientos internos | Logros que la empresa valora | Registro acordado con RH |
 
 Para convertir estos indicadores en un cálculo de retorno, consulte [cómo medir el ROI de la formación en idiomas](https://s-peak.com/roi-capacitacion-idiomas/).
+
+Para ver cómo llegan estos indicadores a Recursos Humanos, los [programas de inglés para empresas](https://s-peak.com/idioma/ingles-para-empresas/) entregan tableros que detallan el avance, la adopción y el impacto del programa. Y para medir el avance hace falta un punto de partida: puede solicitar un [diagnóstico de nivel para su equipo, sin costo](https://s-peak.com/diagnostico/).
 
 ## ¿En qué se distingue un programa diseñado por puesto de uno genérico?
 
