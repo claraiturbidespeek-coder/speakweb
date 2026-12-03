@@ -1,7 +1,7 @@
 ---
 title: "Cómo evaluar a un proveedor de capacitación en idiomas: 10 preguntas clave"
 slug: "evaluar-proveedor-cursos-idiomas-empresas"
-date: "2026-10-26T13:32:10"
+date: "2026-12-03T13:32:10"
 author: "Andrea Ríos"
 excerpt: "Diez preguntas para comparar propuestas de capacitación en idiomas: qué revela cada respuesta y qué señal de alerta debe tener presente antes de firmar."
 category: "Selección de proveedor"
@@ -109,6 +109,6 @@ Pregunte cómo se vincula ese contenido con los objetivos de cada área y cómo 
 
 ## ¿Cómo usar estas preguntas al comparar propuestas?
 
-Pida a cada proveedor que responda las diez preguntas por escrito y compare las respuestas con la tabla. Un programa diseñado por puesto, con avance medible y evidencia para Dirección, es un buen criterio de comparación. Si desea revisar una propuesta con estas preguntas, [póngase en contacto con un asesor](#contacto).
+Pida a cada proveedor que responda las diez preguntas por escrito y compare las respuestas con la tabla. Un programa diseñado por puesto, con avance medible y evidencia para Dirección, es un buen criterio de comparación. Si desea conocer el nivel de su equipo antes de comparar propuestas, puede solicitar un [diagnóstico de nivel para su equipo, sin costo](https://s-peak.com/diagnostico/); si desea revisar una propuesta con estas preguntas, [póngase en contacto con un asesor](#contacto).
 
 Y si desea seguir más contenido sobre capacitación y desarrollo de talento, puede encontrarnos en [LinkedIn](https://mx.linkedin.com/company/s-peak).
