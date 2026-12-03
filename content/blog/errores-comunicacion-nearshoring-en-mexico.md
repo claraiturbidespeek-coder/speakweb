@@ -1,7 +1,7 @@
 ---
 title: "5 errores de comunicación en su primer año de Nearshoring"
 slug: "errores-comunicacion-nearshoring-en-mexico"
-date: "2026-06-05T17:15:42"
+date: "2026-11-30T17:15:42"
 author: "Andrea Ríos"
 excerpt: "Cinco errores de comunicación que suelen aparecer en el primer año de nearshoring, del inglés técnico al seguimiento de objetivos."
 category: "Nearshoring y expansión"

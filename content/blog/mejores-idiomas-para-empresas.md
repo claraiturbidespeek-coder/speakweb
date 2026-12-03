@@ -1,7 +1,7 @@
 ---
 title: "¿Qué idiomas necesita su empresa además del inglés? Cómo decidirlo con datos"
 slug: "mejores-idiomas-para-empresas"
-date: "2026-06-16T10:16:15"
+date: "2026-11-30T10:16:15"
 author: "Andrea Ríos"
 excerpt: "Datos de exportaciones e inversión extranjera en México y un método de tres pasos para decidir qué idiomas para empresas conviene capacitar además del inglés."
 category: "Diagnóstico de necesidades"

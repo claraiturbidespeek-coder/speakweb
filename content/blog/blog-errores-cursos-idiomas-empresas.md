@@ -1,7 +1,7 @@
 ---
 title: "Los 5 errores más comunes al contratar cursos de idiomas para empresas en México (y cómo evitarlos)"
 slug: "blog-errores-cursos-idiomas-empresas"
-date: "2026-05-26T12:41:58"
+date: "2026-11-30T12:41:58"
 author: "Andrea Ríos"
 excerpt: "Los cinco errores que más se repiten al contratar cursos de idiomas para empresas en México y qué pedir al proveedor para evitarlos."
 category: "Selección de proveedor"

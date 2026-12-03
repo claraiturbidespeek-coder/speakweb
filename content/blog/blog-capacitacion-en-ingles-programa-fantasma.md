@@ -1,7 +1,7 @@
 ---
 title: "Por qué fracasan los programas de capacitación en inglés en las empresas"
 slug: "blog-capacitacion-en-ingles-programa-fantasma"
-date: "2026-06-02T16:46:47"
+date: "2026-11-30T16:46:47"
 author: "Andrea Ríos"
 excerpt: "Seis causas por las que un programa de capacitación en inglés termina vacío y las señales que su área de RH puede detectar a tiempo para corregirlo."
 category: "Resultados y ROI"

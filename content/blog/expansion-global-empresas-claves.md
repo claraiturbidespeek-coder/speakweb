@@ -1,7 +1,7 @@
 ---
 title: "Estrategia de expansión global: 4 claves para que su empresa triunfe con idiomas"
 slug: "expansion-global-empresas-claves"
-date: "2026-05-05T19:53:06"
+date: "2026-11-17T19:53:06"
 author: "Andrea Ríos"
 excerpt: "Cuatro claves para sostener la expansión internacional con idiomas: cultura, estrategia de entrada, equipos y evaluación continua."
 category: "Nearshoring y expansión"

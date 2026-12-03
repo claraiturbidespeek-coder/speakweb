@@ -1,7 +1,7 @@
 ---
 title: "Modalidades de capacitación en idiomas para empresas: presencial, híbrida y en línea"
 slug: "modalidad-capacitacion-idiomas-empresas"
-date: "2026-05-06T12:46:43"
+date: "2026-11-17T12:46:43"
 author: "Andrea Ríos"
 category: "Implementación del programa"
 categorySlug: "implementacion-del-programa"

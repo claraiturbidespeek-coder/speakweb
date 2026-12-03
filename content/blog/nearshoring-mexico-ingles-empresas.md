@@ -1,7 +1,7 @@
 ---
 title: "Nearshoring: ¿Qué es y por qué exige inglés empresarial?"
 slug: "nearshoring-mexico-ingles-empresas"
-date: "2026-05-27T14:34:46"
+date: "2026-11-30T14:34:46"
 author: "Andrea Ríos"
 excerpt: "El nearshoring exige inglés empresarial en auditorías, reportes y contratos con el cliente. Vea qué puestos priorizar y cómo medir el nivel de su equipo."
 category: "Nearshoring y expansión"

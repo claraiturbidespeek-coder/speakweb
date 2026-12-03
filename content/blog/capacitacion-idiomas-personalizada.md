@@ -1,7 +1,7 @@
 ---
 title: "Capacitación de idiomas personalizada: El éxito corporativo a su medida"
 slug: "capacitacion-idiomas-personalizada"
-date: "2026-05-06T12:43:07"
+date: "2026-11-30T12:43:07"
 author: "Andrea Ríos"
 excerpt: "Qué se adapta en un programa de idiomas por puesto (contenido, nivel, horarios, modalidad e indicadores) y cómo se ve en cada área de la empresa."
 category: "Implementación del programa"

@@ -1,7 +1,7 @@
 ---
 title: "Inglés para ejecutivos: 6 situaciones clave donde urge una evaluación de inglés"
 slug: "evaluacion-de-ingles-ejecutivos"
-date: "2026-07-06T12:45:23"
+date: "2026-11-30T12:45:23"
 author: "Andrea Ríos"
 excerpt: "Seis situaciones en las que el nivel de inglés de un directivo se pone a prueba y cómo evaluarlo con criterios claros antes de asignar cuentas."
 category: "Diagnóstico de necesidades"

@@ -1,7 +1,7 @@
 ---
 title: "Cómo medir el ROI de la formación en idiomas: beneficios y fórmula para empresas"
 slug: "roi-capacitacion-idiomas"
-date: "2026-05-06T12:46:14"
+date: "2026-11-30T12:46:14"
 author: "Andrea Ríos"
 category: "Resultados y ROI"
 categorySlug: "resultados-y-roi"

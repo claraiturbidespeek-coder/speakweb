@@ -1,7 +1,7 @@
 ---
 title: "Aprender idiomas para el nearshoring en México: cuáles sumar además del inglés"
 slug: "aprender-idiomas-nearshoring-mexico"
-date: "2026-07-06T16:21:22"
+date: "2026-11-30T16:21:22"
 author: "Andrea Ríos"
 excerpt: "El inglés no basta cuando sus socios son de Brasil, Alemania o China. Cómo decidir qué idioma sumar, con datos de inversión y comercio en México."
 category: "Nearshoring y expansión"

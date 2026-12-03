@@ -1,7 +1,7 @@
 ---
 title: "Capacitación de personal: cómo diseñar un programa de idiomas que sí completen"
 slug: "capacitacion-personal-programa-idiomas"
-date: "2026-07-06T14:00:18"
+date: "2026-10-30T14:00:18"
 author: "Andrea Ríos"
 excerpt: "Gamificación, métricas de avance y una comparación de modelos para que el seguimiento de un programa de idiomas motive al equipo a terminarlo."
 category: "Implementación del programa"

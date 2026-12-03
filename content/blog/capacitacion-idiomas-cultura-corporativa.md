@@ -1,7 +1,7 @@
 ---
 title: "Mejores prácticas para integrar la capacitación en idiomas en la cultura corporativa"
 slug: "capacitacion-idiomas-cultura-corporativa"
-date: "2026-05-06T12:45:44"
+date: "2026-11-30T12:45:44"
 author: "Andrea Ríos"
 excerpt: "Cinco prácticas para que el aprendizaje de idiomas forme parte del trabajo diario: valores, liderazgo, entorno, reconocimiento e integración intercultural."
 category: "Resultados y ROI"

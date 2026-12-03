@@ -1,7 +1,7 @@
 ---
 title: "¿Cuánto cuesta un curso de inglés corporativo en México? Cómo auditar una cotización"
 slug: "blog-ingles-corporativo-mexico-precio"
-date: "2026-06-02T18:04:49"
+date: "2026-11-30T18:04:49"
 author: "Andrea Ríos"
 excerpt: "Tres formas de cotizar inglés corporativo, qué debe incluir una propuesta y cómo calcular su costo total antes de firmar y presentarlo a la Dirección."
 category: "Selección de proveedor"

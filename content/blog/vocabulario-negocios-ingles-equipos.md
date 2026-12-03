@@ -1,7 +1,7 @@
 ---
 title: "Vocabulario de negocios en inglés: guía práctica de términos y frases"
 slug: "vocabulario-negocios-ingles-equipos"
-date: "2026-08-31T16:52:04"
+date: "2026-11-23T16:52:04"
 author: "Andrea Ríos"
 excerpt: "Términos por área, 20 palabras clave, frases para llamadas y errores de traducción literal: el vocabulario de negocios en inglés que su equipo debe compartir."
 category: "Implementación del programa"

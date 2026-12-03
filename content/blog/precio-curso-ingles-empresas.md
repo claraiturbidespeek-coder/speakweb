@@ -1,7 +1,7 @@
 ---
 title: "Precio de un curso de inglés: cuánto cuesta capacitar a su equipo"
 slug: "precio-curso-ingles-empresas"
-date: "2026-09-01T00:44:25+00:00"
+date: "2026-11-30T00:44:25+00:00"
 author: "Andrea Ríos"
 excerpt: "Qué define el precio de un curso de inglés para empresas, cómo calcular el presupuesto de su equipo y qué pedir en una cotización, desde $550 MXN por hora."
 category: "Resultados y ROI"

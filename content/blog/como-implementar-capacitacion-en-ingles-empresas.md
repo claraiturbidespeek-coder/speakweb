@@ -1,7 +1,7 @@
 ---
 title: "Cómo implementar una capacitación en inglés en su empresa: 5 pasos para que su equipo no la abandone"
 slug: "como-implementar-capacitacion-en-ingles-empresas"
-date: "2026-06-15T12:37:29"
+date: "2026-11-30T12:37:29"
 author: "Andrea Ríos"
 excerpt: "Cinco pasos para implementar una capacitación en inglés en su empresa: necesidades, nivel real, modalidad, indicadores y participación."
 category: "Implementación del programa"

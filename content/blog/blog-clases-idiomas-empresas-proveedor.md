@@ -1,7 +1,7 @@
 ---
 title: "Clases de idiomas para empresas: ¿Proveedor genérico o aliado corporativo?"
 slug: "blog-clases-idiomas-empresas-proveedor"
-date: "2026-05-27T11:32:06"
+date: "2026-11-30T11:32:06"
 author: "Andrea Ríos"
 excerpt: "Qué distingue a una escuela masiva de un aliado corporativo en diseño, seguimiento y continuidad, y en qué casos basta un proveedor genérico."
 category: "Selección de proveedor"

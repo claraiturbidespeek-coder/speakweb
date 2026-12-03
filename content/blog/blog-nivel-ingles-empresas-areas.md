@@ -1,7 +1,7 @@
 ---
 title: "Inglés para empresas: ¿Qué nivel necesita cada área de su organización?"
 slug: "blog-nivel-ingles-empresas-areas"
-date: "2026-05-26T13:16:02"
+date: "2026-11-30T13:16:02"
 author: "Andrea Ríos"
 excerpt: "Cada área usa el inglés para tareas distintas. Conozca los niveles del MCER, qué nivel necesita Ventas, TI y Dirección y cómo diagnosticarlo paso a paso."
 category: "Diagnóstico de necesidades"

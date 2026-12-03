@@ -1,7 +1,7 @@
 ---
 title: "Cómo evaluar a un proveedor de capacitación en idiomas: 10 preguntas clave"
 slug: "evaluar-proveedor-cursos-idiomas-empresas"
-date: "2026-06-05T13:32:10"
+date: "2026-10-26T13:32:10"
 author: "Andrea Ríos"
 excerpt: "Diez preguntas para comparar propuestas de capacitación en idiomas: qué revela cada respuesta y qué señal de alerta debe tener presente antes de firmar."
 category: "Selección de proveedor"
