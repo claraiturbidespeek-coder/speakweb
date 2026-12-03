@@ -61,8 +61,6 @@ Juntar a un ingeniero de desarrollo, a un ejecutivo de ventas y a un analista de
 
 Para corregirlo, arme los grupos por área y por nivel. La guía sobre [el nivel de inglés que requiere cada área de la empresa](https://s-peak.com/blog-nivel-ingles-empresas-areas/) ayuda a definir ese punto de partida, y un [diagnóstico de nivel para equipos](https://s-peak.com/diagnostico/) entrega el nivel de cada colaborador y una propuesta de grupos.
 
-![Mujer sonriente con audífonos en un ambiente casero tipo sala de estar, con notas adhesivas de vocabulario sobre la mesa.](/images/blog/blog-capacitacion-en-ingles-programa-fantasma-01.webp)
-
 ### 4. Horarios rígidos frente a la operación diaria
 
 Un proveedor que exige un horario fijo y cobra las cancelaciones sin reposición obliga al colaborador a elegir entre su urgencia operativa y su clase. Los viajes de trabajo y los cierres de mes convierten las cancelaciones en abandono definitivo.

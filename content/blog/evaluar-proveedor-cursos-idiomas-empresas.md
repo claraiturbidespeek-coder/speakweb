@@ -18,8 +18,6 @@ hasLeadForm: true
 
 Imagine que su área de Recursos Humanos recibe tres propuestas de capacitación en idiomas con precios y promesas muy parecidos, y debe elegir en una semana. Saber cómo evaluar a un proveedor de capacitación en idiomas evita decidir por intuición o por la tarifa más baja. Esta nota reúne diez preguntas para hacerle antes de contratarlo, con lo que revela cada respuesta y la señal de alerta correspondiente. Las preparamos desde la experiencia de S-Peak, que cuenta con registro ante la STPS y capacita a equipos de empresas en México en seis idiomas.
 
-![Tres hombres con traje sonríen en una mesa con banderas de Reino Unido, Estados Unidos y Alemania; dos se dan la mano.](/images/blog/evaluar-proveedor-cursos-idiomas-empresas-01.webp)
-
 ## ¿Qué preguntas debe hacerle a un proveedor de capacitación en idiomas antes de contratarlo?
 
 Debe preguntarle cómo personaliza los programas, cómo mide el avance, quién imparte las clases, qué flexibilidad ofrece y qué incluye el precio. Las diez preguntas siguientes cubren esos puntos y funcionan como un checklist para comparar propuestas en igualdad de condiciones, con una respuesta esperada y una señal de alerta en cada caso.

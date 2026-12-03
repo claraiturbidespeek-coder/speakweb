@@ -80,8 +80,6 @@ Directores, gerentes senior y tomadores de decisiones enfrentan escenarios donde
 -   **Decidir:** gestión de crisis y debates en comités internacionales.
 -   **Documentar:** redacción de contratos y minutas con precisión.
 
-![Mujer sonriente con una bandera del Reino Unido y un portapapeles.](/images/blog/blog-nivel-ingles-empresas-areas-01.webp)
-
 ## ¿En qué se distingue el inglés de negocios del conversacional?
 
 El inglés de negocios usa expresiones más precisas y orientadas a la acción que el conversacional, y esa diferencia se nota en cómo suena un directivo frente a clientes e inversionistas.

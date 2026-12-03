@@ -34,8 +34,6 @@ Los errores de un vistazo:
 | No unificar el vocabulario técnico | Cada colaborador traduce manuales y reportes a su manera | Un glosario bilingüe definido con las áreas técnicas desde el inicio |
 | Tratar la capacitación como beneficio | Se ofrece como prestación, sin metas ni seguimiento | Vincularla con los objetivos del negocio y medirla |
 
-![Dos hombres sentados frente a una laptop y una mujer de pie que sonríe, con un mapamundi oscuro en la pared.](/images/blog/errores-comunicacion-nearshoring-en-mexico-01.webp)
-
 ### Error 1: Suponer que el inglés conversacional basta para la operación técnica
 
 Un buen inglés de entrevista no garantiza que una persona pueda sostener la operación técnica en ese idioma. Es común contratar ingenieros o supervisores porque "hablan buen inglés", y después descubrir que una conversación de cortesía es muy distinta de situaciones como estas:

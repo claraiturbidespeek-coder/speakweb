@@ -43,8 +43,6 @@ Las seis situaciones de un vistazo:
 | Networking y cenas de negocios | Conversar con naturalidad con pares internacionales | Expresión oral y comprensión auditiva |
 | Equipos multiculturales a distancia | Dar instrucciones claras y delegar | Escritura y expresión oral |
 
-![Cinco personas aplauden y sonríen alrededor de una mesa de juntas con una laptop, frente a una pantalla con gráficas.](/images/blog/evaluacion-de-ingles-ejecutivos-01.webp)
-
 -   **Juntas de consejo internacionales:** un directivo con nivel insuficiente tiende a participar menos en las videollamadas globales, y las decisiones se toman sin su voz. Si es el caso de sus directores, revise [cómo aprende inglés un ejecutivo ocupado](https://s-peak.com/como-aprende-ingles-un-ejecutivo-ocupado-metodologia-tiempos-y-expectativas-reales/) para resolverlo sin afectar su agenda.
 -   **Negociaciones y contratos:** entender los matices de una cláusula exige vocabulario técnico, y una mala interpretación puede traer consecuencias legales.
 -   **Crisis operativas:** cuando una planta se detiene o un software falla, la comunicación con los equipos en el extranjero debe ser inmediata, y un nivel insuficiente puede alargar la resolución.

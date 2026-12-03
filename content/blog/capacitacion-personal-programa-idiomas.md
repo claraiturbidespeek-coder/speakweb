@@ -74,8 +74,6 @@ Se distingue en tres aspectos: el enfoque de las clases, los horarios y los indi
 | Horarios | Clases fijas que coinciden con la operación diaria | Sesiones flexibles que se ajustan a la agenda del equipo |
 | Indicadores | Exámenes escritos teóricos | Evaluaciones de desempeño en tareas del puesto |
 
-![Cinco profesionales sentados a una mesa de juntas con laptops y cuadernos, atentos a una presentación.](/images/blog/capacitacion-personal-programa-idiomas-01.webp)
-
 ## Preguntas frecuentes sobre el seguimiento de un programa de idiomas
 
 ### ¿Qué es la gamificación en un programa de idiomas?

@@ -44,8 +44,6 @@ Los escenarios de un vistazo:
 
 Un reporte mal estructurado puede retrasar una orden de compra crítica, y una cláusula mal entendida puede poner en riesgo la relación comercial.
 
-![Una mujer sonriente sostiene banderas de Canadá, Italia, Estados Unidos, Reino Unido, Alemania y Francia.](/images/blog/blog-nearshoring-mexico-ingles-empresas-01.webp)
-
 ## ¿Qué puestos tienen hoy menos nivel de inglés?
 
 Los puestos técnicos y de mantenimiento tienen el puntaje más bajo entre las funciones que mide el EF English Proficiency Index para México.

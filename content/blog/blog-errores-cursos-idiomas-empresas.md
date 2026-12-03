@@ -88,8 +88,6 @@ En conjunto, los cinco errores describen a un proveedor que vende contenido gen�
 
 Se justifica mostrando qué mejora en el negocio y cómo se medirá el avance, y no solo cuántas personas asistieron.
 
-![Una mujer de saco a cuadros sonríe mientras habla por teléfono junto a un mapamundi en una pared de ladrillo.](/images/blog/blog-errores-cursos-idiomas-empresas-01.webp)
-
 Cuando presenta un proyecto de capacitación ante la Dirección general o finanzas, la pregunta del millón siempre será: *¿Cuál es el retorno de inversión (ROI)?* Para justificar cada peso, **la estrategia debe transformarse de un simple beneficio laboral a un pilar de crecimiento del negocio.**
 
 La Association for Talent Development (ATD), con el patrocinio de Zensai, encuestó a 277 profesionales de desarrollo de talento sobre cómo evalúan sus programas de aprendizaje.

@@ -33,8 +33,6 @@ Los idiomas de un vistazo:
 | [Francés para empresas](https://s-peak.com/idioma/frances-para-empresas/) | Si su casa matriz o cliente es francés o de Canadá francófono | Ingeniería, ventas, dirección |
 | Mandarín | Si su cliente o proveedor es chino o tiene operación en México | Compras, supervisión de proveedores |
 
-![Varias manos colocan chinchetas de colores sobre un mapa de ciudad, con notas adhesivas y una lupa sobre la mesa.](/images/blog/aprender-idiomas-nearshoring-mexico-01.webp)
-
 ## ¿Cuánto pesan Alemania y Brasil en la inversión y el comercio de México?
 
 Pesan de forma muy distinta, y por eso el segundo idioma se decide por socio y no por tendencia.

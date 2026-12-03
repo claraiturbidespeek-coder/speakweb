@@ -33,8 +33,6 @@ En términos generales, la comparación se resume así:
 | Flexibilidad | Horarios y formatos fijos | Opciones de horario y modalidad (presencial, en línea o híbrida) |
 | Administración | Las altas, bajas y cambios de grupo recaen en RH | El proveedor gestiona altas, bajas y cambios de grupo |
 
-![Mujer con diadema con micrófono habla frente a una laptop, con un globo terráqueo en primer plano y un mapamundi en la pared.](/images/blog/blog-clases-idiomas-empresas-proveedor-01.webp)
-
 ### El método pensado para el público general
 
 Las academias tradicionales suelen atender a niños, universitarios o adultos que aprenden por gusto o por desarrollo personal, y sus libros y dinámicas responden a ese ritmo escolar. Cuando abren una división para empresas, es posible que el material siga siendo el mismo. Un equipo de finanzas o de ingeniería necesita practicar una junta de resultados, una auditoría o una negociación, no ejercicios cotidianos que no se parecen a su trabajo.

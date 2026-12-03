@@ -65,8 +65,6 @@ Para comparar en igualdad de condiciones, calcule el costo total: horas por tari
 
 La propuesta con la tarifa más baja resulta la más cara cuando se suma lo que cobra aparte. Los montos son un ejemplo de cálculo, no tarifas de ningún proveedor.
 
-![Una mujer de cabello canoso escribe en una mesa frente a una persona sentada, con una bandera de Estados Unidos al fondo.](/images/blog/blog-ingles-corporativo-mexico-precio-01.webp)
-
 Si además quiere identificar las señales de un curso deficiente, revise [las causas reales por las que los equipos abandonan la capacitación de idiomas](https://s-peak.com/blog-capacitacion-en-ingles-programa-fantasma/).
 
 ## ¿Cómo justificar la inversión en inglés ante la Dirección General?

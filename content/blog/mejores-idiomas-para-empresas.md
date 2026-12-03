@@ -65,8 +65,6 @@ Imagine una empresa de autopartes cuyo cliente principal, de capital alemán, en
 
 Si la respuesta a todas es que se trabaja en inglés, el programa más rentable es el de [inglés para empresas](https://s-peak.com/idioma/ingles-para-empresas/). Para ver qué nivel necesita cada puesto, revise [el nivel de inglés que requiere cada área de la empresa](https://s-peak.com/blog-nivel-ingles-empresas-areas/).
 
-![Un vaso de madera con banderas de varios países sobre un escritorio, y una mujer sonriente con una laptop al fondo.](/images/blog/mejores-idiomas-para-empresas-01.webp)
-
 ## ¿Cómo elegir el idioma de su equipo en tres pasos?
 
 Revise de dónde viene el capital, en qué idioma se redactan las propuestas y qué áreas lo usan a diario.

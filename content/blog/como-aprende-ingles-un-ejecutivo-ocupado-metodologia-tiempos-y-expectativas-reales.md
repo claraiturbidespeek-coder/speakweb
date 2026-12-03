@@ -38,8 +38,6 @@ Los métodos tradicionales B2C asumen que el alumno tiene bloques de tiempo libr
 
 Intentar forzar un esquema rígido solo provoca fatiga cognitiva y ausentismo. La formación a este nivel debe ser ágil, quirúrgica y directamente aplicable a los retos que el líder enfrentará al día siguiente de su sesión.
 
-![Un profesionista enfocado revisando material interactivo de un curso de inglés para ejecutivos en su dispositivo móvil.](/images/blog/como-aprende-ingles-un-ejecutivo-ocupado-metodologia-tiempos-y-expectativas-reales-01.webp)
-
 ## Pilares de un curso de inglés para ejecutivos altamente eficiente
 
 Para que un curso de inglés para ejecutivos funcione, la metodología debe adaptarse a la neurociencia del aprendizaje de adultos (andragogía) y a la optimización del tiempo. Publicaciones de la [Harvard Business Review](https://hbr.org/2019/02/making-learning-a-part-of-everyday-work) señalan que **el desarrollo de capacidades en entornos corporativos de alta presión solo es efectivo cuando el aprendizaje se integra de forma orgánica en el flujo de trabajo diario.**

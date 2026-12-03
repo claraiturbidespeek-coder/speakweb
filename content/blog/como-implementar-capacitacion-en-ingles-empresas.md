@@ -74,8 +74,6 @@ La asistencia se sostiene cuando las personas ven para qué sirve el curso en su
 
 El respaldo de la dirección y de los líderes de área pesa en la participación. Esa relación se explica en [capacitación de idiomas y cultura corporativa](https://s-peak.com/capacitacion-idiomas-cultura-corporativa/).
 
-![Tres personas sonríen en una mesa con laptops, vasos de café y una nota adhesiva; una de ellas señala hacia una pantalla.](/images/blog/como-implementar-capacitacion-en-ingles-empresas-01.webp)
-
 ## Preguntas frecuentes
 
 ### ¿Cuánto tiempo toma implementar una capacitación en inglés?
