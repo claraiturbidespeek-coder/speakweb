@@ -1,9 +1,9 @@
 ---
 title: "Clases de idiomas para empresas: ¿Proveedor genérico o aliado corporativo?"
 slug: "blog-clases-idiomas-empresas-proveedor"
-date: "2026-11-30T11:32:06"
+date: "2026-12-07T12:30:00"
 author: "Andrea Ríos"
-excerpt: "Qué distingue a una escuela masiva de un aliado corporativo en diseño, seguimiento y continuidad, y en qué casos basta un proveedor genérico."
+excerpt: "Qué distingue a una escuela masiva de un aliado corporativo en diseño, seguimiento y continuidad, y en qué casos basta un proveedor genérico o un profesor particular."
 category: "Selección de proveedor"
 categorySlug: "seleccion-de-proveedor"
 tags: []
@@ -16,7 +16,7 @@ readingTime: 6
 hasLeadForm: true
 ---
 
-Imagine que Dirección le pide a su área de Recursos Humanos contratar clases de idiomas para empresas con urgencia, y las dos primeras cotizaciones llegan de una escuela conocida y de una plataforma de licencias. Ambas parecen razonables, pero responden a necesidades distintas. Esta nota compara a un proveedor genérico con un aliado corporativo según criterios que usted puede verificar, para que elija en función de lo que su equipo necesita. La preparamos desde la experiencia de S-Peak, que capacita a equipos de empresas en México en seis idiomas.
+Imagine que Dirección le pide a su área de Recursos Humanos contratar clases de idiomas para empresas con urgencia, y las dos primeras cotizaciones llegan de una escuela conocida y de una plataforma de licencias. Ambas parecen razonables, pero responden a necesidades distintas. Esta nota compara a un proveedor genérico y a un profesor particular con un aliado corporativo según criterios que usted puede verificar, para que elija en función de lo que su equipo necesita. La preparamos desde la experiencia de S-Peak, que capacita a equipos de empresas en México en seis idiomas.
 
 ## ¿En qué se diferencia un proveedor genérico de un aliado corporativo?
 
@@ -24,14 +24,14 @@ Un proveedor genérico ofrece un programa estándar para un público amplio, mie
 
 En términos generales, la comparación se resume así:
 
-| Criterio | Proveedor genérico | Aliado corporativo |
-| --- | --- | --- |
-| Diseño del contenido | Material general, pensado para un público variado | Contenido adaptado a las tareas de cada puesto |
-| Seguimiento | Reportes de asistencia o de uso de la plataforma | Evidencia de desempeño que Dirección puede revisar |
-| Continuidad docente | Grupos que pueden cambiar de instructor sin un relevo planeado | Relevo planeado para conservar el hilo del aprendizaje |
-| Reportes para RH | Informes estándar | Informes ligados a los objetivos de cada área |
-| Flexibilidad | Horarios y formatos fijos | Opciones de horario y modalidad (presencial, en línea o híbrida) |
-| Administración | Las altas, bajas y cambios de grupo recaen en RH | El proveedor gestiona altas, bajas y cambios de grupo |
+| Criterio | Proveedor genérico | Profesor particular | Aliado corporativo |
+| --- | --- | --- | --- |
+| Diseño del contenido | Material general, pensado para un público variado | Depende de cada profesor; si son varios, cada uno trabaja con su propio método. | Contenido adaptado a las tareas de cada puesto |
+| Seguimiento | Reportes de asistencia o de uso de la plataforma | Lo que cada profesor reporte por su cuenta, sin un formato común. | Evidencia de desempeño que Dirección puede revisar |
+| Continuidad docente | Grupos que pueden cambiar de instructor sin un relevo planeado | Si el profesor se enferma, cambia de trabajo o deja de dar clases, el grupo puede quedarse sin clase hasta encontrar a alguien más. | Relevo planeado para conservar el hilo del aprendizaje |
+| Reportes para RH | Informes estándar | Depende de cada profesor; con varios, cada uno reporta distinto. | Informes ligados a los objetivos de cada área |
+| Flexibilidad | Horarios y formatos fijos | Muy flexible para una o dos personas, dentro de la agenda de una sola persona y de los idiomas que domina. | Opciones de horario y modalidad (presencial, en línea o híbrida) |
+| Administración | Las altas, bajas y cambios de grupo recaen en RH | RH coordina pagos, comprobantes y altas con cada profesor por separado. | El proveedor gestiona altas, bajas y cambios de grupo |
 
 ### El método pensado para el público general
 
@@ -51,6 +51,10 @@ Con ese enfoque, el programa deja de medirse por horas contratadas y se mide por
 Un proveedor genérico basta cuando la necesidad es puntual y de bajo riesgo para la operación, por ejemplo, un colaborador que desea practicar vocabulario general o un curso corto sin impacto directo en clientes ni auditorías. En esos casos, un programa estándar cubre el objetivo y no justifica una inversión mayor.
 
 La situación cambia cuando el idioma interviene en negociaciones, reportes o juntas con socios extranjeros. Allí conviene un programa por puesto y con seguimiento, como los [programas de idiomas para empresas](https://s-peak.com/idioma/). Para revisar los fallos más frecuentes en esa decisión, lea los [errores al contratar cursos de idiomas para empresas](https://s-peak.com/blog-errores-cursos-idiomas-empresas/).
+
+## ¿Y si contratamos a un profesor particular?
+
+Un profesor particular puede ser buena opción para una o dos personas que quieren practicar conversación o prepararse para algo puntual. Cuando el programa abarca a varios equipos, sedes o idiomas, conviene revisar tres cosas antes de decidir: qué pasa con las clases si el profesor falta o deja el proyecto, quién entrega los comprobantes y los reportes que pide RH, y si tiene registro vigente ante la STPS como agente capacitador externo. Esta última pregunta vale igual para un proveedor que para un profesor independiente, porque los dos pueden registrarse. Si lo que se busca es ahorrar, conviene comparar el costo total y no solo la tarifa por hora, incluido el tiempo que RH dedica a coordinar a cada profesor. Para revisar esto y otros puntos, consulte las [diez preguntas para evaluar a un proveedor](https://s-peak.com/evaluar-proveedor-cursos-idiomas-empresas/).
 
 ## ¿Qué debe tener un proveedor para acompañar a un equipo de trabajo?
 
