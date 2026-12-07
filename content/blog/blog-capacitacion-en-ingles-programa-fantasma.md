@@ -89,6 +89,8 @@ Muchos programas no fracasan por el nivel de inglés del equipo, sino porque est
 - El jefe directo no respalda la asistencia.
 - La persona no ve su propio progreso.
 
+Este problema no afecta a una sola área. El colaborador lo vive como una interrupción cuyo contenido no podrá aplicar y que, además, le acumula trabajo pendiente. Recursos Humanos enfrenta una asistencia baja y debe justificar una inversión que no muestra resultados. La Dirección, por su parte, termina viendo el programa como un gasto y no como una inversión. Por eso el reto no es convencer a la gente de asistir, sino diseñar sesiones cuyo valor sea evidente desde la primera: cuando la capacitación facilita el trabajo, los propios participantes piden más. Esta idea parte de una [publicación de Nicolás Blondel en LinkedIn](https://www.linkedin.com/posts/nicolasblondel_por-qu%C3%A9-no-funcionan-los-programas-de-capacitaci%C3%B3n-ugcPost-7374090334164885505-z4jQ/).
+
 El respaldo del gerente pesa más de lo que parece. Según el [Workplace Learning Report 2018 de LinkedIn](https://news.linkedin.com/2018/2/linkedin-workplace-learning-report-2018), el 56 % de los empleados dedicaría más tiempo a aprender si su gerente se lo indicara.
 
 La alineación con el negocio también cuenta. De acuerdo con ATD ("The Future of Evaluating Learning and Measuring Impact", abril 2025), solo el 43 % de los profesionales de desarrollo de talento dice que sus metas de negocio y de aprendizaje sí están alineadas ([ATD, 2025](https://www.td.org/content/press-release/atd-research-organizations-struggle-with-measuring-the-impact-of-training)).
