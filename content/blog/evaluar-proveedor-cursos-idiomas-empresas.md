@@ -1,7 +1,7 @@
 ---
 title: "Cómo evaluar a un proveedor de capacitación en idiomas: 10 preguntas clave"
 slug: "evaluar-proveedor-cursos-idiomas-empresas"
-date: "2026-12-03T13:32:10"
+date: "2026-12-07T13:00:00"
 author: "Andrea Ríos"
 excerpt: "Diez preguntas para comparar propuestas de capacitación en idiomas: qué revela cada respuesta y qué señal de alerta debe tener presente antes de firmar."
 category: "Selección de proveedor"
@@ -88,6 +88,23 @@ Si su empresa opera con turnos o con plantas en distintas regiones, el proveedor
 ### Pregunta 10: ¿Sus costos y propuestas comerciales son integrales o modulares?
 
 Una propuesta integral detalla qué incluye cada concepto, y le permite justificar la inversión ante Finanzas. Una modular suma cobros adicionales que aparecen durante el año fiscal. Para revisar los montos con criterio, consulte [cómo auditar una cotización de inglés corporativo](https://s-peak.com/blog-ingles-corporativo-mexico-precio/).
+
+## Hoja para comparar propuestas
+
+Use esta hoja para comparar dos o tres cotizaciones con los mismos criterios: pida la evidencia de cada fila y anote lo que responda cada proveedor.
+
+| Pregunta | Qué evidencia pedir | Propuesta A | Propuesta B |
+| --- | --- | --- | --- |
+| 1. Personalización por área | Ejemplos de contenido para dos de sus áreas | | |
+| 2. Medición del avance | Un reporte real, legible para Dirección | | |
+| 3. Continuidad docente | Perfil de instructores y procedimiento de relevo | | |
+| 4. Flexibilidad | Reglamento de cancelaciones por escrito | | |
+| 5. Persona dedicada | Nombre del contacto y tiempo de respuesta | | |
+| 6. Costos incluidos | Por escrito: evaluaciones, exámenes y constancias | | |
+| 7. Deserción | Alertas tempranas y planes de contención | | |
+| 8. Material didáctico | Material de comunicación técnica y liderazgo | | |
+| 9. Horarios | Calendario tipo para uno de sus turnos | | |
+| 10. Propuesta comercial | Cada concepto detallado por escrito | | |
 
 ## Preguntas frecuentes sobre cómo evaluar a un proveedor de capacitación en idiomas
 
