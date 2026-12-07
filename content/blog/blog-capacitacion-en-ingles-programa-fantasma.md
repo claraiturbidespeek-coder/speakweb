@@ -1,11 +1,11 @@
 ---
 title: "Por qué fracasan los programas de capacitación en inglés en las empresas"
 slug: "blog-capacitacion-en-ingles-programa-fantasma"
-date: "2026-11-30T16:46:47"
+date: "2026-12-07T12:10:00"
 author: "Andrea Ríos"
 excerpt: "Seis causas por las que un programa de capacitación en inglés termina vacío y las señales que su área de RH puede detectar a tiempo para corregirlo."
-category: "Resultados y ROI"
-categorySlug: "resultados-y-roi"
+category: "Implementación del programa"
+categorySlug: "implementacion-del-programa"
 tags: []
 featuredImage: "/images/blog/portada-blog-capacitacion-en-ingles-programa-fantasma.webp"
 featuredImageAlt: "Ilustración isométrica de una silla de oficina vacía junto a una gráfica con flecha descendente y libros apilados."
@@ -78,6 +78,22 @@ Para corregirlo, evalúe habilidades reales, sobre todo la expresión oral, con 
 Una aplicación de bajo costo o una escuela que improvisa un área de empresas entrega contenido, pero no gestiona el programa. Alguien debe dar seguimiento a quienes se rezagan, reponer sesiones y reportar resultados a RH.
 
 Para corregirlo, pregunte quién hará esas tareas del lado del proveedor, con qué frecuencia y con qué reporte. Para comparar propuestas con ese criterio, revise [cómo auditar una cotización de inglés corporativo](https://s-peak.com/blog-ingles-corporativo-mexico-precio/).
+
+## Cuando el programa se percibe como pérdida de tiempo
+
+Muchos programas no fracasan por el nivel de inglés del equipo, sino porque este los percibe como una pérdida de tiempo. Cuando eso ocurre, la clase es lo primero que se sacrifica frente a una urgencia. Esa percepción suele tener cinco orígenes:
+
+- El contenido no se parece al trabajo de la persona.
+- Los horarios chocan con la operación.
+- Nadie reconoce el avance.
+- El jefe directo no respalda la asistencia.
+- La persona no ve su propio progreso.
+
+El respaldo del gerente pesa más de lo que parece. Según el [Workplace Learning Report 2018 de LinkedIn](https://news.linkedin.com/2018/2/linkedin-workplace-learning-report-2018), el 56 % de los empleados dedicaría más tiempo a aprender si su gerente se lo indicara.
+
+La alineación con el negocio también cuenta. De acuerdo con ATD ("The Future of Evaluating Learning and Measuring Impact", abril 2025), solo el 43 % de los profesionales de desarrollo de talento dice que sus metas de negocio y de aprendizaje sí están alineadas ([ATD, 2025](https://www.td.org/content/press-release/atd-research-organizations-struggle-with-measuring-the-impact-of-training)).
+
+Para demostrar valor, ofrezca contenido por puesto, sesiones en horario laboral, un jefe directo que actúe como patrocinador, indicadores visibles y reconocimiento del avance. Puede ver cómo [implementar la capacitación en su empresa](https://s-peak.com/como-implementar-capacitacion-en-ingles-empresas/), cómo [integrarla en la cultura corporativa](https://s-peak.com/capacitacion-idiomas-cultura-corporativa/) y qué cambia en [un programa por puesto](https://s-peak.com/capacitacion-idiomas-personalizada/).
 
 ## Preguntas frecuentes sobre programas de inglés que se abandonan
 
