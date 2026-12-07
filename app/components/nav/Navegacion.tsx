@@ -3,13 +3,13 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Desplegable from "./Desplegable";
+import PanelRecursos from "./PanelRecursos";
 import {
   anclasDeRuta,
   ENLACE_INDICE_IDIOMAS,
   ENLACES_EQUIPOS,
   ENLACES_IDIOMAS,
   ENLACE_CLIENTES,
-  ENLACES_RECURSOS,
   ENLACES_SUELTOS,
 } from "./secciones";
 import { irACasosDeExito } from "./irACasosDeExito";
@@ -93,7 +93,9 @@ export default function Navegacion() {
           </li>
         ))}
         <li className={styles.item}>
-          <Desplegable etiqueta="Recursos" enlaces={ENLACES_RECURSOS} />
+          <Desplegable etiqueta="Recursos" abrirAlPasar>
+            <PanelRecursos tono="claro" />
+          </Desplegable>
         </li>
       </ul>
     </nav>

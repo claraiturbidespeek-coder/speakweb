@@ -34,14 +34,37 @@ export const ENLACES_EQUIPOS = [
    Equipos y Conózcanos en los dos menús, el en línea y el de celular. */
 export const ENLACE_CLIENTES = { nombre: "Clientes", ruta: "/#proyectos" };
 
-/* Recursos: desplegable como Idiomas y Equipos. Abre con su página, el
-   Centro de Recursos (/blog/), como Idiomas abre con su índice, y detrás el
-   diagnóstico. Va el último en la barra en línea, en el sitio que tenía como
-   enlace suelto, y tercero entre los desplegables del panel de celular. */
-export const ENLACES_RECURSOS = [
-  { nombre: "Todos los recursos", ruta: "/blog/" },
-  { nombre: "Diagnóstico para su compañía", ruta: "/diagnostico/" },
+/* Recursos: mega menú y no lista. Va el último en la barra en línea y tercero
+   entre los desplegables del panel de celular; los dos pintan lo mismo con
+   PanelRecursos.tsx.
+
+   Dos columnas: «Empiece aquí», con la guía completa y el diagnóstico, y «Por
+   tema», un enlace por categoría del blog que abre /blog/ con el filtro ya
+   puesto (`?categoria=`, que ListadoBlog lee de la URL). El texto de cada tema
+   es el del menú, no el nombre de la categoría. Los iconos salen del registro
+   de Icono.tsx y no se repiten dentro del panel. */
+export const GUIA_RECURSOS = {
+  antetitulo: "Guía completa",
+  titulo: "Capacitación de idiomas para empresas",
+  texto: "Todo lo que hay que decidir, en una página",
+  ruta: "/capacitacion-de-idiomas-para-empresas/",
+};
+
+export const ENLACE_DIAGNOSTICO = {
+  nombre: "Diagnóstico para su compañía",
+  ruta: "/diagnostico/",
+  icono: "portapapelesCheck",
+};
+
+export const TEMAS_RECURSOS = [
+  { nombre: "ROI y resultados", ruta: "/blog/?categoria=resultados-y-roi", icono: "tendencia" },
+  { nombre: "Diagnóstico y nivel por área", ruta: "/blog/?categoria=diagnostico-de-necesidades", icono: "diana" },
+  { nombre: "Elegir proveedor y costos", ruta: "/blog/?categoria=seleccion-de-proveedor", icono: "balanza" },
+  { nombre: "Implementación", ruta: "/blog/?categoria=implementacion-del-programa", icono: "bandera" },
+  { nombre: "Nearshoring", ruta: "/blog/?categoria=nearshoring-y-expansion", icono: "globo" },
 ];
+
+export const ENLACE_TODOS_ARTICULOS = { nombre: "Todos los artículos", ruta: "/blog/" };
 
 export const ENLACES_SUELTOS = [
   // Clientes, oculta. La página sigue en app/clientes/ y en pie; solo se retiró

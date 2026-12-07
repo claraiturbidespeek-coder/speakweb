@@ -8,10 +8,10 @@ import {
   ENLACES_EQUIPOS,
   ENLACES_IDIOMAS,
   ENLACE_CLIENTES,
-  ENLACES_RECURSOS,
   ENLACES_SUELTOS,
 } from "./secciones";
 import { irACasosDeExito } from "./irACasosDeExito";
+import PanelRecursos from "./PanelRecursos";
 import useModoLanding from "./useModoLanding";
 import styles from "./nav.module.css";
 
@@ -38,7 +38,8 @@ import styles from "./nav.module.css";
    con un botón para volver. Ese cambio lo gobierna `data-detalle`, y el CSS lo
    ignora por encima del breakpoint.
 
-   Idiomas, Equipos y Recursos despliegan su lista. Clientes y Conózcanos no
+   Idiomas y Equipos despliegan su lista; Recursos, el contenido de su mega
+   menú en una sola columna. Clientes y Conózcanos no
    despliegan nada: navegan (Clientes, a la sección de casos de éxito de la
    página o del home). Se distinguen por ir tras
    una separación, sin el fondo de seleccionado y con una flecha en lugar del
@@ -46,7 +47,9 @@ import styles from "./nav.module.css";
    derecha no deberían verse igual. */
 
 type Enlace = { nombre: string; ruta: string };
-type Grupo = { clave: string; etiqueta: string; enlaces: Enlace[] };
+/* Recursos no lleva `enlaces`: su contenido es PanelRecursos, el mismo del
+   mega menú en una sola columna. */
+type Grupo = { clave: string; etiqueta: string; enlaces?: Enlace[] };
 
 export default function MenuCompleto() {
   const dialogo = useRef<HTMLDialogElement>(null);
@@ -63,7 +66,7 @@ export default function MenuCompleto() {
       enlaces: [ENLACE_INDICE_IDIOMAS, ...ENLACES_IDIOMAS],
     },
     { clave: "equipos", etiqueta: "Equipos", enlaces: ENLACES_EQUIPOS },
-    { clave: "recursos", etiqueta: "Recursos", enlaces: ENLACES_RECURSOS },
+    { clave: "recursos", etiqueta: "Recursos" },
   ];
 
   const activo = grupos.find((g) => g.clave === seleccion) ?? grupos[0];
@@ -223,15 +226,19 @@ export default function MenuCompleto() {
                 <main>, y un encabezado aquí sería el primero de cada página,
                 por delante de su H1. El aspecto lo da la clase. */}
             <p className={styles.contenidoTitulo}>{activo.etiqueta}</p>
-            <ul className={styles.contenidoLista}>
-              {activo.enlaces.map((e) => (
-                <li key={e.ruta}>
-                  <Link className={styles.panelEnlace} href={e.ruta}>
-                    {e.nombre}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            {activo.enlaces ? (
+              <ul className={styles.contenidoLista}>
+                {activo.enlaces.map((e) => (
+                  <li key={e.ruta}>
+                    <Link className={styles.panelEnlace} href={e.ruta}>
+                      {e.nombre}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <PanelRecursos tono="oscuro" alElegir={cerrar} />
+            )}
           </div>
         </div>
       </dialog>

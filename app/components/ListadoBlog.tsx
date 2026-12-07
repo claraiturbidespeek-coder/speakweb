@@ -1,12 +1,44 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
+import { useSearchParams } from "next/navigation";
 import type { Categoria } from "@/lib/posts";
 import styles from "./ListadoBlog.module.css";
 
 const TODOS = "todos";
 const PASO = 9;
+const PARAMETRO = "categoria";
+
+/* La categoría viene también en la URL, `/blog/?categoria=<slug>`, para que el
+   filtro sea compartible y el menú de Recursos pueda abrir el blog ya filtrado.
+
+   La lectura va en un componente aparte y dentro de <Suspense>: useSearchParams
+   en una página prerenderizada pasa a cliente todo lo que hay hasta el Suspense
+   más cercano. Aislado aquí, lo que se pierde del HTML inicial es este
+   componente, que no pinta nada, y no las 22 tarjetas. Escucha cada cambio de
+   la query, así que un enlace a otra categoría desde el propio blog también
+   cambia el filtro. Un slug que no es una categoría se trata como "Todos". */
+function FiltroDeLaURL({
+  validos,
+  alLeer,
+}: {
+  validos: string[];
+  alLeer: (slug: string) => void;
+}) {
+  const parametros = useSearchParams();
+  const valor = parametros.get(PARAMETRO);
+  const slug = valor && validos.includes(valor) ? valor : TODOS;
+
+  useEffect(() => {
+    alLeer(slug);
+    // `alLeer` solo llama a setters de estado: cualquier versión sirve y lo
+    // único que importa es el slug.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [slug]);
+
+  return null;
+}
 
 // Las 22 tarjetas llegan como children ya renderizadas en el servidor: aquí no
 // se pinta ninguna. Este componente solo gobierna dos atributos del envoltorio
@@ -43,13 +75,35 @@ export default function ListadoBlog({
     return () => observador.disconnect();
   }, [quedanOcultas, total]);
 
-  const cambiarFiltro = (slug: string) => {
+  const aplicarFiltro = (slug: string) => {
     setFiltro(slug);
     setVisibles(PASO);
   };
 
+  // Al elegir en los botones, la URL se actualiza sin navegar ni añadir
+  // entrada al historial, conservando el resto de la query (utm, gclid).
+  const cambiarFiltro = (slug: string) => {
+    aplicarFiltro(slug);
+    const parametros = new URLSearchParams(window.location.search);
+    if (slug === TODOS) parametros.delete(PARAMETRO);
+    else parametros.set(PARAMETRO, slug);
+    const query = parametros.toString();
+    window.history.replaceState(
+      null,
+      "",
+      `${window.location.pathname}${query ? `?${query}` : ""}${window.location.hash}`
+    );
+  };
+
   return (
     <>
+      <Suspense fallback={null}>
+        <FiltroDeLaURL
+          validos={categorias.map((c) => c.slug)}
+          alLeer={aplicarFiltro}
+        />
+      </Suspense>
+
       {/* TODO: cuando existan las páginas de categoría, estos botones pasan a
           <Link href={`/category/${c.slug}/`}> y el filtrado deja de ser local. */}
       <div className={styles.filtro} role="group" aria-label="Filtrar por categoría">
