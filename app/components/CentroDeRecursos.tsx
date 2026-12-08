@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CarruselFlechas, CarruselProvider, CarruselTrack } from "@/app/components/Carrusel";
+import Icono from "@/app/components/Icono";
 import TarjetaArticulo from "@/app/components/TarjetaArticulo";
 
 /* Compartida por la home, /nosotros/, las páginas de Soluciones por Equipo,
@@ -133,14 +134,21 @@ export default function CentroDeRecursos({
               href={GUIA.ruta}
               draggable={false}
             >
-              <span className="sp-recursos-guia-antetitulo">{GUIA.antetitulo}</span>
+              {/* La composición de las tarjetas de nota: arriba, el antetítulo
+                  y la flecha en su círculo; abajo, el texto y la acción. */}
+              <span className="sp-recursos-guia-cabecera">
+                <span className="sp-recursos-guia-antetitulo">{GUIA.antetitulo}</span>
+                <span className="sp-icono sp-icono--md sp-recursos-guia-flecha">
+                  <Icono nombre="flechaEnlace" />
+                </span>
+              </span>
               <div className="sp-recursos-guia-texto">
                 <h3 className="sp-recursos-guia-titulo">{GUIA.titulo}</h3>
                 <p className="sp-recursos-guia-temas">{GUIA.texto}</p>
+                <span className="sp-recursos-guia-accion">
+                  {GUIA.accion} <span aria-hidden="true">→</span>
+                </span>
               </div>
-              <span className="sp-recursos-guia-accion">
-                {GUIA.accion} <span aria-hidden="true">→</span>
-              </span>
             </Link>
 
             <CarruselTrack etiqueta="Artículos del blog" className="sp-recursos-track">

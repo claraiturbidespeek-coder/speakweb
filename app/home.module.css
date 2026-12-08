@@ -481,11 +481,13 @@
 }
 
 /* ---------- 8. Banda roja ----------
-   Va entre dos secciones y no aporta ritmo propio. */
+   Va entre dos secciones. Arriba no lleva relleno: la separación ya la da el
+   relleno inferior de la sección anterior. Abajo sí lleva el de sección
+   (`sp-seccion`, 88px y 56px en celular): sin él, el borde inferior de la
+   banda tocaba justo el inicio del fondo gris de Casos de éxito. */
 
 .bandSection {
   padding-top: 0;
-  padding-bottom: 0;
 }
 
 .band {

@@ -648,10 +648,19 @@
 
 /* Ancho completo: radio cero explícito, por lo mismo que el resto de las
    bandas. Ver el token --radius en tokens.css. */
+/* La franja pinta el gris de la sección de arriba solo hasta media tarjeta:
+   la tarjeta queda montada sobre el borde, mitad sobre el gris y mitad sobre
+   el fondo de la sección siguiente. Con el gris entero, el fondo terminaba
+   justo en el borde inferior de la tarjeta y se veía pegada. La franja no
+   tiene relleno vertical, así que su 50% es la mitad de la tarjeta. */
 .sp-logos {
   position: relative;
   z-index: 5;
-  background: var(--color-off-white);
+  background: linear-gradient(
+    to bottom,
+    var(--color-off-white) 50%,
+    transparent 50%
+  );
   border-radius: 0;
   padding: 0 var(--space-gutter);
   margin-top: -60px;
@@ -1036,17 +1045,22 @@
   box-shadow: var(--shadow-halo-navy);
 }
 
+/* `--tarjeta-fondo` repite el fondo para la flecha del círculo, que al pasar
+   el cursor toma el color de fondo de la tarjeta. */
 .sp-post-card--navy {
+  --tarjeta-fondo: var(--color-navy);
   background: var(--color-navy);
   color: var(--color-white);
 }
 
 .sp-post-card--rojo {
+  --tarjeta-fondo: var(--color-red);
   background: var(--color-red);
   color: var(--color-white);
 }
 
 .sp-post-card--amarillo {
+  --tarjeta-fondo: var(--color-yellow);
   background: var(--color-yellow);
   color: var(--color-navy);
 }
@@ -1055,26 +1069,32 @@
    La superficie de la tarjeta de la guía completa: la del mega menú de
    Recursos y la que abre el Centro de Recursos. El rojo de la marca muy
    diluido en degradado, desenfoque de fondo, un brillo blanco fino arriba y a
-   la izquierda (sombra interior), borde rojo translúcido y una sombra rosada
-   difusa muy ligera. Al pasar el cursor el tinte y el borde suben un poco.
+   la izquierda (sombras interiores), borde rojo translúcido y una sombra
+   rosada difusa. Al pasar el cursor el tinte y el borde suben un poco.
 
    Solo la superficie: relleno, radio, color del texto y disposición los pone
    quien la usa. Sobre un fondo plano el desenfoque apenas se percibe (ver
    --glass-desenfoque en tokens.css); el efecto lo hacen el tinte, el brillo y
    el borde. */
 
+/* Intensidad: junto a las tarjetas de color sólido, con la mitad de tinte se
+   leía deslavada, como desactivada. El tinte va del 16% arriba a la izquierda
+   al 7% abajo a la derecha: se lee como el rosado de la marca y no como gris,
+   sin llegar a tarjeta rosa sólida. El brillo blanco va más marcado arriba
+   que a la izquierda, como la luz sobre un cristal. */
 .sp-vidrio-rosa {
   background: linear-gradient(
     135deg,
-    color-mix(in srgb, var(--color-red) 8%, transparent),
-    color-mix(in srgb, var(--color-red) 3%, transparent)
+    color-mix(in srgb, var(--color-red) 16%, transparent),
+    color-mix(in srgb, var(--color-red) 7%, transparent)
   );
   -webkit-backdrop-filter: blur(var(--glass-desenfoque)) saturate(140%);
   backdrop-filter: blur(var(--glass-desenfoque)) saturate(140%);
-  border: 1px solid color-mix(in srgb, var(--color-red) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-red) 28%, transparent);
   box-shadow:
-    inset 1px 1px 0 var(--glass-borde),
-    0 10px 30px color-mix(in srgb, var(--color-red) 8%, transparent);
+    inset 0 1px 0 color-mix(in srgb, var(--color-white) 85%, transparent),
+    inset 1px 0 0 var(--glass-borde),
+    0 12px 28px color-mix(in srgb, var(--color-red) 16%, transparent);
   transition: background var(--transition-fast), box-shadow var(--transition-fast),
     border-color var(--transition-fast);
 }
@@ -1082,15 +1102,16 @@
 .sp-vidrio-rosa:hover {
   background: linear-gradient(
     135deg,
-    color-mix(in srgb, var(--color-red) 12%, transparent),
-    color-mix(in srgb, var(--color-red) 5%, transparent)
+    color-mix(in srgb, var(--color-red) 22%, transparent),
+    color-mix(in srgb, var(--color-red) 10%, transparent)
   );
-  border-color: color-mix(in srgb, var(--color-red) 22%, transparent);
+  border-color: color-mix(in srgb, var(--color-red) 38%, transparent);
 }
 
 /* El enlace es la tarjeta entera: el inset va en él y no en la caja, para que
-   todo el bloque sea clicable. En columna: la flecha ocupa su fila arriba y el
-   texto se centra en el alto que queda, así nunca se montan. */
+   todo el bloque sea clicable. En columna: la fila de categoría y flecha
+   arriba, y el texto anclado abajo; el espacio libre queda entre los dos, así
+   nunca se montan. */
 .sp-post-enlace {
   flex: 1;
   display: flex;
@@ -1107,14 +1128,46 @@
   outline-offset: -6px;
 }
 
-/* Solo el trazo, sin cuadro de fondo: el color lo hereda de la tarjeta. */
+.sp-post-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* La categoría, en el color del texto de la tarjeta. */
+.sp-post-categoria {
+  min-width: 0;
+  font-size: 11px;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+/* La flecha en un círculo delineado del color del texto. Al pasar el cursor
+   (o con el foco del teclado) el círculo se rellena de ese color y la flecha
+   toma el del fondo de la tarjeta. */
 .sp-post-flecha {
-  align-self: flex-end;
   color: inherit;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.sp-post-card:hover .sp-post-flecha,
+.sp-post-enlace:focus-visible .sp-post-flecha {
+  background: currentColor;
+}
+
+.sp-post-card:hover .sp-post-flecha svg,
+.sp-post-enlace:focus-visible .sp-post-flecha svg {
+  color: var(--tarjeta-fondo);
 }
 
 .sp-post-texto {
-  margin-block: auto;
+  margin-top: auto;
+  padding-top: 16px;
   min-width: 0;
 }
 
@@ -1359,10 +1412,35 @@
   outline-offset: 4px;
 }
 
-/* Como en las tarjetas de nota: una marca arriba (aquí el antetítulo, allí la
-   flecha), el texto centrado en el alto que queda y, aquí, la acción al pie.
-   Así el espacio se reparte arriba y abajo del texto y no queda un bloque
-   vacío a media tarjeta. */
+/* La composición de las tarjetas de nota: arriba, en una fila, el antetítulo
+   y la flecha en su círculo; abajo, anclados, el título, el texto y la acción.
+   El espacio libre queda entre la fila de arriba y el título. */
+.sp-recursos-guia-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* El círculo de la flecha, rojo sobre el vidrio. Al pasar el cursor (o con
+   el foco) se rellena de rojo y la flecha queda en blanco. */
+.sp-recursos-guia-flecha {
+  color: var(--color-red);
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.sp-recursos-guia:hover .sp-recursos-guia-flecha,
+.sp-recursos-guia:focus-visible .sp-recursos-guia-flecha {
+  background: var(--color-red);
+}
+
+.sp-recursos-guia:hover .sp-recursos-guia-flecha svg,
+.sp-recursos-guia:focus-visible .sp-recursos-guia-flecha svg {
+  color: var(--color-white);
+}
+
 .sp-recursos-guia-antetitulo {
   font-size: 11px;
   font-weight: var(--weight-bold);
@@ -1374,9 +1452,10 @@
 .sp-recursos-guia-texto {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: 12px;
-  margin-block: auto;
-  padding-block: 16px;
+  margin-top: auto;
+  padding-top: 16px;
 }
 
 .sp-recursos-guia-titulo {
@@ -1396,6 +1475,7 @@
 }
 
 .sp-recursos-guia-accion {
+  margin-top: 4px;
   font-size: 15px;
   font-weight: var(--weight-bold);
   color: var(--color-red);
@@ -1404,6 +1484,85 @@
 
 .sp-recursos-guia:hover .sp-recursos-guia-accion {
   color: var(--color-red-dark);
+}
+
+/* ---------- Cuántas tarjetas caben ----------
+   Lo decide el ancho de la fila y no el de la pantalla: el Centro de Recursos
+   va en páginas con distinto gutter, y lo que importa es cuánto mide cada
+   tarjeta. Por debajo de 259px de ancho, una nota con título de cinco líneas
+   y resumen largo no cabe en su proporción 4 / 5 (medido: a 242px le faltaban
+   39px y el texto se cortaba). De ahí los dos umbrales de la fila:
+
+   - guía y tres notas mientras cada una mida al menos 259px: 4 × 259 + 3 × 30
+     de separación = 1126px de fila;
+   - guía y dos notas hasta 3 × 259 + 2 × 30 = 837px;
+   - por debajo, la guía arriba a todo el ancho y el carrusel debajo, dos notas
+     por pantalla como antes (en celular, la regla de 600px de abajo). A todo
+     el ancho la proporción 4 / 5 haría la guía más alta que la pantalla: mide
+     lo que su contenido, y el margen de 8px ya no alinea con nada.
+
+   Son container queries sobre `.sp-inner` de la sección, no breakpoints del
+   sistema. */
+.sp-recursos > .sp-inner {
+  container: recursos / inline-size;
+}
+
+@container recursos (max-width: 1125px) {
+  .sp-recursos-tarjeta {
+    flex-basis: calc((100% - 30px) / 2);
+  }
+
+  .sp-recursos-guia {
+    flex-basis: calc((100% - 2 * 30px) / 3);
+  }
+}
+
+@container recursos (max-width: 836px) {
+  .sp-recursos-cuerpo {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .sp-recursos-guia {
+    flex-basis: auto;
+    aspect-ratio: auto;
+    margin-top: 0;
+  }
+
+  .sp-recursos-cuerpo > .sp-recursos-track.sp-carrusel-track {
+    flex: 0 0 auto;
+  }
+}
+
+/* Con menos de 300px de ancho, 28px de relleno le quitan demasiado al texto:
+   a 259px una nota larga necesitaba 357px de alto y la tarjeta mide 324. Con
+   20px cabe. Vale para cualquier tarjeta de nota (carrusel, índice del blog o
+   relacionados) que quede así de estrecha. */
+.sp-post-card {
+  container-type: inline-size;
+}
+
+@container (max-width: 299px) {
+  .sp-post-enlace {
+    padding: 20px;
+  }
+}
+
+/* La guía, con el mismo relleno que las notas de su fila: 20px cuando ellas
+   miden menos de 300px. Con guía y tres notas eso pasa por debajo de
+   4 × 300 + 90 = 1290px de fila; con guía y dos, por debajo de
+   3 × 300 + 60 = 960px. */
+@container recursos (min-width: 1126px) and (max-width: 1289px) {
+  .sp-recursos-guia {
+    padding: 20px;
+  }
+}
+
+@container recursos (min-width: 837px) and (max-width: 959px) {
+  .sp-recursos-guia {
+    padding: 20px;
+  }
 }
 
 /* ========== Modal ==========
@@ -1904,45 +2063,11 @@
 /* ========== Responsive ==========
    Los breakpoints del sistema están documentados en tokens.css. */
 
-/* Centro de Recursos: por debajo de 1200px, con cuatro tarjetas en la fila,
-   la guía no cabía en su proporción —a 961px medía 343px de alto contra 236
-   de las notas— y la fila pasa a tres: la guía y dos notas, las tres del
-   mismo ancho por la misma cuenta que arriba. */
-@media (max-width: 1200px) {
-  .sp-recursos-tarjeta {
-    flex-basis: calc((100% - 30px) / 2);
-  }
-
-  .sp-recursos-guia {
-    flex-basis: calc((100% - 2 * 30px) / 3);
-  }
-}
-
 @media (max-width: 900px) {
   /* Con cuatro columnas de ancho fijo el paso directo a una sola a los
      600px quedaba apretado: dos tarjetas por pantalla de escalón intermedio. */
   .sp-recursos-tarjeta {
     flex-basis: calc((100% - 30px) / 2);
-  }
-
-  /* En un tercio de la fila la guía tampoco cabe a estos anchos: va arriba a
-     todo el ancho, como en celular, y el carrusel debajo, como estaba. A todo
-     el ancho la proporción 4 / 5 la haría más alta que la pantalla: mide lo
-     que su contenido. El margen superior de 8px ya no alinea con nada. */
-  .sp-recursos-cuerpo {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 16px;
-  }
-
-  .sp-recursos-guia {
-    flex-basis: auto;
-    aspect-ratio: auto;
-    margin-top: 0;
-  }
-
-  .sp-recursos-cuerpo > .sp-recursos-track.sp-carrusel-track {
-    flex: 0 0 auto;
   }
 
   .sp-recursos-intro {

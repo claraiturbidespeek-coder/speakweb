@@ -3,7 +3,8 @@ import Icono from "@/app/components/Icono";
 
 /* La tarjeta de artículo del sitio: la del carrusel Centro de Recursos, la de
    los relacionados de una nota y la del índice del blog. Sin imagen: un bloque
-   de color sólido de la marca con la flecha de enlace, el título y el resumen.
+   de color sólido de la marca con la categoría y la flecha de enlace arriba, y
+   el título y el resumen anclados abajo.
    La imagen destacada no sale en la tarjeta: va en la nota, entera bajo
    la cabecera, y en sus datos (Open Graph y JSON-LD). La cabecera de la nota toma el color de su
    tarjeta con `colorDeTarjeta`.
@@ -26,6 +27,17 @@ const COLOR_POR_CATEGORIA: Record<string, Color> = {
 };
 
 const ROTACION: Color[] = ["navy", "rojo", "amarillo"];
+
+/* El antetítulo de la tarjeta: el nombre corto de la categoría, el mismo que
+   usa el mega menú de Recursos para cada tema. Una categoría que no esté aquí
+   no lleva antetítulo; la flecha sigue a la derecha. */
+const NOMBRE_CORTO: Record<string, string> = {
+  "resultados-y-roi": "ROI y resultados",
+  "diagnostico-de-necesidades": "Diagnóstico y nivel",
+  "seleccion-de-proveedor": "Proveedor y costos",
+  "implementacion-del-programa": "Implementación",
+  "nearshoring-y-expansion": "Nearshoring",
+};
 
 export function colorDeTarjeta(categoria: string | undefined, indice: number): Color {
   return (categoria && COLOR_POR_CATEGORIA[categoria]) || ROTACION[indice % ROTACION.length];
@@ -71,8 +83,15 @@ export default function TarjetaArticulo({
       {/* draggable={false}: el enlace cubre toda la tarjeta, y en el carrusel
           el arrastre nativo de un <a> cancelaría el arrastre del track. */}
       <Link className="sp-post-enlace" href={href} draggable={false}>
-        <span className="sp-icono sp-icono--sm sp-post-flecha">
-          <Icono nombre="flechaEnlace" />
+        {/* Arriba, en una fila: la categoría a la izquierda y la flecha en su
+            círculo a la derecha. El texto va anclado abajo. */}
+        <span className="sp-post-cabecera">
+          <span className="sp-post-categoria">
+            {categoria ? NOMBRE_CORTO[categoria] : null}
+          </span>
+          <span className="sp-icono sp-icono--md sp-post-flecha">
+            <Icono nombre="flechaEnlace" />
+          </span>
         </span>
         <div className="sp-post-texto">
           <h3 className="sp-post-titulo">{titulo}</h3>
