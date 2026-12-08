@@ -139,6 +139,13 @@
   }
 }
 
+/* Todos los campos de la misma altura, la del formulario principal: 48px
+   para nombre, teléfono, correo y el selector de idioma. Los campos trampa
+   quedan fuera. */
+.modal :global(.sp-form-group) :is(select, input:is([type="text"], [type="email"], [type="tel"])) {
+  height: 48px;
+}
+
 /* «(opcional)», como en el formulario principal (ModalContacto.module.css). */
 .opcional {
   font-weight: var(--weight-normal);

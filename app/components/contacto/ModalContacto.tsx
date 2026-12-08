@@ -40,9 +40,10 @@ function registrarWhatsappPostLead() {
    así que el evento `close` es el único sitio donde se restaura el scroll y se
    avisa al proveedor.
 
-   UN SOLO PASO. Todos los campos en una pantalla: idioma (si aplica), número
-   de personas, y los datos de contacto. El componente no se desmonta al
-   cerrar, así que lo escrito sobrevive a cerrar y reabrir.
+   UN SOLO PASO. Todos los campos en una pantalla, por filas: nombre; correo y
+   teléfono; empresa y puesto; idioma (si aplica) y número de personas. El
+   componente no se desmonta al cerrar, así que lo escrito sobrevive a cerrar
+   y reabrir.
 
    IDIOMA. En las seis páginas de idioma (/idioma/<idioma>-para-empresas/, con
    o sin #landing) el idioma es el de la página: no se pregunta y viaja en un
@@ -50,8 +51,8 @@ function registrarWhatsappPostLead() {
    obligatorio, que es también el que declara `idioma` al WebMCP; un botón con
    idioma asignado lo deja preseleccionado.
 
-   PERSONAS. Los rangos son radios con aspecto de chip: campo real del
-   formulario, así que el WebMCP lo declara y un agente lo puede llenar. Ya no
+   PERSONAS. Un select, como el de idioma: campo real del formulario, así que
+   el WebMCP lo declara y un agente lo puede llenar. Ya no
    hay campo de mensaje: el rango viaja en `mensaje` como «Colaboradores: …»,
    que es como llegaba a Kommo y al correo. */
 
@@ -333,11 +334,15 @@ export default function ModalContacto({
     setFaltaIdioma(!idiomaElegido);
     setFaltanColaboradores(!rango);
     setErrores(nuevos);
-    const primero = !idiomaElegido
-      ? form.elements.namedItem("idioma")
-      : !rango
-        ? form.querySelector('input[name="colaboradores"]')
-        : CAMPOS_CONTACTO.filter((n) => nuevos[n]).map((n) => form.elements.namedItem(n))[0];
+    // El primero que falte, en el orden de la pantalla.
+    const faltantes = [
+      nuevos.nombre && "nombre",
+      nuevos.correo && "correo",
+      nuevos.empresa && "empresa",
+      !idiomaElegido && "idioma",
+      !rango && "colaboradores",
+    ].filter(Boolean) as string[];
+    const primero = faltantes.length ? form.elements.namedItem(faltantes[0]) : null;
     if (primero) {
       if (primero instanceof HTMLElement) primero.focus();
       return;
@@ -474,48 +479,18 @@ export default function ModalContacto({
             >
               {/* Cuerpo: lo único que hace scroll. */}
               <div className={styles.cuerpo}>
-                {/* Idioma: oculto en las páginas de idioma, select en el resto. */}
-                {idiomaOculto ? (
-                  <input type="hidden" name="idioma" value={idiomaPagina} />
-                ) : (
-                  <div className={styles.idioma}>
-                    <CampoIdioma id="contactoIdioma" />
-                    {faltaIdioma && (
-                      <p className={styles.error}>Elija el idioma que le interesa.</p>
-                    )}
-                  </div>
-                )}
-
-                <fieldset className={styles.personas}>
-                  <legend className={styles.subpregunta}>
-                    ¿Cuántas personas tomarían la capacitación? *
-                  </legend>
-                  <div className={styles.chips}>
-                    {RANGOS_COLABORADORES.map((rango) => (
-                      <label key={rango} className={styles.chip}>
-                        <input
-                          type="radio"
-                          name="colaboradores"
-                          value={rango}
-                          className={styles.chipEntrada}
-                          toolparamdescription={`Cuántas personas tomarían la capacitación. Opciones: ${RANGOS_COLABORADORES.join(", ")}.`}
-                          required
-                        />
-                        {rango}
-                      </label>
-                    ))}
-                  </div>
-                  {faltanColaboradores && (
-                    <p className={styles.error}>Elija cuántas personas la tomarían.</p>
-                  )}
-                </fieldset>
-
                 {textos.preguntaContacto && (
                   <h3 className={styles.pregunta}>{textos.preguntaContacto}</h3>
                 )}
 
+                {/* Idioma oculto en las páginas de idioma: no se pregunta. */}
+                {idiomaOculto && <input type="hidden" name="idioma" value={idiomaPagina} />}
+
+                {/* En escritorio, por filas: nombre; correo y teléfono; empresa
+                    y puesto; idioma y personas. En celular, una columna en el
+                    mismo orden, que es el del DOM. */}
                 <div className={styles.campos}>
-                  <div className="sp-form-group">
+                  <div className={`sp-form-group ${styles.anchoCompleto}`}>
                     <label htmlFor="contactoNombre">Nombre y apellido *</label>
                     <input
                       type="text"
@@ -528,6 +503,48 @@ export default function ModalContacto({
                       {...conError("nombre")}
                     />
                     {mensajeError("nombre")}
+                  </div>
+                  <div className="sp-form-group">
+                    <label htmlFor="contactoCorreo">Correo electrónico *</label>
+                    <input
+                      type="email"
+                      id="contactoCorreo"
+                      name="correo"
+                      toolparamdescription="Correo electrónico de contacto."
+                      autoComplete="email"
+                      enterKeyHint="next"
+                      required
+                      {...conError("correo")}
+                    />
+                    {(errores.correo || sugerencia) && (
+                      <div>
+                        {mensajeError("correo")}
+                        {sugerencia && (
+                          <p className={styles.sugerencia}>
+                            ¿Quiso decir{" "}
+                            <button
+                              type="button"
+                              className={styles.enlace}
+                              onClick={aplicarSugerencia}
+                            >
+                              {sugerencia}
+                            </button>
+                            ?
+                          </p>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                  <div className="sp-form-group">
+                    <label htmlFor="contactoTelefono">
+                      Teléfono <span className={styles.opcional}>(opcional)</span>
+                    </label>
+                    <CampoTelefono
+                      id="contactoTelefono"
+                      activo={abierto}
+                      toolparamdescription="Teléfono de contacto. Opcional."
+                      enterKeyHint="next"
+                    />
                   </div>
                   <div className="sp-form-group">
                     <label htmlFor="contactoEmpresa">Empresa *</label>
@@ -544,44 +561,6 @@ export default function ModalContacto({
                     {mensajeError("empresa")}
                   </div>
                   <div className="sp-form-group">
-                    <label htmlFor="contactoCorreo">Correo electrónico *</label>
-                    <input
-                      type="email"
-                      id="contactoCorreo"
-                      name="correo"
-                      toolparamdescription="Correo electrónico de contacto."
-                      autoComplete="email"
-                      enterKeyHint="next"
-                      required
-                      {...conError("correo")}
-                    />
-                    {mensajeError("correo")}
-                    {sugerencia && (
-                      <p className={styles.sugerencia}>
-                        ¿Quiso decir{" "}
-                        <button
-                          type="button"
-                          className={styles.enlace}
-                          onClick={aplicarSugerencia}
-                        >
-                          {sugerencia}
-                        </button>
-                        ?
-                      </p>
-                    )}
-                  </div>
-                  <div className="sp-form-group">
-                    <label htmlFor="contactoTelefono">
-                      Teléfono <span className={styles.opcional}>(opcional)</span>
-                    </label>
-                    <CampoTelefono
-                      id="contactoTelefono"
-                      activo={abierto}
-                      toolparamdescription="Teléfono de contacto. Opcional."
-                      enterKeyHint="next"
-                    />
-                  </div>
-                  <div className={`sp-form-group ${styles.anchoCompleto}`}>
                     <label htmlFor="contactoPuesto">
                       Puesto que desempeña{" "}
                       <span className={styles.opcional}>(opcional)</span>
@@ -592,8 +571,43 @@ export default function ModalContacto({
                       name="puesto"
                       toolparamdescription="Puesto que desempeña la persona en la empresa. Opcional."
                       autoComplete="organization-title"
-                      enterKeyHint="send"
+                      enterKeyHint="next"
                     />
+                  </div>
+                  {!idiomaOculto && (
+                    <CampoIdioma id="contactoIdioma">
+                      {faltaIdioma && (
+                        <p className={styles.error}>Elija el idioma que le interesa.</p>
+                      )}
+                    </CampoIdioma>
+                  )}
+                  {/* Sin idioma al lado, las personas ocupan la fila entera. */}
+                  <div
+                    className={`sp-form-group${idiomaOculto ? ` ${styles.anchoCompleto}` : ""}`}
+                  >
+                    <label htmlFor="contactoColaboradores">
+                      ¿Cuántas personas? *
+                    </label>
+                    <select
+                      id="contactoColaboradores"
+                      name="colaboradores"
+                      required
+                      defaultValue=""
+                      toolparamdescription={`Cuántas personas tomarían la capacitación. Opciones: ${RANGOS_COLABORADORES.join(", ")}.`}
+                      aria-invalid={faltanColaboradores || undefined}
+                    >
+                      <option value="" disabled>
+                        Seleccione una opción
+                      </option>
+                      {RANGOS_COLABORADORES.map((rango) => (
+                        <option key={rango} value={rango}>
+                          {rango}
+                        </option>
+                      ))}
+                    </select>
+                    {faltanColaboradores && (
+                      <p className={styles.error}>Elija cuántas personas la tomarían.</p>
+                    )}
                   </div>
                 </div>
 

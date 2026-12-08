@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import useModoLanding from "@/app/components/nav/useModoLanding";
 import { idiomaDeRuta, NO_ESPECIFICADO, OPCIONES_IDIOMA } from "@/lib/atribucion";
@@ -20,13 +21,18 @@ import { idiomaDeRuta, NO_ESPECIFICADO, OPCIONES_IDIOMA } from "@/lib/atribucion
    `siempreSelector` pide el selector también en modo landing, con el idioma de
    la página preseleccionado. Lo usa el modal de contacto, que en landing
    muestra el idioma con un "cambiar" y necesita un selector que desplegar. Sin
-   la prop, el comportamiento es el de arriba. */
+   la prop, el comportamiento es el de arriba.
+
+   `children` va dentro del grupo, tras el select: el modal de contacto pone ahí
+   su mensaje de error, para que etiqueta, campo y error sean un solo grupo. */
 export default function CampoIdioma({
   id,
   siempreSelector = false,
+  children,
 }: {
   id: string;
   siempreSelector?: boolean;
+  children?: ReactNode;
 }) {
   const ruta = usePathname();
   const landing = useModoLanding();
@@ -57,6 +63,7 @@ export default function CampoIdioma({
           </option>
         ))}
       </select>
+      {children}
     </div>
   );
 }

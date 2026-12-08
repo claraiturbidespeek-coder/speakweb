@@ -60,8 +60,11 @@
   color: var(--color-navy);
 }
 
+/* En el índice las tarjetas son cuadradas, más bajas que el 4 / 5 del
+   patrón (.sp-post-card), que se queda en el carrusel y en los relacionados. */
 .tarjeta {
   margin: 0;
+  aspect-ratio: 1 / 1;
 }
 
 @media (max-width: 960px) {

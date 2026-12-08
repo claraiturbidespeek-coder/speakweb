@@ -135,7 +135,8 @@ export default function CentroDeRecursos({
               draggable={false}
             >
               {/* La composición de las tarjetas de nota: arriba, el antetítulo
-                  y la flecha en su círculo; abajo, el texto y la acción. */}
+                  y la flecha en su círculo; el texto centrado; la acción al
+                  pie. */}
               <span className="sp-recursos-guia-cabecera">
                 <span className="sp-recursos-guia-antetitulo">{GUIA.antetitulo}</span>
                 <span className="sp-icono sp-icono--md sp-recursos-guia-flecha">
@@ -145,10 +146,10 @@ export default function CentroDeRecursos({
               <div className="sp-recursos-guia-texto">
                 <h3 className="sp-recursos-guia-titulo">{GUIA.titulo}</h3>
                 <p className="sp-recursos-guia-temas">{GUIA.texto}</p>
-                <span className="sp-recursos-guia-accion">
-                  {GUIA.accion} <span aria-hidden="true">→</span>
-                </span>
               </div>
+              <span className="sp-recursos-guia-accion">
+                {GUIA.accion} <span aria-hidden="true">→</span>
+              </span>
             </Link>
 
             <CarruselTrack etiqueta="Artículos del blog" className="sp-recursos-track">
