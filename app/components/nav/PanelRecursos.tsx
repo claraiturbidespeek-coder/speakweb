@@ -75,27 +75,40 @@ export default function PanelRecursos({ alElegir }: { alElegir?: () => void }) {
       </div>
 
       <div className={styles.recursosColumna}>
-        {/* El botón es un <span> con aspecto de botón y no un <button>: toda la
-            tarjeta es el enlace, y un control dentro de otro no es válido. */}
-        <Link
-          className={`${styles.recursosTarjeta} ${styles.recursosDiagnostico}`}
-          href={DIAGNOSTICO_RECURSOS.ruta}
-          onClick={alElegir}
-        >
-          <span className={styles.recursosTarjetaCabecera}>
-            <span className={styles.recursosAntetitulo}>
-              {DIAGNOSTICO_RECURSOS.antetitulo}
-            </span>
-            <span className={styles.recursosTarjetaTitulo}>
-              {DIAGNOSTICO_RECURSOS.titulo}
-            </span>
-            <span className={styles.recursosTarjetaTexto}>{DIAGNOSTICO_RECURSOS.texto}</span>
-          </span>
-          <span className={`sp-btn sp-btn--rojo ${styles.recursosBoton}`}>
-            {DIAGNOSTICO_RECURSOS.accion}
-          </span>
-        </Link>
+        <TarjetaDiagnostico alElegir={alElegir} />
       </div>
     </div>
+  );
+}
+
+/* La tarjeta navy del diagnóstico: la última columna de los mega menús de
+   Recursos y de Servicios y, con `compacta`, el cierre de esos dos submenús en
+   el panel de celular (el mismo marcado en tamaño de teléfono). El botón es un
+   <span> con aspecto de botón y no un <button>: toda la tarjeta es el enlace,
+   y un control dentro de otro no es válido. */
+export function TarjetaDiagnostico({
+  alElegir,
+  compacta = false,
+}: {
+  alElegir?: () => void;
+  compacta?: boolean;
+}) {
+  return (
+    <Link
+      className={`${styles.recursosTarjeta} ${styles.recursosDiagnostico}${
+        compacta ? ` ${styles.diagnosticoCompacto}` : ""
+      }`}
+      href={DIAGNOSTICO_RECURSOS.ruta}
+      onClick={alElegir}
+    >
+      <span className={styles.recursosTarjetaCabecera}>
+        <span className={styles.recursosAntetitulo}>{DIAGNOSTICO_RECURSOS.antetitulo}</span>
+        <span className={styles.recursosTarjetaTitulo}>{DIAGNOSTICO_RECURSOS.titulo}</span>
+        <span className={styles.recursosTarjetaTexto}>{DIAGNOSTICO_RECURSOS.texto}</span>
+      </span>
+      <span className={`sp-btn sp-btn--rojo ${styles.recursosBoton}`}>
+        {DIAGNOSTICO_RECURSOS.accion}
+      </span>
+    </Link>
   );
 }

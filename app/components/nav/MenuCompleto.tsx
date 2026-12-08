@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import {
-  DIAGNOSTICO_RECURSOS,
   ENLACE_INDICE_IDIOMAS,
   ENLACE_TODOS_ARTICULOS,
   GUIA_RECURSOS,
@@ -14,7 +13,9 @@ import {
   ENLACE_CLIENTES,
   ENLACES_SUELTOS,
 } from "./secciones";
+import Icono from "../Icono";
 import { irACasosDeExito } from "./irACasosDeExito";
+import { TarjetaDiagnostico } from "./PanelRecursos";
 import useModoLanding from "./useModoLanding";
 import styles from "./nav.module.css";
 
@@ -36,14 +37,15 @@ import styles from "./nav.module.css";
 
    Todos los niveles son el mismo patrón: filas de lista con la misma letra,
    altura y separadores. Las que abren un submenú llevan chevron; las que
-   llevan a otra página (Clientes, Conózcanos), una flecha. Recursos no usa
-   las tarjetas del mega menú: es una lista más, con la guía primero (marcada
-   con su etiqueta), los temas, «Todos los artículos» y el diagnóstico como
-   único botón al final. */
+   llevan a otra página (Clientes, Conózcanos), una flecha. Los submenús son
+   el mega menú en tamaño de teléfono, en una columna: Servicios son dos
+   listas con su subtítulo («Por idioma», «Por equipo»); Recursos, primero
+   la tarjeta de vidrio rosa del mega menú en versión compacta, los temas con
+   su icono y «Todos los artículos». Los dos terminan con la tarjeta navy del
+   diagnóstico del mega menú (TarjetaDiagnostico, en su versión compacta). Las filas de idioma y de equipo no llevan
+   icono: no tienen uno en el registro de Icono.tsx. */
 
-type Enlace = { nombre: string; ruta: string };
-/* Recursos no lleva `enlaces`: su submenú se escribe aparte, abajo. */
-type Grupo = { clave: string; etiqueta: string; enlaces?: Enlace[] };
+type Grupo = { clave: "servicios" | "recursos"; etiqueta: string };
 
 export default function MenuCompleto() {
   const dialogo = useRef<HTMLDialogElement>(null);
@@ -60,12 +62,7 @@ export default function MenuCompleto() {
   const landing = useModoLanding();
 
   const grupos: Grupo[] = [
-    {
-      clave: "idiomas",
-      etiqueta: "Idiomas",
-      enlaces: [ENLACE_INDICE_IDIOMAS, ...ENLACES_IDIOMAS],
-    },
-    { clave: "equipos", etiqueta: "Equipos", enlaces: ENLACES_EQUIPOS },
+    { clave: "servicios", etiqueta: "Servicios" },
     { clave: "recursos", etiqueta: "Recursos" },
   ];
 
@@ -241,39 +238,70 @@ export default function MenuCompleto() {
                 <main>, y un encabezado aquí sería el primero de cada página,
                 por delante de su H1. El aspecto lo da la clase. */}
             <p className={styles.contenidoTitulo}>{activo.etiqueta}</p>
-            {activo.enlaces ? (
-              <ul className={styles.listaItems}>
-                {activo.enlaces.map((e) => (
-                  <li key={e.ruta}>
-                    <Link className={styles.panelEnlace} href={e.ruta}>
-                      {e.nombre}
+            {activo.clave === "servicios" ? (
+              <>
+                <p className={styles.panelSubtitulo}>Por idioma</p>
+                <ul className={styles.listaItems}>
+                  {ENLACES_IDIOMAS.map((e) => (
+                    <li key={e.ruta}>
+                      <Link className={styles.panelEnlace} href={e.ruta} onClick={cerrar}>
+                        {e.nombre}
+                      </Link>
+                    </li>
+                  ))}
+                  <li>
+                    <Link
+                      className={`${styles.panelEnlace} ${styles.panelEnlaceFlecha}`}
+                      href={ENLACE_INDICE_IDIOMAS.ruta}
+                      onClick={cerrar}
+                    >
+                      {ENLACE_INDICE_IDIOMAS.nombre}
                     </Link>
                   </li>
-                ))}
-              </ul>
+                </ul>
+                <p className={styles.panelSubtitulo}>Por equipo</p>
+                <ul className={styles.listaItems}>
+                  {ENLACES_EQUIPOS.map((e) => (
+                    <li key={e.ruta}>
+                      <Link className={styles.panelEnlace} href={e.ruta} onClick={cerrar}>
+                        {e.nombre}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+                <TarjetaDiagnostico compacta alElegir={cerrar} />
+              </>
             ) : (
               <>
                 {/* Los enlaces de Recursos cierran el panel al pulsarlos: los
                     temas llevan a /blog/ con otra query y, desde el propio
                     blog, la ruta no cambia y el cierre al navegar no salta. */}
+                {/* La guía: la tarjeta de vidrio rosa del mega menú, compacta. */}
+                <Link
+                  className={`${styles.panelTarjeta} ${styles.panelGuia} sp-vidrio-rosa`}
+                  href={GUIA_RECURSOS.ruta}
+                  onClick={cerrar}
+                >
+                  <span className={styles.panelTarjetaEtiqueta}>
+                    {GUIA_RECURSOS.antetitulo}
+                    <span className={styles.oculto}>: </span>
+                  </span>
+                  <span className={styles.panelTarjetaTitulo}>{GUIA_RECURSOS.titulo}</span>
+                  <span className={styles.panelTarjetaTexto}>{GUIA_RECURSOS.texto}</span>
+                  <span className={styles.panelTarjetaAccion}>
+                    {GUIA_RECURSOS.accion} <span aria-hidden="true">→</span>
+                  </span>
+                </Link>
                 <ul className={styles.listaItems}>
-                  <li>
-                    <Link
-                      className={`${styles.panelEnlace} ${styles.panelEnlaceGuia}`}
-                      href={GUIA_RECURSOS.ruta}
-                      onClick={cerrar}
-                    >
-                      <span className={styles.panelEtiqueta}>
-                        {GUIA_RECURSOS.antetitulo}
-                        <span className={styles.oculto}>: </span>
-                      </span>
-                      {GUIA_RECURSOS.titulo}
-                    </Link>
-                  </li>
                   {TEMAS_RECURSOS.map((t) => (
                     <li key={t.ruta}>
                       <Link className={styles.panelEnlace} href={t.ruta} onClick={cerrar}>
-                        {t.nombre}
+                        <span className={styles.panelEnlaceTexto}>
+                          <span className={styles.panelIcono} aria-hidden="true">
+                            <Icono nombre={t.icono} />
+                          </span>
+                          {t.nombre}
+                        </span>
                       </Link>
                     </li>
                   ))}
@@ -287,13 +315,7 @@ export default function MenuCompleto() {
                     </Link>
                   </li>
                 </ul>
-                <Link
-                  className={`sp-btn sp-btn--rojo ${styles.panelBoton}`}
-                  href={DIAGNOSTICO_RECURSOS.ruta}
-                  onClick={cerrar}
-                >
-                  {DIAGNOSTICO_RECURSOS.accionMenu}
-                </Link>
+                <TarjetaDiagnostico compacta alElegir={cerrar} />
               </>
             )}
           </div>
@@ -302,3 +324,4 @@ export default function MenuCompleto() {
     </>
   );
 }
+

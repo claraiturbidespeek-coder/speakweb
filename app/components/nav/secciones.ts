@@ -10,11 +10,11 @@ export const ENLACES_IDIOMAS = [
   { nombre: "Portugués", ruta: "/idioma/portugues-para-empresas/" },
 ];
 
-/* El índice de idiomas. Abre el desplegable de Idiomas y su columna en el panel
-   móvil, antes de los seis; no va dentro de ENLACES_IDIOMAS porque esa lista la
-   leen también el sitemap, el footer y las tarjetas del índice, que son solo
-   los seis idiomas. */
-export const ENLACE_INDICE_IDIOMAS = { nombre: "Todos los idiomas", ruta: "/idioma/" };
+/* El índice de idiomas. Cierra la columna de idiomas de Servicios, en el mega
+   menú y en el panel móvil, después de los seis; no va dentro de
+   ENLACES_IDIOMAS porque esa lista la leen también el sitemap, el footer y las
+   tarjetas del índice, que son solo los seis idiomas. */
+export const ENLACE_INDICE_IDIOMAS = { nombre: "Ver todos los idiomas", ruta: "/idioma/" };
 
 /* En el orden del mosaico del home, no alfabético: el sitio cuenta la misma
    historia en los dos sitios y Ventas y Marketing abre en ambos. */
@@ -31,19 +31,27 @@ export const ENLACES_EQUIPOS = [
 /* «Clientes»: no lleva a una página sino a la sección de casos de éxito de
    la página en curso; el clic lo resuelve irACasosDeExito. La ruta es la de
    respaldo, la sección del home, para las páginas que no la tienen. Va entre
-   Equipos y Conózcanos en los dos menús, el en línea y el de celular. */
+   Servicios y Conózcanos en los dos menús, el en línea y el de celular. */
 export const ENLACE_CLIENTES = { nombre: "Clientes", ruta: "/#proyectos" };
 
-/* Recursos: mega menú y no lista. Va el último en la barra en línea, donde lo
-   pinta PanelRecursos.tsx, y tercero entre los desplegables del panel de
-   celular, donde es una lista más (MenuCompleto.tsx).
+/* Servicios: mega menú con las páginas de idioma y de equipo. Va el primero
+   en la barra en línea, donde lo pinta PanelServicios.tsx, y en el panel de
+   celular es un submenú más (MenuCompleto.tsx). Tres columnas: «Soluciones por
+   idioma» (los seis idiomas y, al final, el índice /idioma/), «Soluciones por
+   equipo» (las siete áreas; /equipo/ no tiene índice) y la tarjeta del
+   diagnóstico, la misma de Recursos. Sin iconos: estas páginas no tienen uno
+   en el registro de Icono.tsx. */
 
-   Tres columnas: «Empiece aquí», con la tarjeta de la guía completa; «Por
-   tema», un enlace por categoría del blog que abre /blog/ con el filtro ya
-   puesto (`?categoria=`, que ListadoBlog lee de la URL); y «Siguiente paso»,
-   con la tarjeta del diagnóstico. El texto de cada tema es el del menú, no el
-   nombre de la categoría. Los iconos salen del registro de Icono.tsx y no se
-   repiten dentro del panel. */
+/* Recursos: mega menú y no lista. Va el último en la barra en línea, donde lo
+   pinta PanelRecursos.tsx, y en el panel de celular es un submenú más
+   (MenuCompleto.tsx).
+
+   Tres columnas: la tarjeta de la guía completa; «Por tema», un enlace por
+   categoría del blog que abre /blog/ con el filtro ya puesto (`?categoria=`,
+   que ListadoBlog lee de la URL), y la tarjeta del diagnóstico. Solo la
+   columna de temas lleva título; las dos tarjetas no. El texto de cada tema
+   es el del menú, no el nombre de la categoría. Los iconos salen del registro
+   de Icono.tsx y no se repiten dentro del panel. */
 export const GUIA_RECURSOS = {
   antetitulo: "Guía completa",
   titulo: "Capacitación de idiomas para empresas",
@@ -62,8 +70,6 @@ export const DIAGNOSTICO_RECURSOS = {
   titulo: "Diagnóstico de nivel para su equipo",
   texto: "Sepa el nivel real de su equipo antes de invertir en capacitación.",
   accion: "Solicite su diagnóstico",
-  /* El botón del submenú de Recursos en el panel de celular. */
-  accionMenu: "Diagnóstico de nivel sin costo",
   ruta: "/diagnostico/",
 };
 

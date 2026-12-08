@@ -85,11 +85,7 @@
 /* ---------- Desplegable ----------
    Es <details>. Los tres cierres que le faltan —clic fuera, Escape y
    navegación— los pone Desplegable.tsx; que abrir uno cierre el otro lo da el
-   atributo `name` compartido. */
-
-.details {
-  position: relative;
-}
+   atributo `name` compartido. Su contenido es siempre un mega menú (abajo). */
 
 .summary {
   display: flex;
@@ -124,45 +120,12 @@
   transform: translateY(1px) rotate(225deg);
 }
 
-.dropdown {
-  position: absolute;
-  top: calc(100% + 14px);
-  left: 0;
-  z-index: 101;
-  min-width: 200px;
-  margin: 0;
-  padding: 8px 0;
-  list-style: none;
-  background: var(--color-white);
-  border: 1px solid rgba(26, 60, 77, 0.15);
-  box-shadow: 0 12px 28px rgba(26, 60, 77, 0.18);
-}
+/* ---------- Mega menús de Servicios y Recursos ----------
+   El panel de tres columnas del <details>. No se ancla a su elemento del
+   menú: es una franja blanca de borde a borde, pegada al borde inferior del
+   header, que lo continúa hacia abajo.
 
-.dropdownLink {
-  display: block;
-  padding: 9px 18px;
-  color: var(--color-navy);
-  font-size: 14px;
-  font-weight: var(--weight-medium);
-  white-space: nowrap;
-  transition: background var(--transition-fast);
-}
-
-.dropdownLink:hover {
-  background: var(--color-off-white);
-}
-
-.dropdownLink:focus-visible {
-  outline: 2px solid var(--color-navy);
-  outline-offset: -2px;
-}
-
-/* ---------- Mega menú de Recursos ----------
-   El mismo <details> que los desplegables, con un panel de tres columnas en
-   vez de la lista. No se ancla a «Recursos»: es una franja blanca de borde a
-   borde, pegada al borde inferior del header, que lo continúa hacia abajo.
-
-   Para eso el <li> y el <details> de Recursos dejan de estar posicionados y el
+   Para eso el <li> deja de estar posicionado y el
    panel se coloca contra el primer antecesor que sí lo está, el header
    (`position: sticky` en Header.module.css), que ocupa todo el ancho y no
    cuenta la barra de scroll. `left: 0` y `right: 0` sobre su caja de relleno
@@ -174,8 +137,7 @@
    columnas viven en ese contenido y no llegan a los bordes. Abajo, una línea
    fina a todo el ancho y una sombra suave la separan de la página. */
 
-.itemMega,
-.detailsMega {
+.itemMega {
   position: static;
 }
 
@@ -261,9 +223,25 @@
    diagnóstico. Rellenos de 24px y botón compacto (las reglas de las tarjetas
    están más abajo), y el mínimo del diagnóstico baja con ellos a 260px: el
    botón compacto (188px) más 2 × 24px de tarjeta y 24px de columna. */
+/* Servicios (PanelServicios.tsx): el mismo panel con dos columnas de lista y
+   la tarjeta del diagnóstico, en tercios. Sus filas no llevan icono: miden lo
+   mismo que las de Recursos (36px, el alto del icono) para que las dos listas
+   se lean con el mismo ritmo. */
+.recursosClaro.recursosServicios {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(314px, 1fr);
+}
+
+.recursosServicios .recursosEnlace {
+  min-height: 36px;
+}
+
 @media (max-width: 1240px) {
   .recursosClaro {
     grid-template-columns: minmax(0, 1.3fr) max-content minmax(260px, 1fr);
+  }
+
+  .recursosClaro.recursosServicios {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(260px, 1fr);
   }
 
   .recursosClaro > .recursosColumna {
@@ -355,6 +333,10 @@
 
   .recursosClaro {
     grid-template-columns: minmax(0, 1fr) max-content minmax(260px, 1.3fr);
+  }
+
+  .recursosClaro.recursosServicios {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(260px, 1fr);
   }
 
   /* A este ancho las dos tarjetas quedan más cortas que la columna de temas.
@@ -802,20 +784,160 @@
   opacity: 0.6;
 }
 
-/* La guía: la primera fila de Recursos, con su etiqueta encima del título. */
-.panelEnlaceGuia {
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 2px;
+/* Un tema de Recursos: su icono pequeño, en línea a la izquierda del texto,
+   sin recuadro. El tono rosado claro es el rojo de los iconos del mega menú
+   llevado al fondo navy. */
+.panelEnlaceTexto {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
 }
 
-.panelEtiqueta {
+.panelIcono {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--color-red-hover);
+}
+
+.panelIcono svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Las tarjetas compactas ----------
+   La guía y el diagnóstico del mega menú en tamaño de teléfono: etiqueta,
+   título, su línea y el enlace, con el título del tamaño de las filas. La
+   guía es el vidrio rosa del patrón (.sp-vidrio-rosa) sobre una base blanca,
+   para que se vea como en el mega menú y no teñida por el navy del panel; el
+   diagnóstico, la tarjeta navy oscura con su borde fino. */
+.panelTarjeta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 16px;
+  border-radius: var(--radius);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.panelTarjeta:active {
+  opacity: 0.85;
+}
+
+.panelTarjeta:focus-visible {
+  outline: 2px solid var(--color-white);
+  outline-offset: 3px;
+}
+
+.panelGuia {
+  margin-bottom: 16px;
+  background-color: var(--color-white);
+  color: var(--color-navy);
+}
+
+/* En táctil el :hover del patrón se queda pegado tras tocar: ahí la tarjeta
+   conserva el vidrio de reposo. */
+@media (hover: none) {
+  .panelGuia:hover {
+    background-image: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--color-red) 16%, transparent),
+      color-mix(in srgb, var(--color-red) 7%, transparent)
+    );
+    border-color: color-mix(in srgb, var(--color-red) 28%, transparent);
+  }
+}
+
+.panelTarjetaEtiqueta {
   font-size: 11px;
   font-weight: var(--weight-bold);
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--color-yellow);
+}
+
+.panelGuia .panelTarjetaEtiqueta {
+  color: var(--color-red);
+}
+
+.panelTarjetaTitulo {
+  font-size: 17px;
+  font-weight: var(--weight-bold);
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.panelTarjetaTexto {
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.panelGuia .panelTarjetaTexto {
+  color: var(--color-muted-2);
+}
+
+.panelTarjetaAccion {
+  margin-top: 6px;
+  font-size: 15px;
+  font-weight: var(--weight-bold);
+}
+
+.panelGuia .panelTarjetaAccion {
+  color: var(--color-red);
+}
+
+/* El diagnóstico: TarjetaDiagnostico del mega menú con `compacta`. Sobre el
+   panel, que ya es navy, va en navy oscuro con un borde fino; el relleno, el
+   título y el botón bajan al tamaño de las filas. El :hover de la tarjeta
+   (sombra y botón más oscuro) solo donde hay cursor: en táctil se pegaba. */
+.diagnosticoCompacto {
+  gap: 4px;
+  padding: 16px;
+  background: var(--color-navy-dark);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.diagnosticoCompacto .recursosTarjetaCabecera {
+  gap: 4px;
+}
+
+.diagnosticoCompacto .recursosTarjetaTitulo {
+  font-size: 17px;
+}
+
+.diagnosticoCompacto .recursosTarjetaTexto {
+  font-size: 14px;
+}
+
+.diagnosticoCompacto .recursosBoton {
+  margin-top: 8px;
+}
+
+.diagnosticoCompacto:active {
+  opacity: 0.85;
+}
+
+.diagnosticoCompacto:focus-visible {
+  outline: 2px solid var(--color-white);
+  outline-offset: 3px;
+}
+
+@media (hover: none) {
+  .diagnosticoCompacto:hover {
+    box-shadow: none;
+  }
+
+  .diagnosticoCompacto:hover .recursosBoton {
+    background: var(--color-red);
+  }
 }
 
 .oculto {
@@ -874,21 +996,36 @@
   outline-offset: -2px;
 }
 
+/* Del tamaño de un subtítulo: nombra la sección, no es un encabezado de
+   página. */
 .contenidoTitulo {
   margin: 0 0 12px;
-  font-size: 24px;
+  font-size: 18px;
   font-weight: var(--weight-bold);
-  line-height: 1.2;
+  line-height: 1.3;
   color: var(--color-white);
 }
 
-/* El diagnóstico: el único botón del submenú, al final y a todo el ancho. */
-.panelBoton {
-  display: flex;
-  justify-content: center;
-  width: 100%;
-  margin-top: 28px;
+/* Entre la última lista y la tarjeta del diagnóstico, el aire de un bloque. */
+.contenido > .listaItems:nth-last-child(2) {
+  margin-bottom: 24px;
 }
+
+/* Los subtítulos de un submenú con varias listas (Servicios): pequeños, en
+   mayúsculas, como el título de columna del mega menú. */
+.panelSubtitulo {
+  margin: 24px 0 8px;
+  font-size: 11px;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.contenidoTitulo + .panelSubtitulo {
+  margin-top: 4px;
+}
+
 
 /* ---------- Responsive ----------
    Por debajo de 960px el menú en línea desaparece y el botón lo sustituye en

@@ -91,18 +91,20 @@ html[data-landing] .cta {
   display: none;
 }
 
-/* Entre 961px, donde aparece el menú en línea, y 1159px, la etiqueta larga
-   no cabe en una línea junto al menú o queda a menos de 40px de su último
-   enlace. Ahí va la corta, como por debajo de 960px. El límite lo pone la
-   cabecera más ancha, la de /idioma/ en modo landing, con cinco anclas: ahí la
-   larga se parte hasta 1100px y no tiene holgura hasta cerca de 1160px. En el
-   home cabría desde unos 1090px, pero un solo corte vale para todas. */
-@media (min-width: 961px) and (max-width: 1159px) {
-  .ctaLargo {
+/* Con el menú general (Servicios, Clientes, Conózcanos, Recursos) la
+   etiqueta larga cabe en una línea desde 961px, donde aparece el menú en
+   línea, con 32px justos hasta su último elemento; a más ancho, más. En modo
+   landing la barra de anclas es más ancha: medido con la larga, las landings
+   de idioma (cuatro anclas) bajan de 32px por debajo de 1038px y el índice
+   /idioma/ (cinco) por debajo de 1134px, y por debajo de unos 1110px la larga
+   se parte en dos líneas. Ahí, entre 961 y 1133px, va la corta, como por
+   debajo de 960px. Un solo corte para las dos cabeceras de landing. */
+@media (min-width: 961px) and (max-width: 1133px) {
+  html[data-landing] .ctaLargo {
     display: none;
   }
 
-  .ctaCorto {
+  html[data-landing] .ctaCorto {
     display: inline;
   }
 }

@@ -68,26 +68,24 @@ const CTA = "Solicite su diagnóstico sin costo";
 const RECIBE = [
   {
     titulo: "El nivel de cada colaborador.",
-    descripcion:
-      "Según el examen en línea, que mide comprensión oral, comprensión escrita y expresión escrita.",
+    descripcion: "Escuchar, leer y escribir.",
     icono: "usuarioCheck",
     color: "navy",
   },
   {
-    titulo: "Una propuesta de grupos por nivel, de 1 a 10 colaboradores cada uno.",
-    descripcion: "Para que cada persona avance con compañeros de su mismo nivel.",
+    titulo: "Grupos por nivel, de 1 a 10 colaboradores.",
+    descripcion: "Para que cada persona avance con compañeros de su nivel.",
     icono: "usuarios",
     color: "rojo",
   },
   {
-    titulo: "Duración y presupuesto por grupo",
-    descripcion:
-      "Cuánto tardaría cada colaborador en llegar a B1 o B2 y el costo por grupo, listo para Dirección.",
+    titulo: "Duración y presupuesto por grupo para llegar a B1 o B2.",
+    descripcion: "Para que presente el proyecto a Dirección.",
     icono: "reloj",
     color: "amarillo",
   },
   {
-    titulo: "Una clase muestra sin costo con uno de los grupos propuestos.",
+    titulo: "Una clase muestra sin costo.",
     descripcion: "Para que vea cómo trabajamos antes de decidir.",
     icono: "presentacion",
     color: "navy",

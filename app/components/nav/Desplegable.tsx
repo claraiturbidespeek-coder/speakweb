@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import type { PointerEvent as EventoPuntero, ReactNode } from "react";
@@ -17,9 +16,8 @@ import styles from "./nav.module.css";
    El cuarto —que abrir uno cierre el otro— lo da el atributo `name`
    compartido, sin una línea de código.
 
-   Recursos lo usa como mega menú: en vez de `enlaces` recibe su panel como
-   `children` y lleva `abrirAlPasar`, que lo abre también al pasar el cursor
-   y lo cierra al salir. Idiomas y Equipos no lo llevan y siguen igual. */
+   Lo usan Servicios y Recursos: su panel llega como `children`, y
+   `abrirAlPasar` lo abre también al pasar el cursor y lo cierra al salir. */
 
 // Margen al salir con el cursor, para que un movimiento en diagonal hacia el
 // panel no lo cierre por el camino.
@@ -27,14 +25,12 @@ const ESPERA_CIERRE_MS = 150;
 
 export default function Desplegable({
   etiqueta,
-  enlaces,
   abrirAlPasar = false,
   children,
 }: {
   etiqueta: string;
-  enlaces?: { nombre: string; ruta: string }[];
   abrirAlPasar?: boolean;
-  children?: ReactNode;
+  children: ReactNode;
 }) {
   const detalles = useRef<HTMLDetailsElement>(null);
   const ruta = usePathname();
@@ -97,7 +93,7 @@ export default function Desplegable({
   return (
     <details
       ref={detalles}
-      className={`${styles.details} ${children ? styles.detailsMega : ""}`}
+      className={styles.details}
       name="menu-general"
       onPointerEnter={alEntrar}
       onPointerLeave={alSalir}
@@ -116,31 +112,19 @@ export default function Desplegable({
       >
         <span className={styles.subrayado}>{etiqueta}</span>
       </summary>
-      {children ? (
-        // Cerrar al pulsar un enlace del panel: los temas de Recursos llevan a
-        // /blog/ con otra query y, desde el propio blog, la ruta no cambia.
-        <div
-          className={styles.mega}
-          onClick={(e) => {
-            const d = detalles.current;
-            if (d && e.target instanceof Element && e.target.closest("a")) {
-              d.open = false;
-            }
-          }}
-        >
-          {children}
-        </div>
-      ) : (
-        <ul className={styles.dropdown}>
-          {enlaces?.map((e) => (
-            <li key={e.ruta}>
-              <Link className={styles.dropdownLink} href={e.ruta}>
-                {e.nombre}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      )}
+      {/* Cerrar al pulsar un enlace del panel: los temas de Recursos llevan a
+          /blog/ con otra query y, desde el propio blog, la ruta no cambia. */}
+      <div
+        className={styles.mega}
+        onClick={(e) => {
+          const d = detalles.current;
+          if (d && e.target instanceof Element && e.target.closest("a")) {
+            d.open = false;
+          }
+        }}
+      >
+        {children}
+      </div>
     </details>
   );
 }

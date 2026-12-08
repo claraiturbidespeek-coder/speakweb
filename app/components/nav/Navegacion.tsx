@@ -4,11 +4,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Desplegable from "./Desplegable";
 import PanelRecursos from "./PanelRecursos";
+import PanelServicios from "./PanelServicios";
 import {
   anclasDeRuta,
-  ENLACE_INDICE_IDIOMAS,
-  ENLACES_EQUIPOS,
-  ENLACES_IDIOMAS,
   ENLACE_CLIENTES,
   ENLACES_SUELTOS,
 } from "./secciones";
@@ -67,14 +65,10 @@ export default function Navegacion() {
   return (
     <nav className={`${styles.nav} sp-menu`} aria-label="Principal">
       <ul className={styles.list}>
-        <li className={styles.item}>
-          <Desplegable
-            etiqueta="Idiomas"
-            enlaces={[ENLACE_INDICE_IDIOMAS, ...ENLACES_IDIOMAS]}
-          />
-        </li>
-        <li className={styles.item}>
-          <Desplegable etiqueta="Equipos" enlaces={ENLACES_EQUIPOS} />
+        <li className={`${styles.item} ${styles.itemMega}`}>
+          <Desplegable etiqueta="Servicios" abrirAlPasar>
+            <PanelServicios />
+          </Desplegable>
         </li>
         <li className={styles.item}>
           <Link
