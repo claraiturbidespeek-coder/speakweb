@@ -247,5 +247,6 @@
        600px   móvil
        768px   tablet vertical
        960px   tablet horizontal / colapso de rejillas
-       1200px  único uso, los callouts flotantes del home */
+       1200px  los callouts flotantes del home y el Centro de Recursos
+               (sp-recursos-*), que baja de cuatro tarjetas a tres */
 }

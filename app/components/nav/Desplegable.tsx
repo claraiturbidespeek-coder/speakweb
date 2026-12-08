@@ -97,7 +97,7 @@ export default function Desplegable({
   return (
     <details
       ref={detalles}
-      className={styles.details}
+      className={`${styles.details} ${children ? styles.detailsMega : ""}`}
       name="menu-general"
       onPointerEnter={alEntrar}
       onPointerLeave={alSalir}

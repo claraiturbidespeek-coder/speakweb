@@ -1051,6 +1051,43 @@
   color: var(--color-navy);
 }
 
+/* ========== Vidrio rosado ==========
+   La superficie de la tarjeta de la guía completa: la del mega menú de
+   Recursos y la que abre el Centro de Recursos. El rojo de la marca muy
+   diluido en degradado, desenfoque de fondo, un brillo blanco fino arriba y a
+   la izquierda (sombra interior), borde rojo translúcido y una sombra rosada
+   difusa muy ligera. Al pasar el cursor el tinte y el borde suben un poco.
+
+   Solo la superficie: relleno, radio, color del texto y disposición los pone
+   quien la usa. Sobre un fondo plano el desenfoque apenas se percibe (ver
+   --glass-desenfoque en tokens.css); el efecto lo hacen el tinte, el brillo y
+   el borde. */
+
+.sp-vidrio-rosa {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--color-red) 8%, transparent),
+    color-mix(in srgb, var(--color-red) 3%, transparent)
+  );
+  -webkit-backdrop-filter: blur(var(--glass-desenfoque)) saturate(140%);
+  backdrop-filter: blur(var(--glass-desenfoque)) saturate(140%);
+  border: 1px solid color-mix(in srgb, var(--color-red) 14%, transparent);
+  box-shadow:
+    inset 1px 1px 0 var(--glass-borde),
+    0 10px 30px color-mix(in srgb, var(--color-red) 8%, transparent);
+  transition: background var(--transition-fast), box-shadow var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.sp-vidrio-rosa:hover {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--color-red) 12%, transparent),
+    color-mix(in srgb, var(--color-red) 5%, transparent)
+  );
+  border-color: color-mix(in srgb, var(--color-red) 22%, transparent);
+}
+
 /* El enlace es la tarjeta entera: el inset va en él y no en la caja, para que
    todo el bloque sea clicable. En columna: la flecha ocupa su fila arriba y el
    texto se centra en el alto que queda, así nunca se montan. */
@@ -1272,10 +1309,101 @@
 }
 
 /* Solo la medida dentro del track: la caja (color, proporción, radio y
-   padding) la pone `.sp-post-card`, que esta tarjeta lleva también. */
+   padding) la pone `.sp-post-card`, que esta tarjeta lleva también. Tres a la
+   vez: la cuarta posición de la fila es la guía, fija a la izquierda. */
 .sp-recursos-tarjeta {
-  flex: 0 0 calc((100% - 3 * 30px) / 4);
+  flex: 0 0 calc((100% - 2 * 30px) / 3);
   min-width: 0;
+}
+
+/* ---------- La guía, fija, y el carrusel a su derecha ----------
+   La fila es la guía más el track. La guía mide una cuarta parte de la fila
+   menos las separaciones, y el track el resto: dentro de él, tres tarjetas
+   de (100% − 2 × 30px) / 3 salen exactamente del mismo ancho que la guía.
+   Con la misma proporción (4 / 5) que `.sp-post-card`, también de la misma
+   altura.
+
+   El track sobresale 24px a cada lado por el halo (ver arriba): en una fila
+   flex eso lo dan los márgenes negativos, no el `width` del 100% + 48px, que
+   aquí se mediría contra la fila entera. Por el mismo halo, las tarjetas
+   quedan 8px por debajo del borde de la fila (28px de relleno menos 20px de
+   margen); la guía baja lo mismo para alinearse con ellas. */
+
+.sp-recursos-cuerpo {
+  display: flex;
+  align-items: flex-start;
+  gap: 30px;
+}
+
+.sp-recursos-cuerpo > .sp-recursos-track.sp-carrusel-track {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+}
+
+.sp-recursos-guia {
+  flex: 0 0 calc((100% - 3 * 30px) / 4);
+  aspect-ratio: 4 / 5;
+  min-width: 0;
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-inset);
+  border-radius: var(--radius-grande);
+  color: var(--color-navy);
+  text-decoration: none;
+}
+
+.sp-recursos-guia:focus-visible {
+  outline: 2px solid var(--color-red);
+  outline-offset: 4px;
+}
+
+/* Como en las tarjetas de nota: una marca arriba (aquí el antetítulo, allí la
+   flecha), el texto centrado en el alto que queda y, aquí, la acción al pie.
+   Así el espacio se reparte arriba y abajo del texto y no queda un bloque
+   vacío a media tarjeta. */
+.sp-recursos-guia-antetitulo {
+  font-size: 11px;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-red);
+}
+
+.sp-recursos-guia-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-block: auto;
+  padding-block: 16px;
+}
+
+.sp-recursos-guia-titulo {
+  margin: 0;
+  font-size: 22px;
+  font-weight: var(--weight-bold);
+  line-height: 1.25;
+  text-wrap: balance;
+  color: var(--color-navy);
+}
+
+.sp-recursos-guia-temas {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-muted-2);
+}
+
+.sp-recursos-guia-accion {
+  font-size: 15px;
+  font-weight: var(--weight-bold);
+  color: var(--color-red);
+  transition: color var(--transition-fast);
+}
+
+.sp-recursos-guia:hover .sp-recursos-guia-accion {
+  color: var(--color-red-dark);
 }
 
 /* ========== Modal ==========
@@ -1776,11 +1904,45 @@
 /* ========== Responsive ==========
    Los breakpoints del sistema están documentados en tokens.css. */
 
+/* Centro de Recursos: por debajo de 1200px, con cuatro tarjetas en la fila,
+   la guía no cabía en su proporción —a 961px medía 343px de alto contra 236
+   de las notas— y la fila pasa a tres: la guía y dos notas, las tres del
+   mismo ancho por la misma cuenta que arriba. */
+@media (max-width: 1200px) {
+  .sp-recursos-tarjeta {
+    flex-basis: calc((100% - 30px) / 2);
+  }
+
+  .sp-recursos-guia {
+    flex-basis: calc((100% - 2 * 30px) / 3);
+  }
+}
+
 @media (max-width: 900px) {
   /* Con cuatro columnas de ancho fijo el paso directo a una sola a los
      600px quedaba apretado: dos tarjetas por pantalla de escalón intermedio. */
   .sp-recursos-tarjeta {
     flex-basis: calc((100% - 30px) / 2);
+  }
+
+  /* En un tercio de la fila la guía tampoco cabe a estos anchos: va arriba a
+     todo el ancho, como en celular, y el carrusel debajo, como estaba. A todo
+     el ancho la proporción 4 / 5 la haría más alta que la pantalla: mide lo
+     que su contenido. El margen superior de 8px ya no alinea con nada. */
+  .sp-recursos-cuerpo {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .sp-recursos-guia {
+    flex-basis: auto;
+    aspect-ratio: auto;
+    margin-top: 0;
+  }
+
+  .sp-recursos-cuerpo > .sp-recursos-track.sp-carrusel-track {
+    flex: 0 0 auto;
   }
 
   .sp-recursos-intro {

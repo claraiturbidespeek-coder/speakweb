@@ -90,6 +90,17 @@ const POSTS = [
   },
 ];
 
+/* La guía completa abre la sección como tarjeta fija: va fuera del track, así
+   que ni las flechas ni el avance automático la mueven, y el carrusel no la
+   clona. No está entre las notas de POSTS, así que no sale dos veces. */
+const GUIA = {
+  antetitulo: "Guía completa",
+  titulo: "Capacitación de idiomas para empresas",
+  texto: "ROI · nivel por área · proveedor y costos · implementación",
+  accion: "Leer la guía",
+  ruta: "/capacitacion-de-idiomas-para-empresas/",
+};
+
 export default function CentroDeRecursos({
   className,
 }: {
@@ -116,19 +127,36 @@ export default function CentroDeRecursos({
             </div>
           </div>
 
-          <CarruselTrack etiqueta="Artículos del blog" className="sp-recursos-track">
-            {POSTS.map((p, i) => (
-              <TarjetaArticulo
-                key={p.url}
-                className="sp-recursos-tarjeta"
-                titulo={p.titulo}
-                href={p.url}
-                categoria={p.categoria}
-                resumen={p.resumen}
-                indice={i}
-              />
-            ))}
-          </CarruselTrack>
+          <div className="sp-recursos-cuerpo">
+            <Link
+              className="sp-recursos-guia sp-vidrio-rosa"
+              href={GUIA.ruta}
+              draggable={false}
+            >
+              <span className="sp-recursos-guia-antetitulo">{GUIA.antetitulo}</span>
+              <div className="sp-recursos-guia-texto">
+                <h3 className="sp-recursos-guia-titulo">{GUIA.titulo}</h3>
+                <p className="sp-recursos-guia-temas">{GUIA.texto}</p>
+              </div>
+              <span className="sp-recursos-guia-accion">
+                {GUIA.accion} <span aria-hidden="true">→</span>
+              </span>
+            </Link>
+
+            <CarruselTrack etiqueta="Artículos del blog" className="sp-recursos-track">
+              {POSTS.map((p, i) => (
+                <TarjetaArticulo
+                  key={p.url}
+                  className="sp-recursos-tarjeta"
+                  titulo={p.titulo}
+                  href={p.url}
+                  categoria={p.categoria}
+                  resumen={p.resumen}
+                  indice={i}
+                />
+              ))}
+            </CarruselTrack>
+          </div>
         </CarruselProvider>
       </div>
     </section>

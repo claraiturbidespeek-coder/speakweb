@@ -38,22 +38,31 @@ export const ENLACE_CLIENTES = { nombre: "Clientes", ruta: "/#proyectos" };
    entre los desplegables del panel de celular; los dos pintan lo mismo con
    PanelRecursos.tsx.
 
-   Dos columnas: «Empiece aquí», con la guía completa y el diagnóstico, y «Por
+   Tres columnas: «Empiece aquí», con la tarjeta de la guía completa; «Por
    tema», un enlace por categoría del blog que abre /blog/ con el filtro ya
-   puesto (`?categoria=`, que ListadoBlog lee de la URL). El texto de cada tema
-   es el del menú, no el nombre de la categoría. Los iconos salen del registro
-   de Icono.tsx y no se repiten dentro del panel. */
+   puesto (`?categoria=`, que ListadoBlog lee de la URL); y «Siguiente paso»,
+   con la tarjeta del diagnóstico. El texto de cada tema es el del menú, no el
+   nombre de la categoría. Los iconos salen del registro de Icono.tsx y no se
+   repiten dentro del panel. */
 export const GUIA_RECURSOS = {
   antetitulo: "Guía completa",
   titulo: "Capacitación de idiomas para empresas",
   texto: "Todo lo que hay que decidir, en una página",
+  cubre: [
+    "Cómo diagnosticar el nivel de su equipo",
+    "Cómo elegir proveedor",
+    "Cómo medir el retorno",
+  ],
+  accion: "Leer la guía",
   ruta: "/capacitacion-de-idiomas-para-empresas/",
 };
 
-export const ENLACE_DIAGNOSTICO = {
-  nombre: "Diagnóstico para su compañía",
+export const DIAGNOSTICO_RECURSOS = {
+  antetitulo: "Sin costo",
+  titulo: "Diagnóstico de nivel para su equipo",
+  texto: "Sepa el nivel real de su equipo antes de invertir en capacitación.",
+  accion: "Solicite su diagnóstico",
   ruta: "/diagnostico/",
-  icono: "portapapelesCheck",
 };
 
 export const TEMAS_RECURSOS = [

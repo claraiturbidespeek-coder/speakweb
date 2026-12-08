@@ -158,49 +158,130 @@
 }
 
 /* ---------- Mega menú de Recursos ----------
-   El mismo <details> que los desplegables, con un panel de dos columnas en
-   vez de la lista. Recursos es el último de la barra, así que el panel se
-   alinea a su borde derecho y crece hacia la izquierda: alineado a la
-   izquierda, como los otros, se saldría por la derecha. */
+   El mismo <details> que los desplegables, con un panel de tres columnas en
+   vez de la lista. No se ancla a «Recursos»: es una franja blanca de borde a
+   borde, pegada al borde inferior del header, que lo continúa hacia abajo.
+
+   Para eso el <li> y el <details> de Recursos dejan de estar posicionados y el
+   panel se coloca contra el primer antecesor que sí lo está, el header
+   (`position: sticky` en Header.module.css), que ocupa todo el ancho y no
+   cuenta la barra de scroll. `left: 0` y `right: 0` sobre su caja de relleno
+   dan el ancho completo.
+
+   Dentro, el contenido repite la composición del header: el mismo gutter a
+   los lados y el mismo tope de contenedor, así que la primera columna arranca
+   bajo el logo y la última termina bajo el botón de contacto. Las líneas entre
+   columnas viven en ese contenido y no llegan a los bordes. Abajo, una línea
+   fina a todo el ancho y una sombra suave la separan de la página. */
+
+.itemMega,
+.detailsMega {
+  position: static;
+}
 
 .mega {
   position: absolute;
-  top: calc(100% + 14px);
+  top: 100%;
+  left: 0;
   right: 0;
   z-index: 101;
-  width: 620px;
-  padding: var(--space-inset);
+  padding-inline: var(--space-gutter);
   background: var(--color-white);
-  border: 1px solid rgba(26, 60, 77, 0.15);
-  box-shadow: 0 12px 28px rgba(26, 60, 77, 0.18);
+  border-bottom: 1px solid var(--color-border);
+  border-radius: 0;
+  box-shadow: var(--shadow-card);
+}
+
+.mega > .recursos {
+  max-width: var(--container-max);
+  margin: 0 auto;
 }
 
 /* Puente sobre el hueco entre «Recursos» y el panel: sin él, el cursor sale
-   del <details> al bajar y el panel se cierra antes de llegar. */
+   del <details> al bajar y el panel se cierra antes de llegar. Cubre solo la
+   franja vacía bajo los enlaces del header, no los enlaces. */
 .mega::before {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
   bottom: 100%;
-  height: 14px;
+  height: 22px;
 }
 
 /* ---------- Contenido de Recursos ----------
-   PanelRecursos.tsx: el mega menú (claro, dos columnas) y la columna de
-   Recursos del panel de celular (oscuro, una columna). */
+   PanelRecursos.tsx: el mega menú (claro, tres columnas de la misma altura) y
+   la columna de Recursos del panel de celular (oscuro, una columna, cada
+   bloque con su alto natural).
+
+   La igualdad de alturas no se fija con números: la rejilla estira las tres
+   columnas a la más alta y en cada columna la tarjeta crece (`flex: 1`) hasta
+   el pie. En el mega menú solo la columna de temas lleva título, así que las
+   tarjetas arrancan a la altura de «Por tema» y terminan donde termina «Todos
+   los artículos». */
 
 .recursos {
   display: grid;
-  gap: 32px;
 }
 
+/* Las columnas, de izquierda a derecha:
+   - La guía, la más ancha: así sus líneas —el texto y lo que cubre— caben en
+     una y la tarjeta no se alarga más que las otras.
+   - Los temas, al ancho de su fila más larga: nunca se parten.
+   - El diagnóstico, con un mínimo para que su botón quepa en una línea: 314px
+     son el botón (210px), el relleno de la tarjeta (2 × 32px) y el de la
+     columna hacia dentro (40px; hacia fuera no lleva). */
 .recursosClaro {
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1.3fr) max-content minmax(314px, 1fr);
+}
+
+/* Cada columna lleva su relleno y las separa una línea fina de arriba abajo
+   del panel. */
+.recursosClaro > .recursosColumna {
+  padding: 40px;
+}
+
+.recursosClaro > .recursosColumna + .recursosColumna {
+  border-left: 1px solid var(--color-border);
+}
+
+/* Las columnas de los extremos no llevan relleno hacia fuera: así la guía
+   arranca justo bajo el logo y el diagnóstico termina bajo el botón de
+   contacto. */
+.recursosClaro > .recursosColumna:first-child {
+  padding-left: 0;
+}
+
+.recursosClaro > .recursosColumna:last-child {
+  padding-right: 0;
+}
+
+/* Hasta 1240px el panel no da para 40px de relleno: con él, la guía quedaba
+   tan estrecha que se alargaba y dejaba un hueco en la tarjeta del
+   diagnóstico. Rellenos de 24px y botón compacto (las reglas de las tarjetas
+   están más abajo), y el mínimo del diagnóstico baja con ellos a 260px: el
+   botón compacto (188px) más 2 × 24px de tarjeta y 24px de columna. */
+@media (max-width: 1240px) {
+  .recursosClaro {
+    grid-template-columns: minmax(0, 1.3fr) max-content minmax(260px, 1fr);
+  }
+
+  .recursosClaro > .recursosColumna {
+    padding: 24px;
+  }
+
+  .recursosClaro > .recursosColumna:first-child {
+    padding-left: 0;
+  }
+
+  .recursosClaro > .recursosColumna:last-child {
+    padding-right: 0;
+  }
 }
 
 .recursosOscuro {
   grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
   max-width: 480px;
 }
 
@@ -212,7 +293,7 @@
 }
 
 .recursosTitulo {
-  margin: 0 0 4px;
+  margin: 0;
   font-size: 11px;
   font-weight: var(--weight-bold);
   letter-spacing: 0.2em;
@@ -227,68 +308,229 @@
   color: rgba(255, 255, 255, 0.4);
 }
 
-/* La guía: tarjeta destacada con borde rojo. */
-.recursosGuia {
+/* ----- Las dos tarjetas -----
+   Contenido arriba y la acción empujada al pie con `margin-top: auto`. En el
+   mega menú la tarjeta llena su columna; en celular mide lo que su contenido. */
+
+.recursosTarjeta {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 18px 20px;
-  border: 1px solid var(--color-red);
-  transition: background var(--transition-fast), box-shadow var(--transition-fast);
+  align-items: flex-start;
+  gap: 8px;
+  padding: 20px;
+  transition: background var(--transition-fast), box-shadow var(--transition-fast),
+    border-color var(--transition-fast);
 }
 
-.recursosGuiaAntetitulo {
+/* En el mega menú la tarjeta llena la columna y el espacio que sobra se
+   reparte entre sus bloques —cabecera, lista y acción— en vez de quedarse
+   todo a media tarjeta. */
+.recursosClaro .recursosTarjeta {
+  flex: 1;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.recursosTarjetaCabecera {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Lo que cubre la guía. Palomita dibujada con bordes, en rojo: es una marca
+   de lista y no un icono, así que no sale del registro (repetiría `palomita`
+   tres veces en el mismo panel). */
+.recursosGuiaPuntos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: var(--weight-medium);
+  line-height: 1.4;
+  color: var(--color-navy);
+}
+
+/* Por debajo de 1000px la guía es tan estrecha que la lista la alargaba y
+   dejaba un hueco sobre el botón del diagnóstico. Sin la lista, la guía queda
+   más corta que el diagnóstico, así que se invierte el reparto de anchos: el
+   diagnóstico, más ancho, baja a menos líneas, y la guía, más estrecha, crece
+   hasta igualarlo. */
+@media (max-width: 999px) {
+  .recursosGuiaPuntos {
+    display: none;
+  }
+
+  .recursosClaro {
+    grid-template-columns: minmax(0, 1fr) max-content minmax(260px, 1.3fr);
+  }
+
+  /* A este ancho las dos tarjetas quedan más cortas que la columna de temas.
+     Sin la caja de la cabecera, antetítulo, título y texto pasan a ser bloques
+     de la tarjeta, y el sobrante se reparte entre todos en vez de quedar
+     entero sobre la acción. */
+  .recursosClaro .recursosTarjetaCabecera {
+    display: contents;
+  }
+}
+
+.recursosGuiaPuntos > li {
+  position: relative;
+  padding-left: 20px;
+}
+
+.recursosGuiaPuntos > li::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 5px;
+  height: 9px;
+  border-right: 2px solid var(--color-red);
+  border-bottom: 2px solid var(--color-red);
+  transform: rotate(45deg);
+}
+
+.recursosAntetitulo {
   font-size: 11px;
   font-weight: var(--weight-bold);
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 
-.recursosGuiaTitulo {
-  font-size: 16px;
+/* `balance`: sin una palabra sola en la última línea. El navegador reparte las
+   líneas del título a lo ancho, en las dos tarjetas, en cualquier ancho y en
+   los dos tonos. */
+.recursosTarjetaTitulo {
+  font-size: 17px;
   font-weight: var(--weight-bold);
   line-height: 1.3;
+  text-wrap: balance;
 }
 
-.recursosGuiaTexto {
+.recursosTarjetaTexto {
   font-size: 13px;
-  line-height: 1.45;
+  line-height: 1.5;
 }
 
+/* Lo que va al pie: el enlace de la guía y el botón del diagnóstico. En el
+   mega menú lo coloca el reparto de la tarjeta; en celular, donde la tarjeta
+   mide su alto natural, basta un margen fijo sobre el `gap`. */
+.recursosOscuro .recursosGuiaAccion,
+.recursosOscuro .recursosBoton {
+  margin-top: 8px;
+}
+
+
+.recursosGuiaAccion {
+  font-size: 14px;
+  font-weight: var(--weight-bold);
+  transition: color var(--transition-fast);
+}
+
+/* La superficie de vidrio rosado es el patrón `.sp-vidrio-rosa` (patrones.css),
+   que PanelRecursos pone solo en el tono claro. Aquí, lo propio de esta
+   tarjeta. */
 .recursosClaro .recursosGuia {
+  padding: 32px;
   color: var(--color-navy);
-  background: var(--color-white);
 }
 
-.recursosClaro .recursosGuia:hover {
-  background: var(--color-red-soft);
-}
-
-.recursosClaro .recursosGuiaAntetitulo {
+.recursosClaro .recursosGuia .recursosAntetitulo,
+.recursosClaro .recursosGuiaAccion {
   color: var(--color-red);
 }
 
-.recursosClaro .recursosGuiaTexto {
+.recursosClaro .recursosGuia:hover .recursosGuiaAccion {
+  color: var(--color-red-dark);
+}
+
+.recursosClaro .recursosGuia .recursosTarjetaTexto {
   color: var(--color-muted-2);
 }
 
+/* En celular, sobre el panel navy, la guía lleva borde rojo claro. */
 .recursosOscuro .recursosGuia {
   color: var(--color-white);
   background: rgba(255, 255, 255, 0.06);
-  border-color: var(--color-red-light);
+  border: 1px solid var(--color-red-light);
 }
 
 .recursosOscuro .recursosGuia:hover {
   background: rgba(255, 255, 255, 0.1);
 }
 
-.recursosOscuro .recursosGuiaAntetitulo {
+.recursosOscuro .recursosGuia .recursosAntetitulo,
+.recursosOscuro .recursosGuiaAccion {
   color: var(--color-red-hover);
 }
 
-.recursosOscuro .recursosGuiaTexto {
+.recursosOscuro .recursosGuia .recursosTarjetaTexto {
   color: rgba(255, 255, 255, 0.75);
 }
+
+/* El diagnóstico: navy relleno, texto blanco y botón rojo. En el panel de
+   celular, que ya es navy, se separa del fondo con un borde. */
+.recursosDiagnostico {
+  color: var(--color-white);
+  background: var(--color-navy);
+}
+
+.recursosDiagnostico:hover {
+  box-shadow: var(--shadow-hover-navy);
+}
+
+/* Tarjeta grande: más relleno y título mayor, para que su contenido llene la
+   columna y el botón quede al pie sin un bloque vacío encima. */
+.recursosClaro .recursosDiagnostico {
+  padding: 32px;
+}
+
+.recursosClaro .recursosDiagnostico .recursosTarjetaTitulo {
+  font-size: 22px;
+}
+
+.recursosDiagnostico .recursosAntetitulo {
+  color: var(--color-yellow-light);
+}
+
+.recursosDiagnostico .recursosTarjetaTexto {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.recursosOscuro .recursosDiagnostico {
+  background: var(--color-navy-dark);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* El botón ajusta el tamaño del patrón a la tarjeta; el aspecto es el de
+   `.sp-btn--rojo`. Responde al hover de toda la tarjeta, que es el enlace. */
+.recursosBoton {
+  padding: 12px 20px;
+  font-size: 14px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.recursosDiagnostico:hover .recursosBoton {
+  background: var(--color-red-dark);
+}
+
+@media (max-width: 1240px) {
+  .recursosClaro .recursosGuia,
+  .recursosClaro .recursosDiagnostico {
+    padding: 24px;
+  }
+
+  .recursosClaro .recursosBoton {
+    padding: 12px 16px;
+    font-size: 13px;
+  }
+}
+
+/* ----- Temas ----- */
 
 .recursosLista {
   list-style: none;
@@ -296,17 +538,27 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 6px;
 }
 
+/* Sin relleno vertical: así la primera fila arranca justo donde arrancan las
+   tarjetas. El aire entre filas lo da el `gap` de la lista. */
 .recursosEnlace {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 6px 8px;
+  padding: 0 8px;
   margin: 0 -8px;
   font-weight: var(--weight-semibold);
   transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+/* En el mega menú la lista de temas ocupa lo que sobra de la columna y reparte
+   las filas: si una tarjeta es más alta que la lista, no queda un hueco bajo
+   «Todos los artículos». El `gap` de la lista es la separación mínima. */
+.recursosClaro .recursosLista {
+  flex: 1;
+  justify-content: space-between;
 }
 
 .recursosClaro .recursosEnlace {
@@ -338,7 +590,7 @@
 }
 
 .recursosTodos {
-  margin-top: 6px;
+  margin-top: 4px;
   font-size: 14px;
   font-weight: var(--weight-bold);
   transition: color var(--transition-fast);
@@ -361,12 +613,12 @@
   color: var(--color-red-hover);
 }
 
-.recursosClaro :is(.recursosGuia, .recursosEnlace, .recursosTodos):focus-visible {
+.recursosClaro :is(.recursosTarjeta, .recursosEnlace, .recursosTodos):focus-visible {
   outline: 2px solid var(--color-navy);
   outline-offset: 2px;
 }
 
-.recursosOscuro :is(.recursosGuia, .recursosEnlace, .recursosTodos):focus-visible {
+.recursosOscuro :is(.recursosTarjeta, .recursosEnlace, .recursosTodos):focus-visible {
   outline: 2px solid var(--color-white);
   outline-offset: 2px;
 }

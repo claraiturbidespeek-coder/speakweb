@@ -92,7 +92,7 @@ export default function Navegacion() {
             </Link>
           </li>
         ))}
-        <li className={styles.item}>
+        <li className={`${styles.item} ${styles.itemMega}`}>
           <Desplegable etiqueta="Recursos" abrirAlPasar>
             <PanelRecursos tono="claro" />
           </Desplegable>

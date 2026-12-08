@@ -91,6 +91,22 @@ html[data-landing] .cta {
   display: none;
 }
 
+/* Entre 961px, donde aparece el menú en línea, y 1159px, la etiqueta larga
+   no cabe en una línea junto al menú o queda a menos de 40px de su último
+   enlace. Ahí va la corta, como por debajo de 960px. El límite lo pone la
+   cabecera más ancha, la de /idioma/ en modo landing, con cinco anclas: ahí la
+   larga se parte hasta 1100px y no tiene holgura hasta cerca de 1160px. En el
+   home cabría desde unos 1090px, pero un solo corte vale para todas. */
+@media (min-width: 961px) and (max-width: 1159px) {
+  .ctaLargo {
+    display: none;
+  }
+
+  .ctaCorto {
+    display: inline;
+  }
+}
+
 /* La segunda fila de enlaces que había aquí como provisional desapareció: por
    debajo de 960px la navegación es el botón de menú, en nav.module.css. */
 @media (max-width: 960px) {
