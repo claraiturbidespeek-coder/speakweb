@@ -55,25 +55,30 @@
 
 /* ---------- Carga progresiva ----------
    Solo aplica al estado "Todos". Con un filtro activo se muestran todas las
-   coincidencias: ninguna categoría pasa de 7 posts. */
+   coincidencias: ninguna categoría pasa de 7 notas, más la guía fija delante.
+   Hoy son 21 notas: Diagnóstico de necesidades 3, Selección de proveedor 4,
+   Implementación del programa 7, Resultados y ROI 3 y Nearshoring y
+   expansión 4. La guía (capacitacion-de-idiomas-para-empresas, de
+   Implementación) no cuenta: va aparte como tarjeta fija. */
 
 .rejilla[data-filtro="todos"][data-visibles="9"] > *:nth-child(n + 10),
 .rejilla[data-filtro="todos"][data-visibles="18"] > *:nth-child(n + 19) {
   display: none;
 }
 
-/* ---------- Filtrado ---------- */
+/* ---------- Filtrado ----------
+   La tarjeta fija de la guía (`data-fija`) se ve con cualquier filtro. */
 
 .rejilla[data-filtro="diagnostico-de-necesidades"]
-  > *:not([data-categoria="diagnostico-de-necesidades"]),
+  > *:not([data-categoria="diagnostico-de-necesidades"], [data-fija]),
 .rejilla[data-filtro="seleccion-de-proveedor"]
-  > *:not([data-categoria="seleccion-de-proveedor"]),
+  > *:not([data-categoria="seleccion-de-proveedor"], [data-fija]),
 .rejilla[data-filtro="implementacion-del-programa"]
-  > *:not([data-categoria="implementacion-del-programa"]),
+  > *:not([data-categoria="implementacion-del-programa"], [data-fija]),
 .rejilla[data-filtro="resultados-y-roi"]
-  > *:not([data-categoria="resultados-y-roi"]),
+  > *:not([data-categoria="resultados-y-roi"], [data-fija]),
 .rejilla[data-filtro="nearshoring-y-expansion"]
-  > *:not([data-categoria="nearshoring-y-expansion"]) {
+  > *:not([data-categoria="nearshoring-y-expansion"], [data-fija]) {
   display: none;
 }
 

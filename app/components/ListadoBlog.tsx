@@ -40,23 +40,30 @@ function FiltroDeLaURL({
   return null;
 }
 
-// Las 22 tarjetas llegan como children ya renderizadas en el servidor: aquí no
+// Las tarjetas llegan como children ya renderizadas en el servidor: aquí no
 // se pinta ninguna. Este componente solo gobierna dos atributos del envoltorio
-// y el CSS decide qué se ve. Así los 22 enlaces están en el HTML inicial.
+// y el CSS decide qué se ve. Así todos los enlaces están en el HTML inicial.
+//
+// `total` es el número de notas, el que se muestra en «Todos». `fijas` son las
+// tarjetas que van delante y no son notas (la guía): no cuentan en el número,
+// pero sí en la rejilla, así que la carga progresiva cuenta `total + fijas`.
 export default function ListadoBlog({
   categorias,
   total,
+  fijas = 0,
   children,
 }: {
   categorias: Categoria[];
   total: number;
+  fijas?: number;
   children: ReactNode;
 }) {
+  const tarjetas = total + fijas;
   const [filtro, setFiltro] = useState<string>(TODOS);
   const [visibles, setVisibles] = useState<number>(PASO);
   const centinela = useRef<HTMLDivElement>(null);
 
-  const quedanOcultas = filtro === TODOS && visibles < total;
+  const quedanOcultas = filtro === TODOS && visibles < tarjetas;
 
   useEffect(() => {
     if (!quedanOcultas) return;
@@ -66,14 +73,14 @@ export default function ListadoBlog({
     const observador = new IntersectionObserver(
       (entradas) => {
         if (entradas.some((e) => e.isIntersecting)) {
-          setVisibles((v) => Math.min(v + PASO, total));
+          setVisibles((v) => Math.min(v + PASO, tarjetas));
         }
       },
       { rootMargin: "300px 0px" }
     );
     observador.observe(nodo);
     return () => observador.disconnect();
-  }, [quedanOcultas, total]);
+  }, [quedanOcultas, tarjetas]);
 
   const aplicarFiltro = (slug: string) => {
     setFiltro(slug);
@@ -149,7 +156,7 @@ export default function ListadoBlog({
           <button
             type="button"
             className="sp-btn sp-btn--rojo"
-            onClick={() => setVisibles((v) => Math.min(v + PASO, total))}
+            onClick={() => setVisibles((v) => Math.min(v + PASO, tarjetas))}
           >
             Ver más artículos
           </button>

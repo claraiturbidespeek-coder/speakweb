@@ -245,18 +245,116 @@
   border-top: 1px solid rgba(26, 60, 77, 0.15);
 }
 
+/* ---------- Tablas ----------
+   En escritorio, tabla: encabezado navy con texto blanco, filas alternadas
+   muy suaves y bordes finos. La envuelve un <div data-tabla> (lo pone
+   prepararTablas en lib/posts.ts) que la deja desplazarse dentro de su caja
+   si alguna no cupiera, sin mover la página. */
+.contenido [data-tabla] {
+  margin: 0 0 24px;
+  overflow-x: auto;
+}
+
 .contenido table {
   width: 100%;
-  margin: 0 0 24px;
   border-collapse: collapse;
   font-size: 15px;
+  line-height: 1.5;
 }
 
 .contenido th,
 .contenido td {
-  padding: 10px 12px;
+  padding: 12px 16px;
   border: 1px solid rgba(26, 60, 77, 0.15);
   text-align: left;
+  vertical-align: top;
+}
+
+.contenido th {
+  background: var(--color-navy);
+  border-color: var(--color-navy);
+  color: var(--color-white);
+  font-weight: var(--weight-bold);
+}
+
+.contenido tbody tr:nth-child(even) {
+  background: var(--color-off-white);
+}
+
+/* Por debajo de 700px, cada fila es una tarjeta: la primera columna como
+   título y cada una de las demás con su encabezado (`data-etiqueta`) como
+   etiqueta pequeña y el valor debajo. Los encabezados de la tabla siguen en
+   el HTML, fuera de la vista. Una celda vacía (`data-vacia`, una columna para
+   llenar) se ve como un renglón para escribir. */
+@media (max-width: 699px) {
+  .contenido [data-tabla] {
+    overflow-x: visible;
+  }
+
+  .contenido table,
+  .contenido tbody,
+  .contenido tr,
+  .contenido td {
+    display: block;
+    width: auto;
+  }
+
+  .contenido thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .contenido tbody tr,
+  .contenido tbody tr:nth-child(even) {
+    margin-bottom: 12px;
+    padding: 16px;
+    border: 1px solid rgba(26, 60, 77, 0.15);
+    border-radius: var(--radius);
+    background: var(--color-white);
+  }
+
+  .contenido tbody tr:last-child {
+    margin-bottom: 0;
+  }
+
+  .contenido td {
+    padding: 0;
+    border: none;
+  }
+
+  .contenido td + td {
+    margin-top: 12px;
+  }
+
+  .contenido td:first-child {
+    font-size: 16px;
+    font-weight: var(--weight-bold);
+    line-height: 1.35;
+    color: var(--color-navy);
+  }
+
+  .contenido td + td::before {
+    content: attr(data-etiqueta);
+    display: block;
+    margin-bottom: 2px;
+    font-size: 11px;
+    font-weight: var(--weight-bold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-muted-2);
+  }
+
+  .contenido td[data-vacia]::after {
+    content: "";
+    display: block;
+    height: 40px;
+    border: 1px dashed rgba(26, 60, 77, 0.35);
+    border-radius: var(--radius);
+  }
 }
 
 /* ---------- Columna lateral ---------- */

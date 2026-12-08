@@ -58,9 +58,11 @@ export const metadata: Metadata = {
 
 const CTA = "Solicite su diagnóstico sin costo";
 
-/* Tarjetas de color (.sp-tarjeta-color), como Competencias de /equipo/. El
-   orden de colores es para la rejilla de tres columnas: ni en horizontal ni en
-   vertical quedan dos iguales contiguas, y tampoco al apilarse en una. */
+/* Tarjetas de color (.sp-tarjeta-color), como Competencias de /equipo/. Son
+   cuatro: una fila de cuatro desde 1200px, 2 × 2 por debajo y una columna en
+   celular. Con navy, rojo, amarillo, navy no quedan dos iguales contiguas en
+   ninguna de las tres: en la fila, en 2 × 2 (navy-rojo sobre amarillo-navy)
+   ni apiladas. */
 /* Las descripciones solo repiten lo que la página ya explica en "Cómo
    funciona", "Qué mide, y qué no", el FAQ y el cierre: no agregan alcance. */
 const RECIBE = [
@@ -78,8 +80,9 @@ const RECIBE = [
     color: "rojo",
   },
   {
-    titulo: "Duración y presupuesto por grupo para llegar al nivel que su equipo necesita.",
-    descripcion: "Para que presente el proyecto a Dirección con un costo y una duración.",
+    titulo: "Duración y presupuesto por grupo",
+    descripcion:
+      "Cuánto tardaría cada colaborador en llegar a B1 o B2 y el costo por grupo, listo para Dirección.",
     icono: "reloj",
     color: "amarillo",
   },
@@ -87,20 +90,6 @@ const RECIBE = [
     titulo: "Una clase muestra sin costo con uno de los grupos propuestos.",
     descripcion: "Para que vea cómo trabajamos antes de decidir.",
     icono: "presentacion",
-    color: "rojo",
-  },
-  {
-    titulo: "Cuánto tardaría cada colaborador",
-    descripcion:
-      "en llegar a un nivel intermedio (B1) o al siguiente (B2), según su nivel de partida",
-    icono: "tendencia",
-    color: "amarillo",
-  },
-  {
-    titulo:
-      "La propuesta de afinar el nivel de algunos participantes con una evaluación oral.",
-    descripcion: "Se la proponemos en la junta.",
-    icono: "mensaje",
     color: "navy",
   },
 ];
@@ -202,10 +191,9 @@ export default function Diagnostico() {
                 claseSaliendo={styles.titularSaliendo}
               />
               <p className="sp-hero-sub">
-                Cada colaborador presenta un examen en línea. En cuanto su equipo lo termine,
-                agendamos con usted una junta para presentarle el nivel de cada persona, una
-                propuesta de grupos y cuánto tardaría cada una en llegar a un nivel intermedio
-                (B1) o al siguiente (B2), según su nivel de partida. Sin costo.
+                Cada colaborador presenta un examen en línea. Al terminar, en una junta le
+                presentamos el nivel de cada persona, los grupos sugeridos y el tiempo para
+                llegar a B1 o B2. Sin costo.
               </p>
               <BotonContacto className="sp-btn sp-btn--rojo">{CTA}</BotonContacto>
               <SelloSTPS />
@@ -222,15 +210,16 @@ export default function Diagnostico() {
         <section className="sp-seccion" id="que-recibe">
           <div className="sp-inner">
             <div className="sp-seccion-top reveal">
-              {/* La línea de público: justo debajo del hero y sus logos,
-                  centrada, como entrada de «Qué recibe». */}
+              <h2>Qué recibe</h2>
+              {/* La línea de público, centrada, debajo del título. */}
               <p>
                 Para áreas de Recursos Humanos y Dirección que van a capacitar a un equipo en
                 idiomas
               </p>
-              <h2>Qué recibe</h2>
             </div>
-            <ul className={`${styles.recibeGrid} reveal stagger`}>
+            {/* Sin `stagger`: las cuatro entran a la vez, con el `reveal` de la
+                rejilla entera. */}
+            <ul className={`${styles.recibeGrid} reveal`}>
               {RECIBE.map((r) => (
                 <li
                   key={r.titulo}
@@ -244,6 +233,9 @@ export default function Diagnostico() {
                 </li>
               ))}
             </ul>
+            <div className={`${styles.pasosCta} reveal`}>
+              <BotonContacto className="sp-btn sp-btn--rojo">{CTA}</BotonContacto>
+            </div>
           </div>
         </section>
 

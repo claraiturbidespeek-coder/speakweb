@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import BotonContacto from "@/app/components/contacto/BotonContacto";
 import IndiceContenidos from "@/app/components/IndiceContenidos";
 import TarjetaArticulo, { colorDeTarjeta } from "@/app/components/TarjetaArticulo";
+import TarjetaGuia, { GUIA } from "@/app/components/TarjetaGuia";
 import {
   formatearFecha,
   obtenerPosts,
@@ -123,7 +124,15 @@ export default async function Nota(props: PageProps<"/[slug]">) {
   const post = await renderizarPost(slug);
   if (!post) notFound();
 
-  const relacionados = obtenerRelacionados(post.slug, post.categorySlug);
+  /* La tarjeta de la guía abre los relacionados y ocupa el sitio de una nota:
+     quedan dos, sin la guía, para que la fila siga siendo de tres. En la
+     propia nota de la guía no sale y quedan las tres de siempre. */
+  const conGuia = post.slug !== GUIA.slug;
+  const relacionados = conGuia
+    ? obtenerRelacionados(post.slug, post.categorySlug)
+        .filter((r) => r.slug !== GUIA.slug)
+        .slice(0, 2)
+    : obtenerRelacionados(post.slug, post.categorySlug);
   /* El color de la barra es el de la tarjeta de esta nota. La posición solo
      cuenta si la categoría no tiene color propio, y entonces es la misma que
      en el índice del blog, que pinta las notas en el orden de obtenerPosts(). */
@@ -266,6 +275,7 @@ export default async function Nota(props: PageProps<"/[slug]">) {
           <div className={`sp-inner ${styles.relacionadosInner}`}>
             <h2 className={styles.relacionadosTitulo}>Artículos Relacionados</h2>
             <ul className={styles.relacionadosLista}>
+              {conGuia ? <TarjetaGuia como="li" /> : null}
               {relacionados.map((r, i) => (
                 <TarjetaArticulo
                   key={r.slug}

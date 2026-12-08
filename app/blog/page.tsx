@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import ListadoBlog from "@/app/components/ListadoBlog";
 import TarjetaArticulo from "@/app/components/TarjetaArticulo";
+import TarjetaGuia, { GUIA } from "@/app/components/TarjetaGuia";
 import { obtenerCategorias, obtenerPosts } from "@/lib/posts";
 import styles from "./blog.module.css";
 
@@ -30,8 +31,14 @@ export const metadata: Metadata = {
 };
 
 export default function Blog() {
-  const posts = obtenerPosts();
-  const categorias = obtenerCategorias();
+  /* La guía abre la rejilla como tarjeta fija (TarjetaGuia) y se ve con
+     cualquier filtro, así que sale de la lista de notas y de los totales del
+     filtro: los números cuentan solo las notas. */
+  const posts = obtenerPosts().filter((p) => p.slug !== GUIA.slug);
+  const guia = obtenerPosts().find((p) => p.slug === GUIA.slug);
+  const categorias = obtenerCategorias()
+    .map((c) => (c.slug === guia?.categorySlug ? { ...c, total: c.total - 1 } : c))
+    .filter((c) => c.total > 0);
 
   return (
     <main>
@@ -49,7 +56,8 @@ export default function Blog() {
         <div className={`sp-inner ${styles.panel}`}>
           <h2 className={styles.tituloSeccion}>Artículos</h2>
 
-          <ListadoBlog categorias={categorias} total={posts.length}>
+          <ListadoBlog categorias={categorias} total={posts.length} fijas={1}>
+            <TarjetaGuia como="li" className={styles.tarjeta} />
             {posts.map((post, i) => (
               <TarjetaArticulo
                 key={post.slug}

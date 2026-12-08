@@ -44,7 +44,7 @@ const TRAZOS: Record<string, string> = {
   usuarioCheck:
     "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2|circle:9,7,4|m16 11 2 2 4-4",
   /* Dos burbujas: una conversación. La usa «Qué mide, y qué no» de
-     /diagnostico/, donde `mensaje` ya sale en «Qué recibe». */
+     /diagnostico/. */
   dialogo:
     "M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z|M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1",
   mensaje:

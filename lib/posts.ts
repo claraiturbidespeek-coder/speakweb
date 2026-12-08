@@ -259,6 +259,53 @@ function marcarEnlacesPestanaNueva() {
   };
 }
 
+/* Las tablas del cuerpo de la nota, preparadas para leerse en celular sin
+   tocar el .md. Cada celda del cuerpo lleva en `data-etiqueta` el texto del
+   encabezado de su columna, y las vacías (columnas para llenar, como la hoja
+   para comparar propuestas) `data-vacia`. Con eso, por debajo de 700px el CSS
+   de la nota (.contenido en nota.module.css) muestra cada fila como una
+   tarjeta: la primera columna de título y cada una de las demás con su
+   encabezado como etiqueta. La tabla sigue siendo la misma tabla HTML.
+
+   Cada tabla va además dentro de un <div data-tabla>: en escritorio no hace
+   nada; es el que deja desplazar la tabla dentro de su caja, y no la página,
+   si alguna no cupiera. */
+function prepararTablas() {
+  return () => (arbol: Root) => {
+    const hijosElemento = (nodo: Element) =>
+      nodo.children.filter((h): h is Element => h.type === "element");
+    const visitar = (nodo: Root | Element) => {
+      nodo.children.forEach((hijo, i) => {
+        if (hijo.type !== "element") return;
+        if (hijo.tagName !== "table") {
+          visitar(hijo);
+          return;
+        }
+        const secciones = hijosElemento(hijo);
+        const thead = secciones.find((s) => s.tagName === "thead");
+        const filaEncabezados = thead ? hijosElemento(thead).find((f) => f.tagName === "tr") : undefined;
+        const encabezados = filaEncabezados ? hijosElemento(filaEncabezados).map(textoDe) : [];
+        for (const tbody of secciones.filter((s) => s.tagName === "tbody")) {
+          for (const fila of hijosElemento(tbody)) {
+            hijosElemento(fila).forEach((celda, columna) => {
+              const props = (celda.properties ??= {});
+              if (encabezados[columna]) props.dataEtiqueta = encabezados[columna];
+              if (textoDe(celda) === "") props.dataVacia = "";
+            });
+          }
+        }
+        nodo.children[i] = {
+          type: "element",
+          tagName: "div",
+          properties: { dataTabla: "" },
+          children: [hijo],
+        };
+      });
+    };
+    visitar(arbol);
+  };
+}
+
 function textoDe(nodo: Element): string {
   let salida = "";
   for (const hijo of nodo.children) {
@@ -283,6 +330,7 @@ export async function renderizarPost(slug: string): Promise<PostRenderizado | nu
     .use(prepararImagenes())
     .use(recogerEncabezados(encabezados))
     .use(marcarEnlacesPestanaNueva())
+    .use(prepararTablas())
     .use(rehypeStringify)
     .process(content);
 

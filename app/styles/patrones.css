@@ -1489,6 +1489,31 @@
   color: var(--color-red-dark);
 }
 
+/* ---------- La guía en una rejilla ----------
+   En los relacionados de una nota y en el índice del blog la guía es una celda
+   más de la rejilla: el <li> toma la proporción de las tarjetas de nota (4 / 5,
+   o la que la página dé a sus tarjetas) y el enlace lo llena. Sin el margen
+   de 8px, que solo alinea con el halo del carrusel. El relleno sigue al de las
+   notas: 20px por debajo de 300px de ancho, como `.sp-post-enlace`. */
+.sp-recursos-guia-celda {
+  display: flex;
+  aspect-ratio: 4 / 5;
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.sp-recursos-guia--celda {
+  flex: 1 1 auto;
+  aspect-ratio: auto;
+  margin-top: 0;
+}
+
+@container (max-width: 299px) {
+  .sp-recursos-guia--celda {
+    padding: 20px;
+  }
+}
+
 /* ---------- Cuántas tarjetas caben ----------
    Lo decide el ancho de la fila y no el de la pantalla: el Centro de Recursos
    va en páginas con distinto gutter, y lo que importa es cuánto mide cada

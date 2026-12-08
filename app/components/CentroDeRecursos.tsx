@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { CarruselFlechas, CarruselProvider, CarruselTrack } from "@/app/components/Carrusel";
-import Icono from "@/app/components/Icono";
 import TarjetaArticulo from "@/app/components/TarjetaArticulo";
+import TarjetaGuia from "@/app/components/TarjetaGuia";
 
 /* Compartida por la home, /nosotros/, las páginas de Soluciones por Equipo,
    el índice /idioma/ y las landings de idioma. Al usarla varias páginas deja
@@ -91,16 +91,10 @@ const POSTS = [
   },
 ];
 
-/* La guía completa abre la sección como tarjeta fija: va fuera del track, así
-   que ni las flechas ni el avance automático la mueven, y el carrusel no la
-   clona. No está entre las notas de POSTS, así que no sale dos veces. */
-const GUIA = {
-  antetitulo: "Guía completa",
-  titulo: "Capacitación de idiomas para empresas",
-  texto: "ROI · nivel por área · proveedor y costos · implementación",
-  accion: "Leer la guía",
-  ruta: "/capacitacion-de-idiomas-para-empresas/",
-};
+/* La guía completa abre la sección como tarjeta fija (TarjetaGuia): va fuera
+   del track, así que ni las flechas ni el avance automático la mueven, y el
+   carrusel no la clona. No está entre las notas de POSTS, así que no sale dos
+   veces. */
 
 export default function CentroDeRecursos({
   className,
@@ -129,28 +123,7 @@ export default function CentroDeRecursos({
           </div>
 
           <div className="sp-recursos-cuerpo">
-            <Link
-              className="sp-recursos-guia sp-vidrio-rosa"
-              href={GUIA.ruta}
-              draggable={false}
-            >
-              {/* La composición de las tarjetas de nota: arriba, el antetítulo
-                  y la flecha en su círculo; el texto centrado; la acción al
-                  pie. */}
-              <span className="sp-recursos-guia-cabecera">
-                <span className="sp-recursos-guia-antetitulo">{GUIA.antetitulo}</span>
-                <span className="sp-icono sp-icono--md sp-recursos-guia-flecha">
-                  <Icono nombre="flechaEnlace" />
-                </span>
-              </span>
-              <div className="sp-recursos-guia-texto">
-                <h3 className="sp-recursos-guia-titulo">{GUIA.titulo}</h3>
-                <p className="sp-recursos-guia-temas">{GUIA.texto}</p>
-              </div>
-              <span className="sp-recursos-guia-accion">
-                {GUIA.accion} <span aria-hidden="true">→</span>
-              </span>
-            </Link>
+            <TarjetaGuia />
 
             <CarruselTrack etiqueta="Artículos del blog" className="sp-recursos-track">
               {POSTS.map((p, i) => (
