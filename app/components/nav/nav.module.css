@@ -154,9 +154,16 @@
   box-shadow: var(--shadow-card);
 }
 
+/* El contenido entra un poco más que el contenedor de la página en pantallas
+   anchas, centrado, para no ir de orilla a orilla: nada hasta 1160px (las
+   columnas ya van justas), y a partir de ahí crece con el ancho hasta 56px
+   por lado desde unos 1500px. El fondo de la banda sigue a todo el ancho, y
+   las líneas entre columnas, que viven en las columnas, se recorren con él.
+   Los dos mega menús (Servicios y Recursos) comparten esta caja. */
 .mega > .recursos {
   max-width: var(--container-max);
   margin: 0 auto;
+  padding-inline: clamp(0px, calc((100vw - 1160px) / 6), 56px);
 }
 
 /* Puente sobre el hueco entre «Recursos» y el panel: sin él, el cursor sale
