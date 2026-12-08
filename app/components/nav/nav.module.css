@@ -121,21 +121,19 @@
 }
 
 /* ---------- Mega menús de Servicios y Recursos ----------
-   El panel de tres columnas del <details>. No se ancla a su elemento del
-   menú: es una franja blanca de borde a borde, pegada al borde inferior del
-   header, que lo continúa hacia abajo.
+   Una capa sobre la página. No se ancla a su elemento del menú: es una franja
+   blanca de borde a borde, pegada al borde inferior del header, con una línea
+   fina arriba que la separa de él, las esquinas de abajo redondeadas como las
+   tarjetas del sitio y una sombra navy amplia hacia abajo. Detrás, un velo
+   navy oscurece la página mientras está abierto.
 
-   Para eso el <li> deja de estar posicionado y el
-   panel se coloca contra el primer antecesor que sí lo está, el header
-   (`position: sticky` en Header.module.css), que ocupa todo el ancho y no
-   cuenta la barra de scroll. `left: 0` y `right: 0` sobre su caja de relleno
-   dan el ancho completo.
+   El <li> deja de estar posicionado, así que el panel y el velo se colocan
+   contra el primer antecesor que sí lo está, el header (`position: sticky` en
+   Header.module.css), que ocupa todo el ancho y no cuenta la barra de scroll.
+   `left: 0` y `right: 0` dan el ancho completo.
 
-   Dentro, el contenido repite la composición del header: el mismo gutter a
-   los lados y el mismo tope de contenedor, así que la primera columna arranca
-   bajo el logo y la última termina bajo el botón de contacto. Las líneas entre
-   columnas viven en ese contenido y no llegan a los bordes. Abajo, una línea
-   fina a todo el ancho y una sombra suave la separan de la página. */
+   Dentro, tres columnas sin líneas: idiomas o la guía, equipos o los temas,
+   y el diagnóstico (ver «Contenido de los mega menús»). */
 
 .itemMega {
   position: static;
@@ -147,28 +145,24 @@
   left: 0;
   right: 0;
   z-index: 101;
-  padding-inline: var(--space-gutter);
   background: var(--color-white);
-  border-bottom: 1px solid var(--color-border);
-  border-radius: 0;
-  box-shadow: var(--shadow-card);
+  border-top: 1px solid var(--color-border);
+  border-radius: 0 0 var(--radius-grande) var(--radius-grande);
+  box-shadow: var(--shadow-capa);
 }
 
-/* El contenido entra un poco más que el contenedor de la página en pantallas
-   anchas, centrado, para no ir de orilla a orilla: nada hasta 1160px (las
-   columnas ya van justas), y a partir de ahí crece con el ancho hasta 56px
-   por lado desde unos 1500px. El fondo de la banda sigue a todo el ancho, y
-   las líneas entre columnas, que viven en las columnas, se recorren con él.
-   Los dos mega menús (Servicios y Recursos) comparten esta caja. */
-.mega > .recursos {
-  max-width: var(--container-max);
-  margin: 0 auto;
-  padding-inline: clamp(0px, calc((100vw - 1160px) / 6), 56px);
+/* El recorte: el contenido no sale de las esquinas redondeadas del panel. Va
+   en una caja interior y no en .mega porque .mega lleva el puente (::before),
+   que sobresale por arriba y no se puede recortar. */
+.megaRecorte {
+  overflow: hidden;
+  padding-inline: var(--space-gutter);
+  border-radius: inherit;
 }
 
-/* Puente sobre el hueco entre «Recursos» y el panel: sin él, el cursor sale
-   del <details> al bajar y el panel se cierra antes de llegar. Cubre solo la
-   franja vacía bajo los enlaces del header, no los enlaces. */
+/* Puente sobre el hueco entre el elemento del menú y el panel: sin él, el
+   cursor sale del <details> al bajar y el panel se cierra antes de llegar.
+   Cubre solo la franja vacía bajo los enlaces del header, no los enlaces. */
 .mega::before {
   content: "";
   position: absolute;
@@ -178,97 +172,88 @@
   height: 22px;
 }
 
-/* ---------- Contenido de Recursos ----------
-   PanelRecursos.tsx: el mega menú de Recursos (tres columnas de la misma
-   altura). El panel de celular no lo usa: su submenú de Recursos es una
-   lista más (MenuCompleto.tsx).
+/* El velo: hermano del <details> (ver Desplegable.tsx), de la orilla inferior
+   del header hacia abajo. Entra y sale con un fundido corto; un clic en él
+   cierra el menú. Por debajo del panel (z-index 100 frente a 101). */
+.velo {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: 100vh;
+  background: color-mix(in srgb, var(--color-navy) 28%, transparent);
+  border-radius: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 150ms ease, visibility 150ms ease;
+}
 
-   La igualdad de alturas no se fija con números: la rejilla estira las tres
-   columnas a la más alta y en cada columna la tarjeta crece (`flex: 1`) hasta
-   el pie. En el mega menú solo la columna de temas lleva título, así que las
-   tarjetas arrancan a la altura de «Por tema» y terminan donde termina «Todos
-   los artículos». */
+.details[open] + .velo {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
 
+@media (prefers-reduced-motion: reduce) {
+  .velo {
+    transition: none;
+  }
+}
+
+/* ---------- Contenido de los mega menús ----------
+   PanelServicios.tsx y PanelRecursos.tsx. Todo el panel es blanco y su
+   contenido vive en una sola cuadrícula, centrada con el tope del contenedor
+   de la página y con su margen lateral (nada hasta 1160px y hasta 56px por
+   lado desde unos 1500px). Tres columnas que llenan ese ancho: las dos de
+   navegación a partes iguales y el diagnóstico, entre 340 y 400px, a la
+   derecha. La envoltura de la navegación (.recursosNav) no cuenta como caja
+   (`display: contents`): sus dos columnas son celdas de la cuadrícula.
+
+   La segunda columna no baja de su contenido (`max-content`): las filas no
+   se parten, y a 961px la de «Diagnóstico y nivel por área» se salía 12px
+   de su mitad; ahí cede la primera, la de la guía o los idiomas.
+
+   Las mismas columnas en los dos menús, y el diagnóstico es la última y de
+   ancho fijo, así que su tarjeta está en el mismo sitio al pasar de
+   Servicios a Recursos. Cada columna se
+   alinea arriba a la izquierda; nada se estira a lo alto. */
 .recursos {
   display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(max-content, 1fr) clamp(340px, 28vw, 400px);
+  align-items: start;
+  column-gap: 56px;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 40px clamp(0px, calc((100vw - 1160px) / 6), 56px);
 }
 
-/* Las columnas, de izquierda a derecha:
-   - La guía, la más ancha: así sus líneas —el texto y lo que cubre— caben en
-     una y la tarjeta no se alarga más que las otras.
-   - Los temas, al ancho de su fila más larga: nunca se parten.
-   - El diagnóstico, con un mínimo para que su botón quepa en una línea: 314px
-     son el botón (210px), el relleno de la tarjeta (2 × 32px) y el de la
-     columna hacia dentro (40px; hacia fuera no lleva). */
-.recursosClaro {
-  grid-template-columns: minmax(0, 1.3fr) max-content minmax(314px, 1fr);
+.recursosNav {
+  display: contents;
 }
 
-/* Cada columna lleva su relleno y las separa una línea fina de arriba abajo
-   del panel. */
-.recursosClaro > .recursosColumna {
-  padding: 40px;
-}
-
-.recursosClaro > .recursosColumna + .recursosColumna {
-  border-left: 1px solid var(--color-border);
-}
-
-/* Las columnas de los extremos no llevan relleno hacia fuera: así la guía
-   arranca justo bajo el logo y el diagnóstico termina bajo el botón de
-   contacto. */
-.recursosClaro > .recursosColumna:first-child {
-  padding-left: 0;
-}
-
-.recursosClaro > .recursosColumna:last-child {
-  padding-right: 0;
-}
-
-/* Hasta 1240px el panel no da para 40px de relleno: con él, la guía quedaba
-   tan estrecha que se alargaba y dejaba un hueco en la tarjeta del
-   diagnóstico. Rellenos de 24px y botón compacto (las reglas de las tarjetas
-   están más abajo), y el mínimo del diagnóstico baja con ellos a 260px: el
-   botón compacto (188px) más 2 × 24px de tarjeta y 24px de columna. */
-/* Servicios (PanelServicios.tsx): el mismo panel con dos columnas de lista y
-   la tarjeta del diagnóstico, en tercios. Sus filas no llevan icono: miden lo
-   mismo que las de Recursos (36px, el alto del icono) para que las dos listas
-   se lean con el mismo ritmo. */
-.recursosClaro.recursosServicios {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(314px, 1fr);
-}
-
-.recursosServicios .recursosEnlace {
-  min-height: 36px;
-}
-
-@media (max-width: 1240px) {
-  .recursosClaro {
-    grid-template-columns: minmax(0, 1.3fr) max-content minmax(260px, 1fr);
-  }
-
-  .recursosClaro.recursosServicios {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(260px, 1fr);
-  }
-
-  .recursosClaro > .recursosColumna {
-    padding: 24px;
-  }
-
-  .recursosClaro > .recursosColumna:first-child {
-    padding-left: 0;
-  }
-
-  .recursosClaro > .recursosColumna:last-child {
-    padding-right: 0;
-  }
+.recursosDestacado {
+  min-width: 0;
 }
 
 .recursosColumna {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+/* Las filas y la guía, a lo ancho de su columna; la guía, como mucho 400px
+   para no ocupar media pantalla en las anchas. */
+.recursosColumna > .recursosLista {
+  align-self: stretch;
+}
+
+.recursosColumnaGuia > .recursosGuia {
+  align-self: stretch;
+  max-width: 400px;
 }
 
 .recursosTitulo {
@@ -277,15 +262,115 @@
   font-weight: var(--weight-bold);
   letter-spacing: 0.2em;
   text-transform: uppercase;
-}
-
-.recursosClaro .recursosTitulo {
   color: var(--color-muted);
 }
 
-/* ----- Las dos tarjetas -----
-   Contenido arriba y la acción empujada al pie con `margin-top: auto`. La
-   tarjeta llena su columna. */
+/* Hasta 1240px el panel va justo: menos aire entre columnas y tarjetas con
+   menos relleno (abajo). */
+@media (max-width: 1240px) {
+  .recursos {
+    column-gap: 40px;
+  }
+}
+
+/* ----- Las filas -----
+   Las mismas en los dos menús: un elemento visual de 32px a la izquierda y la
+   etiqueta, a 12px. Al pasar el cursor o con el foco, la fila entera toma un
+   fondo rosa muy suave y la etiqueta pasa a rojo. El margen negativo saca el
+   fondo de la fila un poco por fuera, para que el elemento visual quede
+   alineado con el título de la columna. */
+.recursosLista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.recursosEnlace {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  margin: 0 -6px;
+  padding: 6px 12px 6px 6px;
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-weight: var(--weight-semibold);
+  color: var(--color-navy);
+  white-space: nowrap;
+  transition: background 120ms ease, color 120ms ease;
+}
+
+.recursosEnlace:hover,
+.recursosEnlace:focus-visible {
+  background: var(--color-red-soft);
+  color: var(--color-red);
+}
+
+.recursosEnlace:focus-visible {
+  outline: 2px solid var(--color-red);
+  outline-offset: -2px;
+}
+
+.recursosVisual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius);
+}
+
+/* El icono, en su recuadro rosa claro. Sobre el fondo rosa de la fila activa
+   el recuadro pasa a blanco para no perderse. */
+.recursosIcono {
+  background: var(--color-red-soft);
+  color: var(--color-red);
+}
+
+.recursosIcono svg {
+  width: 16px;
+  height: 16px;
+}
+
+.recursosEnlace:hover .recursosIcono,
+.recursosEnlace:focus-visible .recursosIcono {
+  background: var(--color-white);
+}
+
+/* La bandera, en círculo de 24px con un borde fino, centrada en su recuadro. */
+.recursosBandera {
+  width: 24px;
+  height: 24px;
+  object-fit: cover;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+}
+
+.recursosTodos {
+  font-size: 14px;
+  font-weight: var(--weight-bold);
+  color: var(--color-red);
+  transition: color var(--transition-fast);
+}
+
+.recursosTodos:hover {
+  color: var(--color-red-dark);
+}
+
+.recursosTodos:focus-visible,
+.recursosTarjeta:focus-visible {
+  outline: 2px solid var(--color-navy);
+  outline-offset: 2px;
+}
+
+/* ----- Las tarjetas -----
+   La base la comparten la guía, el diagnóstico del mega menú y el del panel
+   de celular (TarjetaDiagnostico con `compacta`, más abajo). Cada una mide lo
+   que su contenido. */
 
 .recursosTarjeta {
   display: flex;
@@ -297,24 +382,61 @@
     border-color var(--transition-fast);
 }
 
-/* En el mega menú la tarjeta llena la columna y el espacio que sobra se
-   reparte entre sus bloques —cabecera, lista y acción— en vez de quedarse
-   todo a media tarjeta. */
-.recursosClaro .recursosTarjeta {
-  flex: 1;
-  justify-content: space-between;
-  gap: 16px;
-}
-
 .recursosTarjetaCabecera {
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
+.recursosAntetitulo {
+  font-size: 11px;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* `balance`: sin una palabra sola en la última línea. */
+.recursosTarjetaTitulo {
+  font-size: 17px;
+  font-weight: var(--weight-bold);
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.recursosTarjetaTexto {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* La guía: el vidrio rosado es el patrón `.sp-vidrio-rosa` (patrones.css),
+   que pone PanelRecursos. Aquí, lo propio de esta tarjeta. */
+.recursosGuia {
+  gap: 16px;
+  padding: 32px;
+  color: var(--color-navy);
+}
+
+.recursosGuia .recursosAntetitulo,
+.recursosGuiaAccion {
+  color: var(--color-red);
+}
+
+.recursosGuia .recursosTarjetaTexto {
+  color: var(--color-muted-2);
+}
+
+.recursosGuiaAccion {
+  font-size: 14px;
+  font-weight: var(--weight-bold);
+  transition: color var(--transition-fast);
+}
+
+.recursosGuia:hover .recursosGuiaAccion {
+  color: var(--color-red-dark);
+}
+
 /* Lo que cubre la guía. Palomita dibujada con bordes, en rojo: es una marca
-   de lista y no un icono, así que no sale del registro (repetiría `palomita`
-   tres veces en el mismo panel). */
+   de lista y no un icono, así que no sale del registro. */
 .recursosGuiaPuntos {
   list-style: none;
   margin: 0;
@@ -326,33 +448,6 @@
   font-weight: var(--weight-medium);
   line-height: 1.4;
   color: var(--color-navy);
-}
-
-/* Por debajo de 1000px la guía es tan estrecha que la lista la alargaba y
-   dejaba un hueco sobre el botón del diagnóstico. Sin la lista, la guía queda
-   más corta que el diagnóstico, así que se invierte el reparto de anchos: el
-   diagnóstico, más ancho, baja a menos líneas, y la guía, más estrecha, crece
-   hasta igualarlo. */
-@media (max-width: 999px) {
-  .recursosGuiaPuntos {
-    display: none;
-  }
-
-  .recursosClaro {
-    grid-template-columns: minmax(0, 1fr) max-content minmax(260px, 1.3fr);
-  }
-
-  .recursosClaro.recursosServicios {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(260px, 1fr);
-  }
-
-  /* A este ancho las dos tarjetas quedan más cortas que la columna de temas.
-     Sin la caja de la cabecera, antetítulo, título y texto pasan a ser bloques
-     de la tarjeta, y el sobrante se reparte entre todos en vez de quedar
-     entero sobre la acción. */
-  .recursosClaro .recursosTarjetaCabecera {
-    display: contents;
-  }
 }
 
 .recursosGuiaPuntos > li {
@@ -369,58 +464,13 @@
   height: 9px;
   border-right: 2px solid var(--color-red);
   border-bottom: 2px solid var(--color-red);
+  border-radius: 0;
   transform: rotate(45deg);
 }
 
-.recursosAntetitulo {
-  font-size: 11px;
-  font-weight: var(--weight-bold);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
-/* `balance`: sin una palabra sola en la última línea. El navegador reparte las
-   líneas del título a lo ancho, en las dos tarjetas y en cualquier ancho. */
-.recursosTarjetaTitulo {
-  font-size: 17px;
-  font-weight: var(--weight-bold);
-  line-height: 1.3;
-  text-wrap: balance;
-}
-
-.recursosTarjetaTexto {
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-.recursosGuiaAccion {
-  font-size: 14px;
-  font-weight: var(--weight-bold);
-  transition: color var(--transition-fast);
-}
-
-/* La superficie de vidrio rosado es el patrón `.sp-vidrio-rosa` (patrones.css),
-   que pone PanelRecursos. Aquí, lo propio de esta
-   tarjeta. */
-.recursosClaro .recursosGuia {
-  padding: 32px;
-  color: var(--color-navy);
-}
-
-.recursosClaro .recursosGuia .recursosAntetitulo,
-.recursosClaro .recursosGuiaAccion {
-  color: var(--color-red);
-}
-
-.recursosClaro .recursosGuia:hover .recursosGuiaAccion {
-  color: var(--color-red-dark);
-}
-
-.recursosClaro .recursosGuia .recursosTarjetaTexto {
-  color: var(--color-muted-2);
-}
-
-/* El diagnóstico: navy relleno, texto blanco y botón rojo. */
+/* El diagnóstico: navy relleno, texto blanco y botón rojo. En su columna
+   mide lo que su contenido, arriba, con el botón a 24px del texto (8px del
+   `gap` más 16px de margen). */
 .recursosDiagnostico {
   color: var(--color-white);
   background: var(--color-navy);
@@ -430,22 +480,24 @@
   box-shadow: var(--shadow-hover-navy);
 }
 
-/* Tarjeta grande: más relleno y título mayor, para que su contenido llene la
-   columna y el botón quede al pie sin un bloque vacío encima. */
-.recursosClaro .recursosDiagnostico {
-  padding: 32px;
-}
-
-.recursosClaro .recursosDiagnostico .recursosTarjetaTitulo {
-  font-size: 22px;
-}
-
 .recursosDiagnostico .recursosAntetitulo {
   color: var(--color-yellow-light);
 }
 
 .recursosDiagnostico .recursosTarjetaTexto {
   color: rgba(255, 255, 255, 0.8);
+}
+
+.recursosDestacado .recursosDiagnostico {
+  padding: 32px;
+}
+
+.recursosDestacado .recursosDiagnostico .recursosTarjetaTitulo {
+  font-size: 22px;
+}
+
+.recursosDestacado .recursosBoton {
+  margin-top: 16px;
 }
 
 /* El botón ajusta el tamaño del patrón a la tarjeta; el aspecto es el de
@@ -462,80 +514,18 @@
 }
 
 @media (max-width: 1240px) {
-  .recursosClaro .recursosGuia,
-  .recursosClaro .recursosDiagnostico {
+  .recursosGuia,
+  .recursosDestacado .recursosDiagnostico {
     padding: 24px;
   }
+}
 
-  .recursosClaro .recursosBoton {
-    padding: 12px 16px;
-    font-size: 13px;
+/* Por debajo de 1000px la guía es estrecha: sin la lista de lo que cubre, no
+   se alarga más que la columna de temas. */
+@media (max-width: 999px) {
+  .recursosGuiaPuntos {
+    display: none;
   }
-}
-
-/* ----- Temas ----- */
-
-.recursosLista {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-/* Sin relleno vertical: así la primera fila arranca justo donde arrancan las
-   tarjetas. El aire entre filas lo da el `gap` de la lista. */
-.recursosEnlace {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 0 8px;
-  margin: 0 -8px;
-  font-weight: var(--weight-semibold);
-  transition: background var(--transition-fast), color var(--transition-fast);
-}
-
-/* En el mega menú la lista de temas ocupa lo que sobra de la columna y reparte
-   las filas: si una tarjeta es más alta que la lista, no queda un hueco bajo
-   «Todos los artículos». El `gap` de la lista es la separación mínima. */
-.recursosClaro .recursosLista {
-  flex: 1;
-  justify-content: space-between;
-}
-
-.recursosClaro .recursosEnlace {
-  font-size: 14px;
-  color: var(--color-navy);
-}
-
-.recursosClaro .recursosEnlace:hover {
-  background: var(--color-off-white);
-}
-
-.recursosClaro .recursosIcono {
-  background: var(--color-red-soft);
-  color: var(--color-red);
-}
-
-.recursosTodos {
-  margin-top: 4px;
-  font-size: 14px;
-  font-weight: var(--weight-bold);
-  transition: color var(--transition-fast);
-}
-
-.recursosClaro .recursosTodos {
-  color: var(--color-red);
-}
-
-.recursosClaro .recursosTodos:hover {
-  color: var(--color-red-dark);
-}
-
-.recursosClaro :is(.recursosTarjeta, .recursosEnlace, .recursosTodos):focus-visible {
-  outline: 2px solid var(--color-navy);
-  outline-offset: 2px;
 }
 
 /* ---------- Botón de menú ----------
@@ -807,6 +797,16 @@
   color: var(--color-red-hover);
 }
 
+/* La bandera de una fila de idioma: en círculo, del tamaño de los iconos. */
+.panelBandera {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+}
+
 .panelIcono svg {
   display: block;
   width: 20px;
@@ -1018,20 +1018,61 @@
   margin-bottom: 24px;
 }
 
-/* Los subtítulos de un submenú con varias listas (Servicios): pequeños, en
-   mayúsculas, como el título de columna del mega menú. */
-.panelSubtitulo {
-  margin: 24px 0 8px;
-  font-size: 11px;
-  font-weight: var(--weight-bold);
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.6);
+/* ---------- Acordeones de Servicios ----------
+   La fila es la de siempre (.listaBoton) con el chevron hacia abajo; abierta,
+   hacia arriba. Debajo, la lista se despliega con una animación de altura
+   (la fila de la rejilla pasa de 0fr a 1fr) y va sangrada, con separadores
+   más tenues, para leerse como parte de su fila. */
+.acordeonBoton::after {
+  transform: rotate(135deg);
+  transition: transform 200ms ease;
 }
 
-.contenidoTitulo + .panelSubtitulo {
-  margin-top: 4px;
+.acordeonBoton[aria-expanded="true"]::after {
+  transform: rotate(-45deg);
 }
+
+.acordeonPanel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 200ms ease;
+}
+
+.acordeonPanel[data-abierto="si"] {
+  grid-template-rows: 1fr;
+}
+
+.acordeonInterior {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.acordeonLista {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0 0 0 16px;
+}
+
+.acordeonLista > li {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .acordeonBoton::after,
+  .acordeonPanel {
+    transition: none;
+  }
+}
+
+/* Los marcos de foco, solo con teclado. Al tocar, el foco también se mueve
+   (a «Volver» al entrar a un submenú) y algunos navegadores lo pintaban como
+   foco visible; `data-modo` lo pone MenuCompleto según lo último que se usó,
+   teclado o puntero. */
+.panelInner[data-modo="puntero"] :focus-visible {
+  outline: none;
+}
+
 
 
 /* ---------- Responsive ----------

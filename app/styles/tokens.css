@@ -212,6 +212,8 @@
   --shadow-panel: 0 20px 50px rgba(0, 0, 0, 0.1);
   --shadow-hover-red: 0 18px 40px rgba(181, 30, 64, 0.16);
   --shadow-hover-navy: 0 20px 44px rgba(26, 60, 77, 0.16);
+  /* La capa que flota sobre la página: los mega menús del header. */
+  --shadow-capa: 0 24px 48px -12px rgba(26, 60, 77, 0.18);
   /* Halo: sombra navy alrededor y sin desplazamiento, para una superficie que
      no se levanta al pasar el cursor. La pide la tarjeta de artículo, que sale
      en tres sitios (carrusel, índice y relacionados), siempre sobre fondo

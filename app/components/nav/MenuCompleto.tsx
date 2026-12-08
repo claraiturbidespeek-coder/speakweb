@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import {
   ENLACE_INDICE_IDIOMAS,
   ENLACE_TODOS_ARTICULOS,
@@ -39,11 +39,13 @@ import styles from "./nav.module.css";
    altura y separadores. Las que abren un submenú llevan chevron; las que
    llevan a otra página (Clientes, Conózcanos), una flecha. Los submenús son
    el mega menú en tamaño de teléfono, en una columna: Servicios son dos
-   listas con su subtítulo («Por idioma», «Por equipo»); Recursos, primero
+   acordeones, «Soluciones por idioma» y «Soluciones por equipo», uno abierto
+   a la vez, con la lista sangrada debajo de su fila; Recursos, primero
    la tarjeta de vidrio rosa del mega menú en versión compacta, los temas con
    su icono y «Todos los artículos». Los dos terminan con la tarjeta navy del
-   diagnóstico del mega menú (TarjetaDiagnostico, en su versión compacta). Las filas de idioma y de equipo no llevan
-   icono: no tienen uno en el registro de Icono.tsx. */
+   diagnóstico del mega menú (TarjetaDiagnostico, en su versión compacta).
+   Las filas de idioma llevan su bandera y las de equipo su icono, del tamaño
+   de los iconos de los temas. */
 
 type Grupo = { clave: "servicios" | "recursos"; etiqueta: string };
 
@@ -56,6 +58,21 @@ export default function MenuCompleto() {
      y al salir regresa a la fila que lo abrió. Solo cuando el cambio lo pide
      quien usa el menú, no al abrir el panel (ahí el foco lo pone showModal). */
   const moverFoco = useRef(false);
+  /* El acordeón abierto de Servicios: ninguno al entrar, uno a la vez. */
+  const [acordeon, setAcordeon] = useState<"idiomas" | "equipos" | null>(null);
+  const idAcordeon = useId();
+  /* Cómo se usa el menú: con teclado o con el dedo/ratón. Lo lee el CSS
+     (`data-modo` en el panel) para mostrar los marcos de foco solo con
+     teclado: al tocar «Servicios», el foco pasa a «Volver» por código y
+     algunos navegadores lo pintaban como foco visible. Se escribe en el DOM
+     y no en el estado: no hace falta volver a pintar nada. */
+  const interior = useRef<HTMLDivElement>(null);
+  const marcarModo = (modo: "teclado" | "puntero") => {
+    if (interior.current) interior.current.dataset.modo = modo;
+  };
+  // Si el panel se abrió con teclado (Enter o espacio en el botón: un clic
+  // con `detail` 0), empieza en modo teclado.
+  const abiertoConTeclado = useRef(false);
   const volver = useRef<HTMLButtonElement>(null);
   const filas = useRef<Record<string, HTMLButtonElement | null>>({});
   const ruta = usePathname();
@@ -76,6 +93,8 @@ export default function MenuCompleto() {
       // la lista, no por un detalle.
       setSeleccion(grupos[0].clave);
       setEnDetalle(false);
+      setAcordeon(null);
+      marcarModo(abiertoConTeclado.current ? "teclado" : "puntero");
       d.showModal();
       // El fondo se bloquea por partida doble, como en el modal de contacto:
       // overflow para el scroll nativo y Lenis detenido para el suave, que no
@@ -112,6 +131,7 @@ export default function MenuCompleto() {
 
   const elegir = (clave: string) => {
     moverFoco.current = true;
+    setAcordeon(null);
     setSeleccion(clave);
     setEnDetalle(true);
   };
@@ -140,7 +160,10 @@ export default function MenuCompleto() {
       <button
         type="button"
         className={`${styles.toggle} sp-menu`}
-        onClick={() => setAbierto(true)}
+        onClick={(e) => {
+          abiertoConTeclado.current = e.detail === 0;
+          setAbierto(true);
+        }}
         aria-label="Abrir el menú"
         aria-haspopup="dialog"
       >
@@ -160,7 +183,10 @@ export default function MenuCompleto() {
         }}
       >
         <div
+          ref={interior}
           className={styles.panelInner}
+          onKeyDown={() => marcarModo("teclado")}
+          onPointerDown={() => marcarModo("puntero")}
           data-detalle={enDetalle ? "si" : "no"}
         >
           <button
@@ -240,34 +266,94 @@ export default function MenuCompleto() {
             <p className={styles.contenidoTitulo}>{activo.etiqueta}</p>
             {activo.clave === "servicios" ? (
               <>
-                <p className={styles.panelSubtitulo}>Por idioma</p>
+                {/* Dos acordeones, uno abierto a la vez: cada fila es un botón
+                    que despliega debajo su lista, sangrada. El contenido
+                    cerrado lleva `inert`: no se ve, no se enfoca y los
+                    lectores de pantalla no lo leen. */}
                 <ul className={styles.listaItems}>
-                  {ENLACES_IDIOMAS.map((e) => (
-                    <li key={e.ruta}>
-                      <Link className={styles.panelEnlace} href={e.ruta} onClick={cerrar}>
-                        {e.nombre}
-                      </Link>
-                    </li>
-                  ))}
-                  <li>
-                    <Link
-                      className={`${styles.panelEnlace} ${styles.panelEnlaceFlecha}`}
-                      href={ENLACE_INDICE_IDIOMAS.ruta}
-                      onClick={cerrar}
-                    >
-                      {ENLACE_INDICE_IDIOMAS.nombre}
-                    </Link>
-                  </li>
-                </ul>
-                <p className={styles.panelSubtitulo}>Por equipo</p>
-                <ul className={styles.listaItems}>
-                  {ENLACES_EQUIPOS.map((e) => (
-                    <li key={e.ruta}>
-                      <Link className={styles.panelEnlace} href={e.ruta} onClick={cerrar}>
-                        {e.nombre}
-                      </Link>
-                    </li>
-                  ))}
+                  {[
+                    { clave: "idiomas" as const, etiqueta: "Soluciones por idioma" },
+                    { clave: "equipos" as const, etiqueta: "Soluciones por equipo" },
+                  ].map((a) => {
+                    const abiertoA = acordeon === a.clave;
+                    const id = `${idAcordeon}-${a.clave}`;
+                    return (
+                      <li key={a.clave}>
+                        <button
+                          type="button"
+                          className={`${styles.listaBoton} ${styles.acordeonBoton}`}
+                          aria-expanded={abiertoA}
+                          aria-controls={id}
+                          onClick={() => setAcordeon(abiertoA ? null : a.clave)}
+                        >
+                          {a.etiqueta}
+                        </button>
+                        <div
+                          id={id}
+                          className={styles.acordeonPanel}
+                          data-abierto={abiertoA ? "si" : "no"}
+                          inert={!abiertoA}
+                        >
+                          <div className={styles.acordeonInterior}>
+                            <ul className={styles.acordeonLista}>
+                              {a.clave === "idiomas" ? (
+                                <>
+                                  {ENLACES_IDIOMAS.map((e) => (
+                                    <li key={e.ruta}>
+                                      <Link
+                                        className={styles.panelEnlace}
+                                        href={e.ruta}
+                                        onClick={cerrar}
+                                      >
+                                        <span className={styles.panelEnlaceTexto}>
+                                          {/* Decorativa: el nombre del idioma va al lado. */}
+                                          <img
+                                            className={styles.panelBandera}
+                                            src={`/images/banderas/${e.bandera}.svg`}
+                                            alt=""
+                                            width="20"
+                                            height="20"
+                                            loading="lazy"
+                                          />
+                                          {e.nombre}
+                                        </span>
+                                      </Link>
+                                    </li>
+                                  ))}
+                                  <li>
+                                    <Link
+                                      className={`${styles.panelEnlace} ${styles.panelEnlaceFlecha}`}
+                                      href={ENLACE_INDICE_IDIOMAS.ruta}
+                                      onClick={cerrar}
+                                    >
+                                      {ENLACE_INDICE_IDIOMAS.nombre}
+                                    </Link>
+                                  </li>
+                                </>
+                              ) : (
+                                ENLACES_EQUIPOS.map((e) => (
+                                  <li key={e.ruta}>
+                                    <Link
+                                      className={styles.panelEnlace}
+                                      href={e.ruta}
+                                      onClick={cerrar}
+                                    >
+                                      <span className={styles.panelEnlaceTexto}>
+                                        <span className={styles.panelIcono} aria-hidden="true">
+                                          <Icono nombre={e.icono} />
+                                        </span>
+                                        {e.nombre}
+                                      </span>
+                                    </Link>
+                                  </li>
+                                ))
+                              )}
+                            </ul>
+                          </div>
+                        </div>
+                      </li>
+                    );
+                  })}
                 </ul>
                 <TarjetaDiagnostico compacta alElegir={cerrar} />
               </>

@@ -8,14 +8,12 @@ import {
 } from "./secciones";
 import styles from "./nav.module.css";
 
-/* El contenido del mega menú de Recursos en la barra en línea: tres
-   columnas. El panel de celular no lo usa; su submenú de Recursos es una lista
-   (MenuCompleto.tsx).
+/* El contenido del mega menú de Recursos en la barra en línea. El panel de
+   celular no lo usa; su submenú de Recursos es una lista (MenuCompleto.tsx).
 
-   Las tres columnas miden lo mismo: la rejilla estira las columnas a la más
-   alta y cada tarjeta ocupa su columna entera, con su enlace o su botón al
-   pie. Solo la columna de temas lleva título, «Por tema»; las tarjetas
-   arrancan a su altura.
+   Las mismas tres columnas que Servicios: la tarjeta de la guía, los temas y
+   la tarjeta del diagnóstico. Las filas de tema son las mismas que las de
+   Servicios: su elemento visual de 32px y la etiqueta.
 
    `alElegir` cierra lo que lo contiene al pulsar un enlace. Hace falta porque
    los temas llevan a /blog/ con otra query: desde el propio blog la ruta no
@@ -27,54 +25,55 @@ import styles from "./nav.module.css";
 
 export default function PanelRecursos({ alElegir }: { alElegir?: () => void }) {
   return (
-    <div className={`${styles.recursos} ${styles.recursosClaro}`}>
-      <div className={styles.recursosColumna}>
-        <Link
-          className={`${styles.recursosTarjeta} ${styles.recursosGuia} sp-vidrio-rosa`}
-          href={GUIA_RECURSOS.ruta}
-          onClick={alElegir}
-        >
-          <span className={styles.recursosTarjetaCabecera}>
-            <span className={styles.recursosAntetitulo}>{GUIA_RECURSOS.antetitulo}</span>
-            <span className={styles.recursosTarjetaTitulo}>{GUIA_RECURSOS.titulo}</span>
-            <span className={styles.recursosTarjetaTexto}>{GUIA_RECURSOS.texto}</span>
-          </span>
-          {/* Llena la tarjeta estirada a la altura de la columna de temas. */}
-          <ul className={styles.recursosGuiaPuntos}>
-            {GUIA_RECURSOS.cubre.map((punto) => (
-              <li key={punto}>{punto}</li>
+    <div className={styles.recursos}>
+      <div className={styles.recursosNav}>
+        <div className={`${styles.recursosColumna} ${styles.recursosColumnaGuia}`}>
+          <Link
+            className={`${styles.recursosTarjeta} ${styles.recursosGuia} sp-vidrio-rosa`}
+            href={GUIA_RECURSOS.ruta}
+            onClick={alElegir}
+          >
+            <span className={styles.recursosTarjetaCabecera}>
+              <span className={styles.recursosAntetitulo}>{GUIA_RECURSOS.antetitulo}</span>
+              <span className={styles.recursosTarjetaTitulo}>{GUIA_RECURSOS.titulo}</span>
+              <span className={styles.recursosTarjetaTexto}>{GUIA_RECURSOS.texto}</span>
+            </span>
+            <ul className={styles.recursosGuiaPuntos}>
+              {GUIA_RECURSOS.cubre.map((punto) => (
+                <li key={punto}>{punto}</li>
+              ))}
+            </ul>
+            <span className={styles.recursosGuiaAccion}>
+              {GUIA_RECURSOS.accion} <span aria-hidden="true">→</span>
+            </span>
+          </Link>
+        </div>
+
+        <div className={styles.recursosColumna}>
+          <p className={styles.recursosTitulo}>Por tema</p>
+          <ul className={styles.recursosLista}>
+            {TEMAS_RECURSOS.map((t) => (
+              <li key={t.ruta}>
+                <Link className={styles.recursosEnlace} href={t.ruta} onClick={alElegir}>
+                  <span className={`sp-icono ${styles.recursosVisual} ${styles.recursosIcono}`}>
+                    <Icono nombre={t.icono} />
+                  </span>
+                  {t.nombre}
+                </Link>
+              </li>
             ))}
           </ul>
-          <span className={styles.recursosGuiaAccion}>
-            {GUIA_RECURSOS.accion} <span aria-hidden="true">→</span>
-          </span>
-        </Link>
+          <Link
+            className={styles.recursosTodos}
+            href={ENLACE_TODOS_ARTICULOS.ruta}
+            onClick={alElegir}
+          >
+            {ENLACE_TODOS_ARTICULOS.nombre} <span aria-hidden="true">→</span>
+          </Link>
+        </div>
       </div>
 
-      <div className={styles.recursosColumna}>
-        <p className={styles.recursosTitulo}>Por tema</p>
-        <ul className={styles.recursosLista}>
-          {TEMAS_RECURSOS.map((t) => (
-            <li key={t.ruta}>
-              <Link className={styles.recursosEnlace} href={t.ruta} onClick={alElegir}>
-                <span className={`sp-icono sp-icono--sm ${styles.recursosIcono}`}>
-                  <Icono nombre={t.icono} />
-                </span>
-                {t.nombre}
-              </Link>
-            </li>
-          ))}
-        </ul>
-        <Link
-          className={styles.recursosTodos}
-          href={ENLACE_TODOS_ARTICULOS.ruta}
-          onClick={alElegir}
-        >
-          {ENLACE_TODOS_ARTICULOS.nombre} <span aria-hidden="true">→</span>
-        </Link>
-      </div>
-
-      <div className={styles.recursosColumna}>
+      <div className={styles.recursosDestacado}>
         <TarjetaDiagnostico alElegir={alElegir} />
       </div>
     </div>

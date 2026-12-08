@@ -17,7 +17,14 @@ import styles from "./nav.module.css";
    compartido, sin una línea de código.
 
    Lo usan Servicios y Recursos: su panel llega como `children`, y
-   `abrirAlPasar` lo abre también al pasar el cursor y lo cierra al salir. */
+   `abrirAlPasar` lo abre también al pasar el cursor y lo cierra al salir.
+
+   Detrás del panel abierto, un velo navy sobre la página (.velo, hermano del
+   <details>: el CSS lo muestra con `.details[open] + .velo`). Va fuera del
+   <details> a propósito: así salir del panel hacia el velo cuenta como salir
+   del menú y lo cierra como antes, y un clic en el velo es un clic fuera, que
+   ya cierra el menú (cierre 2). Entre el header y el panel no hay velo: el
+   cursor pasa por el puente del panel. */
 
 // Margen al salir con el cursor, para que un movimiento en diagonal hacia el
 // panel no lo cierre por el camino.
@@ -91,40 +98,43 @@ export default function Desplegable({
   };
 
   return (
-    <details
-      ref={detalles}
-      className={styles.details}
-      name="menu-general"
-      onPointerEnter={alEntrar}
-      onPointerLeave={alSalir}
-      onToggle={(e) => {
-        if (!e.currentTarget.open) abiertoPorCursor.current = false;
-      }}
-    >
-      <summary
-        className={styles.summary}
-        onClick={(e) => {
-          if (abiertoPorCursor.current && detalles.current?.open) {
-            e.preventDefault();
-            abiertoPorCursor.current = false;
-          }
+    <>
+      <details
+        ref={detalles}
+        className={styles.details}
+        name="menu-general"
+        onPointerEnter={alEntrar}
+        onPointerLeave={alSalir}
+        onToggle={(e) => {
+          if (!e.currentTarget.open) abiertoPorCursor.current = false;
         }}
       >
-        <span className={styles.subrayado}>{etiqueta}</span>
-      </summary>
-      {/* Cerrar al pulsar un enlace del panel: los temas de Recursos llevan a
+        <summary
+          className={styles.summary}
+          onClick={(e) => {
+            if (abiertoPorCursor.current && detalles.current?.open) {
+              e.preventDefault();
+              abiertoPorCursor.current = false;
+            }
+          }}
+        >
+          <span className={styles.subrayado}>{etiqueta}</span>
+        </summary>
+        {/* Cerrar al pulsar un enlace del panel: los temas de Recursos llevan a
           /blog/ con otra query y, desde el propio blog, la ruta no cambia. */}
-      <div
-        className={styles.mega}
-        onClick={(e) => {
-          const d = detalles.current;
-          if (d && e.target instanceof Element && e.target.closest("a")) {
-            d.open = false;
-          }
-        }}
-      >
-        {children}
-      </div>
-    </details>
+        <div
+          className={styles.mega}
+          onClick={(e) => {
+            const d = detalles.current;
+            if (d && e.target instanceof Element && e.target.closest("a")) {
+              d.open = false;
+            }
+          }}
+        >
+          <div className={styles.megaRecorte}>{children}</div>
+        </div>
+      </details>
+      <div className={styles.velo} aria-hidden="true" />
+    </>
   );
 }

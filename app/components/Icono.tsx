@@ -28,9 +28,32 @@
    `flechaEnlace` en la esquina, y se repite en todas las tarjetas de un
    listado —el carrusel Centro de Recursos, el índice del blog y los
    relacionados de una nota—. Es la marca de "esto es un enlace", la misma en
-   cada tarjeta, como el correo del pie. */
+   cada tarjeta, como el correo del pie.
+
+   Los mega menús del header (Servicios y Recursos) llevan un icono por tema y
+   uno por área de equipo, sin repetir ninguno entre los dos menús. Como el
+   footer, el menú es común a todo el sitio y no cuenta como contenido de la
+   página: no es repetición si una página usa en su contenido el icono de su
+   propia área o de un tema. */
 
 const TRAZOS: Record<string, string> = {
+  // — Áreas de equipo, en los mega menús —
+  megafono: "m3 11 18-5v12L3 14v-3z|M11.6 16.8a3 3 0 1 1-5.8-1.6",
+  /* Diadema con micrófono: la de atención a clientes. `diadema`, sin
+     micrófono, es la de escuchar en /diagnostico/. */
+  auricular:
+    "M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5a9 9 0 0 1 18 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3|M21 16v2a4 4 0 0 1-4 4h-5",
+  maletin: "M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16|rect:20,14,2,6,2",
+  calculadora:
+    "rect:16,20,4,2,2|line:8,6,16,6|line:16,14,16,18|M16 10h.01|M12 10h.01|M8 10h.01|M12 14h.01|M8 14h.01|M12 18h.01|M8 18h.01",
+  /* Documento con escudo: legal y cumplimiento. La balanza ya es «Elegir
+     proveedor y costos» en el menú de Recursos. */
+  documentoEscudo:
+    "M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h5|M14 2v4a2 2 0 0 0 2 2h4|M20 8v3|M17 22s4-1.5 4-4.5V15l-4-1.5-4 1.5v2.5c0 3 4 4.5 4 4.5z",
+  camion:
+    "M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2|M15 18H9|M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14|circle:17,18,2|circle:7,18,2",
+  codigo: "m16 18 6-6-6-6|m8 6-6 6 6 6",
+
   // — Genéricos del hero —
   birrete: "M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z|M22 10v6|M6 12.5V16a6 3 0 0 0 12 0v-3.5",
   edificio:

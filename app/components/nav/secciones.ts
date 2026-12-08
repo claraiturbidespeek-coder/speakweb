@@ -1,13 +1,16 @@
 /* Los enlaces del menú del header, compartidos por la navegación en línea y
    por el panel a pantalla completa. */
 
+/* `bandera`: el archivo de public/images/banderas/, el mismo que usa el home;
+   la muestran las filas de idioma de Servicios, en el mega menú y en el panel
+   de celular. */
 export const ENLACES_IDIOMAS = [
-  { nombre: "Alemán", ruta: "/idioma/aleman-para-empresas/" },
-  { nombre: "Español", ruta: "/idioma/espanol-para-empresas/" },
-  { nombre: "Francés", ruta: "/idioma/frances-para-empresas/" },
-  { nombre: "Inglés", ruta: "/idioma/ingles-para-empresas/" },
-  { nombre: "Italiano", ruta: "/idioma/italiano-para-empresas/" },
-  { nombre: "Portugués", ruta: "/idioma/portugues-para-empresas/" },
+  { nombre: "Alemán", ruta: "/idioma/aleman-para-empresas/", bandera: "aleman" },
+  { nombre: "Español", ruta: "/idioma/espanol-para-empresas/", bandera: "espanol" },
+  { nombre: "Francés", ruta: "/idioma/frances-para-empresas/", bandera: "frances" },
+  { nombre: "Inglés", ruta: "/idioma/ingles-para-empresas/", bandera: "ingles" },
+  { nombre: "Italiano", ruta: "/idioma/italiano-para-empresas/", bandera: "italiano" },
+  { nombre: "Portugués", ruta: "/idioma/portugues-para-empresas/", bandera: "portugues" },
 ];
 
 /* El índice de idiomas. Cierra la columna de idiomas de Servicios, en el mega
@@ -17,15 +20,17 @@ export const ENLACES_IDIOMAS = [
 export const ENLACE_INDICE_IDIOMAS = { nombre: "Ver todos los idiomas", ruta: "/idioma/" };
 
 /* En el orden del mosaico del home, no alfabético: el sitio cuenta la misma
-   historia en los dos sitios y Ventas y Marketing abre en ambos. */
+   historia en los dos sitios y Ventas y Marketing abre en ambos. `icono`, del
+   registro de Icono.tsx, lo muestran las filas de equipo de Servicios; ninguno
+   se repite con los temas de Recursos. */
 export const ENLACES_EQUIPOS = [
-  { nombre: "Ventas y Marketing", ruta: "/equipo/ventas-y-marketing/" },
-  { nombre: "Atención a Clientes", ruta: "/equipo/atencion-a-clientes/" },
-  { nombre: "Directivos", ruta: "/equipo/directivos/" },
-  { nombre: "Finanzas y Contabilidad", ruta: "/equipo/finanzas-y-contabilidad/" },
-  { nombre: "Legal y Cumplimiento", ruta: "/equipo/legal-y-juridico/" },
-  { nombre: "Operaciones y Logística", ruta: "/equipo/operaciones-y-logistica/" },
-  { nombre: "Tecnología e Ingeniería", ruta: "/equipo/tecnologia-e-ingenieria/" },
+  { nombre: "Ventas y Marketing", ruta: "/equipo/ventas-y-marketing/", icono: "megafono" },
+  { nombre: "Atención a Clientes", ruta: "/equipo/atencion-a-clientes/", icono: "auricular" },
+  { nombre: "Directivos", ruta: "/equipo/directivos/", icono: "maletin" },
+  { nombre: "Finanzas y Contabilidad", ruta: "/equipo/finanzas-y-contabilidad/", icono: "calculadora" },
+  { nombre: "Legal y Cumplimiento", ruta: "/equipo/legal-y-juridico/", icono: "documentoEscudo" },
+  { nombre: "Operaciones y Logística", ruta: "/equipo/operaciones-y-logistica/", icono: "camion" },
+  { nombre: "Tecnología e Ingeniería", ruta: "/equipo/tecnologia-e-ingenieria/", icono: "codigo" },
 ];
 
 /* «Clientes»: no lleva a una página sino a la sección de casos de éxito de
@@ -39,8 +44,8 @@ export const ENLACE_CLIENTES = { nombre: "Clientes", ruta: "/#proyectos" };
    celular es un submenú más (MenuCompleto.tsx). Tres columnas: «Soluciones por
    idioma» (los seis idiomas y, al final, el índice /idioma/), «Soluciones por
    equipo» (las siete áreas; /equipo/ no tiene índice) y la tarjeta del
-   diagnóstico, la misma de Recursos. Sin iconos: estas páginas no tienen uno
-   en el registro de Icono.tsx. */
+   diagnóstico, la misma de Recursos. Cada idioma lleva su bandera y cada área
+   su icono (ver ENLACES_IDIOMAS y ENLACES_EQUIPOS). */
 
 /* Recursos: mega menú y no lista. Va el último en la barra en línea, donde lo
    pinta PanelRecursos.tsx, y en el panel de celular es un submenú más
