@@ -587,7 +587,12 @@
   z-index: 1000;
   display: none;
   width: 100%;
-  height: 100%;
+  /* La altura visible real: en un teléfono, 100vh (y el 100% de un fijo en la
+     capa superior) mide la pantalla sin barras del navegador, y lo último del
+     scroll quedaba detrás de la barra inferior. 100vh queda de respaldo para
+     navegadores sin dvh. */
+  height: 100vh;
+  height: 100dvh;
   max-width: none;
   max-height: none;
   margin: 0;
