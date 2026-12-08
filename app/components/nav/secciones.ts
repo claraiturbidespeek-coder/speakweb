@@ -34,9 +34,9 @@ export const ENLACES_EQUIPOS = [
    Equipos y Conózcanos en los dos menús, el en línea y el de celular. */
 export const ENLACE_CLIENTES = { nombre: "Clientes", ruta: "/#proyectos" };
 
-/* Recursos: mega menú y no lista. Va el último en la barra en línea y tercero
-   entre los desplegables del panel de celular; los dos pintan lo mismo con
-   PanelRecursos.tsx.
+/* Recursos: mega menú y no lista. Va el último en la barra en línea, donde lo
+   pinta PanelRecursos.tsx, y tercero entre los desplegables del panel de
+   celular, donde es una lista más (MenuCompleto.tsx).
 
    Tres columnas: «Empiece aquí», con la tarjeta de la guía completa; «Por
    tema», un enlace por categoría del blog que abre /blog/ con el filtro ya
@@ -62,6 +62,8 @@ export const DIAGNOSTICO_RECURSOS = {
   titulo: "Diagnóstico de nivel para su equipo",
   texto: "Sepa el nivel real de su equipo antes de invertir en capacitación.",
   accion: "Solicite su diagnóstico",
+  /* El botón del submenú de Recursos en el panel de celular. */
+  accionMenu: "Diagnóstico de nivel sin costo",
   ruta: "/diagnostico/",
 };
 

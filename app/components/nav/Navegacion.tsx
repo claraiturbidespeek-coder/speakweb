@@ -94,7 +94,7 @@ export default function Navegacion() {
         ))}
         <li className={`${styles.item} ${styles.itemMega}`}>
           <Desplegable etiqueta="Recursos" abrirAlPasar>
-            <PanelRecursos tono="claro" />
+            <PanelRecursos />
           </Desplegable>
         </li>
       </ul>

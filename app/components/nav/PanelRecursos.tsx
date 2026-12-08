@@ -8,16 +8,14 @@ import {
 } from "./secciones";
 import styles from "./nav.module.css";
 
-/* El contenido de Recursos: el mega menú de la barra en línea (tono claro, tres
-   columnas) y la columna de Recursos en el panel de celular (tono oscuro, una
-   sola columna). Es el mismo marcado en los dos; el tono decide colores y
-   columnas.
+/* El contenido del mega menú de Recursos en la barra en línea: tres
+   columnas. El panel de celular no lo usa; su submenú de Recursos es una lista
+   (MenuCompleto.tsx).
 
-   En el mega menú las tres columnas miden lo mismo: la rejilla estira las
-   columnas a la más alta y cada tarjeta ocupa su columna entera, con su
-   enlace o su botón al pie. Solo la columna de temas lleva título, «Por
-   tema», en el mega menú y en celular; en el mega menú las tarjetas arrancan
-   a su altura.
+   Las tres columnas miden lo mismo: la rejilla estira las columnas a la más
+   alta y cada tarjeta ocupa su columna entera, con su enlace o su botón al
+   pie. Solo la columna de temas lleva título, «Por tema»; las tarjetas
+   arrancan a su altura.
 
    `alElegir` cierra lo que lo contiene al pulsar un enlace. Hace falta porque
    los temas llevan a /blog/ con otra query: desde el propio blog la ruta no
@@ -27,24 +25,12 @@ import styles from "./nav.module.css";
    header, antes del <main>, y un encabezado aquí adelantaría al H1. Por lo
    mismo, el título de cada tarjeta es un <span>. */
 
-export default function PanelRecursos({
-  tono,
-  alElegir,
-}: {
-  tono: "claro" | "oscuro";
-  alElegir?: () => void;
-}) {
+export default function PanelRecursos({ alElegir }: { alElegir?: () => void }) {
   return (
-    <div
-      className={`${styles.recursos} ${
-        tono === "claro" ? styles.recursosClaro : styles.recursosOscuro
-      }`}
-    >
+    <div className={`${styles.recursos} ${styles.recursosClaro}`}>
       <div className={styles.recursosColumna}>
         <Link
-          className={`${styles.recursosTarjeta} ${styles.recursosGuia}${
-            tono === "claro" ? " sp-vidrio-rosa" : ""
-          }`}
+          className={`${styles.recursosTarjeta} ${styles.recursosGuia} sp-vidrio-rosa`}
           href={GUIA_RECURSOS.ruta}
           onClick={alElegir}
         >
@@ -53,16 +39,12 @@ export default function PanelRecursos({
             <span className={styles.recursosTarjetaTitulo}>{GUIA_RECURSOS.titulo}</span>
             <span className={styles.recursosTarjetaTexto}>{GUIA_RECURSOS.texto}</span>
           </span>
-          {/* Solo en el mega menú: llena la tarjeta estirada a la altura de la
-              columna de temas. En celular la tarjeta mide su alto natural y
-              no hay hueco que llenar. */}
-          {tono === "claro" ? (
-            <ul className={styles.recursosGuiaPuntos}>
-              {GUIA_RECURSOS.cubre.map((punto) => (
-                <li key={punto}>{punto}</li>
-              ))}
-            </ul>
-          ) : null}
+          {/* Llena la tarjeta estirada a la altura de la columna de temas. */}
+          <ul className={styles.recursosGuiaPuntos}>
+            {GUIA_RECURSOS.cubre.map((punto) => (
+              <li key={punto}>{punto}</li>
+            ))}
+          </ul>
           <span className={styles.recursosGuiaAccion}>
             {GUIA_RECURSOS.accion} <span aria-hidden="true">→</span>
           </span>

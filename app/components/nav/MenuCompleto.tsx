@@ -4,14 +4,17 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import {
+  DIAGNOSTICO_RECURSOS,
   ENLACE_INDICE_IDIOMAS,
+  ENLACE_TODOS_ARTICULOS,
+  GUIA_RECURSOS,
+  TEMAS_RECURSOS,
   ENLACES_EQUIPOS,
   ENLACES_IDIOMAS,
   ENLACE_CLIENTES,
   ENLACES_SUELTOS,
 } from "./secciones";
 import { irACasosDeExito } from "./irACasosDeExito";
-import PanelRecursos from "./PanelRecursos";
 import useModoLanding from "./useModoLanding";
 import styles from "./nav.module.css";
 
@@ -22,33 +25,24 @@ import styles from "./nav.module.css";
    se escribe el cierre al hacer clic fuera y el cierre al navegar, y todos los
    caminos de cierre pasan por el evento `close`.
 
-   Cuándo se ve el botón lo decide el CSS: por debajo de 960px. En modo landing
+   Cuándo se ve el botón lo decide el CSS: por debajo de 961px. En modo landing
    no se pinta en ninguna medida.
 
    ---------- La composición ----------
 
-   En escritorio son dos columnas: a la izquierda la lista principal, a la
-   derecha el contenido del elemento seleccionado. La selección cambia con el
-   clic y también con el foco, que es lo que hace que funcione con el teclado
-   sin inventar navegación por flechas: al tabular por la lista, la derecha va
-   siguiendo.
+   Una sola columna en todos los anchos donde existe: se ve la lista principal
+   y, al tocar un elemento con submenú, su contenido la sustituye, con «Volver»
+   y el nombre de la sección arriba. Ese cambio lo gobierna `data-detalle`.
 
-   Por debajo de 768px las dos columnas no caben, así que se colapsa a una: se
-   ve la lista, y al tocar un elemento con submenú se sustituye por su contenido
-   con un botón para volver. Ese cambio lo gobierna `data-detalle`, y el CSS lo
-   ignora por encima del breakpoint.
-
-   Idiomas y Equipos despliegan su lista; Recursos, el contenido de su mega
-   menú en una sola columna. Clientes y Conózcanos no
-   despliegan nada: navegan (Clientes, a la sección de casos de éxito de la
-   página o del home). Se distinguen por ir tras
-   una separación, sin el fondo de seleccionado y con una flecha en lugar del
-   chevron. Un elemento que lleva a otra página y otro que abre contenido a la
-   derecha no deberían verse igual. */
+   Todos los niveles son el mismo patrón: filas de lista con la misma letra,
+   altura y separadores. Las que abren un submenú llevan chevron; las que
+   llevan a otra página (Clientes, Conózcanos), una flecha. Recursos no usa
+   las tarjetas del mega menú: es una lista más, con la guía primero (marcada
+   con su etiqueta), los temas, «Todos los artículos» y el diagnóstico como
+   único botón al final. */
 
 type Enlace = { nombre: string; ruta: string };
-/* Recursos no lleva `enlaces`: su contenido es PanelRecursos, el mismo del
-   mega menú en una sola columna. */
+/* Recursos no lleva `enlaces`: su submenú se escribe aparte, abajo. */
 type Grupo = { clave: string; etiqueta: string; enlaces?: Enlace[] };
 
 export default function MenuCompleto() {
@@ -56,6 +50,12 @@ export default function MenuCompleto() {
   const [abierto, setAbierto] = useState(false);
   const [seleccion, setSeleccion] = useState("");
   const [enDetalle, setEnDetalle] = useState(false);
+  /* El foco sigue al cambio de vista: al entrar a un submenú pasa a «Volver»
+     y al salir regresa a la fila que lo abrió. Solo cuando el cambio lo pide
+     quien usa el menú, no al abrir el panel (ahí el foco lo pone showModal). */
+  const moverFoco = useRef(false);
+  const volver = useRef<HTMLButtonElement>(null);
+  const filas = useRef<Record<string, HTMLButtonElement | null>>({});
   const ruta = usePathname();
   const landing = useModoLanding();
 
@@ -114,9 +114,23 @@ export default function MenuCompleto() {
   }, []);
 
   const elegir = (clave: string) => {
+    moverFoco.current = true;
     setSeleccion(clave);
     setEnDetalle(true);
   };
+
+  const salir = () => {
+    moverFoco.current = true;
+    setEnDetalle(false);
+  };
+
+  // Después del render: el destino ya es visible y puede recibir el foco.
+  useEffect(() => {
+    if (!moverFoco.current) return;
+    moverFoco.current = false;
+    if (enDetalle) volver.current?.focus();
+    else filas.current[seleccion]?.focus();
+  }, [enDetalle, seleccion]);
 
   const cerrar = () => dialogo.current?.close();
 
@@ -161,32 +175,29 @@ export default function MenuCompleto() {
             &times;
           </button>
 
-          {/* Columna izquierda */}
+          {/* La lista principal */}
           <nav className={styles.lista} aria-label="Menú principal">
             <ul className={styles.listaItems}>
               {grupos.map((g) => (
                 <li key={g.clave}>
                   <button
+                    ref={(nodo) => {
+                      filas.current[g.clave] = nodo;
+                    }}
                     type="button"
-                    className={`${styles.listaBoton} ${
-                      activo.clave === g.clave ? styles.listaActivo : ""
-                    }`}
+                    className={styles.listaBoton}
                     onClick={() => elegir(g.clave)}
-                    onFocus={() => setSeleccion(g.clave)}
-                    aria-expanded={activo.clave === g.clave}
+                    aria-expanded={enDetalle && activo.clave === g.clave}
                   >
                     {g.etiqueta}
                   </button>
                 </li>
               ))}
-            </ul>
 
-            {/* Estos dos no despliegan: llevan a otra página. */}
-            <ul className={`${styles.listaItems} ${styles.listaDirectos}`}>
-              {/* Clientes: si la página tiene casos de éxito, cierra el panel
-                  y suelta el fondo en el mismo clic (como MenuAnclas) y baja a
-                  la sección; si no, navega al home y el panel se cierra con
-                  el cambio de ruta. */}
+              {/* Estos dos no despliegan: llevan a otra página. Clientes: si la
+                  página tiene casos de éxito, cierra el panel y suelta el fondo
+                  en el mismo clic (como MenuAnclas) y baja a la sección; si no,
+                  navega al home y el panel se cierra con el cambio de ruta. */}
               <li>
                 <Link
                   className={styles.listaEnlace}
@@ -212,13 +223,17 @@ export default function MenuCompleto() {
             </ul>
           </nav>
 
-          {/* Columna derecha */}
+          {/* El submenú */}
           <div className={styles.contenido}>
             <button
+              ref={volver}
               type="button"
               className={styles.volver}
-              onClick={() => setEnDetalle(false)}
+              onClick={salir}
             >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M15 18l-6-6 6-6" />
+              </svg>
               Volver
             </button>
 
@@ -227,7 +242,7 @@ export default function MenuCompleto() {
                 por delante de su H1. El aspecto lo da la clase. */}
             <p className={styles.contenidoTitulo}>{activo.etiqueta}</p>
             {activo.enlaces ? (
-              <ul className={styles.contenidoLista}>
+              <ul className={styles.listaItems}>
                 {activo.enlaces.map((e) => (
                   <li key={e.ruta}>
                     <Link className={styles.panelEnlace} href={e.ruta}>
@@ -237,7 +252,49 @@ export default function MenuCompleto() {
                 ))}
               </ul>
             ) : (
-              <PanelRecursos tono="oscuro" alElegir={cerrar} />
+              <>
+                {/* Los enlaces de Recursos cierran el panel al pulsarlos: los
+                    temas llevan a /blog/ con otra query y, desde el propio
+                    blog, la ruta no cambia y el cierre al navegar no salta. */}
+                <ul className={styles.listaItems}>
+                  <li>
+                    <Link
+                      className={`${styles.panelEnlace} ${styles.panelEnlaceGuia}`}
+                      href={GUIA_RECURSOS.ruta}
+                      onClick={cerrar}
+                    >
+                      <span className={styles.panelEtiqueta}>
+                        {GUIA_RECURSOS.antetitulo}
+                        <span className={styles.oculto}>: </span>
+                      </span>
+                      {GUIA_RECURSOS.titulo}
+                    </Link>
+                  </li>
+                  {TEMAS_RECURSOS.map((t) => (
+                    <li key={t.ruta}>
+                      <Link className={styles.panelEnlace} href={t.ruta} onClick={cerrar}>
+                        {t.nombre}
+                      </Link>
+                    </li>
+                  ))}
+                  <li>
+                    <Link
+                      className={`${styles.panelEnlace} ${styles.panelEnlaceFlecha}`}
+                      href={ENLACE_TODOS_ARTICULOS.ruta}
+                      onClick={cerrar}
+                    >
+                      {ENLACE_TODOS_ARTICULOS.nombre}
+                    </Link>
+                  </li>
+                </ul>
+                <Link
+                  className={`sp-btn sp-btn--rojo ${styles.panelBoton}`}
+                  href={DIAGNOSTICO_RECURSOS.ruta}
+                  onClick={cerrar}
+                >
+                  {DIAGNOSTICO_RECURSOS.accionMenu}
+                </Link>
+              </>
             )}
           </div>
         </div>
