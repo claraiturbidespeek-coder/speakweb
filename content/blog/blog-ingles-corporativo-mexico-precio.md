@@ -54,6 +54,11 @@ Imagine que dos propuestas ofrecen casi el mismo precio por hora, pero una cobra
 
 Para comparar en igualdad de condiciones, calcule el costo total: horas por tarifa, más material, más exámenes. La tabla usa cifras hipotéticas para un grupo de 10 personas con 40 horas de clase.
 
+```diagrama-apiladas
+Título: El costo total de cada propuesta
+Texto: La propuesta B cobra menos por hora, pero con libros y exámenes aparte sale más cara en total.
+Barras: Subtotal de clases, Libros (10 personas), Exámenes de nivel (10 personas)
+
 | Concepto | Propuesta A | Propuesta B |
 | --- | --- | --- |
 | Tarifa por hora de clase | $600 | $500 |
@@ -62,6 +67,7 @@ Para comparar en igualdad de condiciones, calcule el costo total: horas por tari
 | Libros (10 personas) | Incluidos | $4,500 |
 | Exámenes de nivel (10 personas) | Incluidos | $3,500 |
 | **Costo total** | **$24,000** | **$28,000** |
+```
 
 La propuesta con la tarifa más baja resulta la más cara cuando se suma lo que cobra aparte. Los montos son un ejemplo de cálculo, no tarifas de ningún proveedor.
 

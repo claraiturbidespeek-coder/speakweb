@@ -49,11 +49,16 @@ Como referencia, Ventas necesita un nivel avanzado con énfasis oral, las áreas
 
 Las áreas de un vistazo:
 
+```diagrama-rangos
+Título: El nivel de referencia de cada área
+Texto: Dónde cae cada área en la escala del MCER, de A1 a C2.
+
 | Área | Nivel de referencia | Habilidad prioritaria | Tareas típicas |
 | --- | --- | --- | --- |
 | Ventas y desarrollo de negocios | B2 alto a C1 | Expresión oral y escrita persuasiva | Negociaciones, llamadas con clientes, propuestas comerciales |
 | TI y áreas técnicas | B1 a B2 | Lectura y escritura precisas | Documentación técnica, reportes de incidencias, juntas breves de seguimiento |
 | Dirección y alta gerencia | C1 a C2 | Presentaciones y negociación | Reuniones con inversionistas, alineación con casa matriz, contratos |
+```
 
 ### Ventas y desarrollo de negocios
 

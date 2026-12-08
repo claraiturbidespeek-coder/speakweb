@@ -10,6 +10,7 @@ import rehypeStringify from "rehype-stringify";
 import type { Root, Element } from "hast";
 import { dimensionesDe } from "./dimensiones";
 import { imagenResponsiva } from "./imagenes";
+import { diagramasDeNotas } from "./diagramas";
 
 const DIR_CONTENIDO = path.join(process.cwd(), "content/blog");
 const DIR_APP = path.join(process.cwd(), "app");
@@ -325,6 +326,7 @@ export async function renderizarPost(slug: string): Promise<PostRenderizado | nu
   const archivo = await unified()
     .use(remarkParse)
     .use(remarkGfm)
+    .use(diagramasDeNotas())
     .use(remarkRehype)
     .use(rehypeSlug)
     .use(prepararImagenes())

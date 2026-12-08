@@ -26,6 +26,10 @@ Piense en el comercio exterior del país como un mapa de prioridades. Los datos 
 
 ### Los destinos y orígenes de México, de un vistazo
 
+```diagrama-barras
+Título: Adónde van las exportaciones de México
+Texto: Los cinco primeros destinos en 2025, en una escala de 0 a 100 %: casi todo va a un solo país.
+
 | Destino de las exportaciones de México (2025) | Participación |
 | --- | --- |
 | Estados Unidos | 83.04 % |
@@ -33,12 +37,17 @@ Piense en el comercio exterior del país como un mapa de prioridades. Los datos 
 | China | 1.53 % |
 | Alemania | 1.17 % |
 | Corea del Sur | 0.99 % |
+```
 
 Fuente: [Monex, con datos de INEGI](https://www.monex.com.mx/portal/download/reportes/260303%20COMERCIO%20MEXICO%202025.pdf).
 
 > **Dato clave:** En 2025, **83.04 %** de las exportaciones de México tuvo como destino Estados Unidos, y Alemania recibió **1.17 %** ([Monex, 2026](https://www.monex.com.mx/portal/download/reportes/260303%20COMERCIO%20MEXICO%202025.pdf)).
 
 La inversión extranjera cuenta una historia parecida. En 2025 México recibió 40,871 millones de dólares de inversión extranjera directa, según la Secretaría de Economía.
+
+```diagrama-barras
+Título: De dónde viene la inversión extranjera directa
+Texto: Los cinco primeros orígenes en 2025, en la misma escala: el reparto es más amplio que el de las exportaciones.
 
 | Origen de la inversión extranjera directa (2025) | Participación |
 | --- | --- |
@@ -47,6 +56,7 @@ La inversión extranjera cuenta una historia parecida. En 2025 México recibió 
 | Canadá | 8.1 % |
 | Países Bajos | 5.8 % |
 | Japón | 5.6 % |
+```
 
 Fuente: [El Financiero, con datos de la Secretaría de Economía](https://elfinanciero.com.mx/economia/2026/02/25/mexico-logra-historica-cifra-de-inversion-extranjera-directa-en-2025).
 

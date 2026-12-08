@@ -357,6 +357,307 @@
   }
 }
 
+/* ---------- Diagramas ----------
+   Los dibuja lib/diagramas.ts desde una tabla del .md (```diagrama-…```).
+   Todo el texto es HTML; las barras son cajas vacías que solo dibujan. Un
+   color por serie, de la marca, y nada de adorno: tienen que leerse como
+   gráfica. Las clases vienen del HTML de la nota, de ahí :global. */
+.contenido :global(.diagrama) {
+  margin: 0 0 24px;
+  padding: 24px;
+  border: 1px solid rgba(26, 60, 77, 0.15);
+  border-radius: var(--radius);
+  color: var(--color-ink-2);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.contenido :global(.diagrama) p,
+.contenido :global(.diagrama) ul,
+.contenido :global(.diagrama) dl,
+.contenido :global(.diagrama) dd {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.contenido :global(.diagrama) li {
+  margin: 0;
+}
+
+.contenido :global(.diagrama) li::before {
+  content: none;
+}
+
+.contenido :global(.diagrama-cabecera) {
+  margin-bottom: 20px;
+}
+
+.contenido :global(.diagrama-titulo) {
+  font-size: 17px;
+  font-weight: var(--weight-bold);
+  line-height: 1.3;
+  color: var(--color-navy);
+}
+
+.contenido :global(.diagrama-texto) {
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--color-muted-2);
+}
+
+/* Solo para lectores de pantalla y para quien lea el HTML: el encabezado de
+   una columna que el dibujo ya dice con su forma. */
+.contenido :global(.diagrama-oculto) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.contenido :global(.diagrama--navy) {
+  background: var(--color-navy);
+}
+
+.contenido :global(.diagrama--rojo) {
+  background: var(--color-red);
+}
+
+.contenido :global(.diagrama--amarillo) {
+  background: var(--color-yellow);
+}
+
+/* La fila de una barra: la barra mide `--p` (su valor entre el mayor) del
+   ancho que queda tras reservar el de la cifra, que va justo al final. */
+.contenido :global(.diagrama-fila) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.contenido :global(.diagrama-barra) {
+  display: flex;
+  flex: 0 0 auto;
+  width: calc((100% - 6.5em) * var(--p));
+  min-width: 2px;
+  height: 24px;
+  border-radius: 0 4px 4px 0;
+  overflow: hidden;
+}
+
+.contenido :global(.diagrama-segmento) {
+  border-radius: 0;
+  flex-shrink: 0;
+  flex-basis: 0;
+  min-width: 0;
+}
+
+.contenido :global(.diagrama-valor) {
+  flex: 0 0 auto;
+  font-weight: var(--weight-bold);
+  color: var(--color-navy);
+  white-space: nowrap;
+}
+
+.contenido :global(.diagrama-muestra) {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 2px;
+}
+
+/* Apiladas: por propuesta, el nombre con su detalle, la barra con el total
+   y el desglose de cada parte con su color, que hace de leyenda. */
+.contenido :global(.diagrama-desglose) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font-size: 14px;
+}
+
+.contenido :global(.diagrama-desglose) strong {
+  white-space: nowrap;
+}
+
+.contenido :global(.diagrama-grupo) + :global(.diagrama-grupo) {
+  margin-top: 24px;
+}
+
+.contenido :global(.diagrama-grupo-nombre) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+  margin-bottom: 6px;
+}
+
+.contenido :global(.diagrama-grupo-nombre) strong {
+  color: var(--color-navy);
+}
+
+.contenido :global(.diagrama-detalle) {
+  font-size: 14px;
+  color: var(--color-muted-2);
+}
+
+.contenido :global(.diagrama-desglose) {
+  margin-top: 6px;
+}
+
+.contenido :global(.diagrama-barra) + :global(.diagrama-valor--total) {
+  font-size: 17px;
+}
+
+/* Barras horizontales: etiqueta a la izquierda y barra con su cifra; en
+   celular, la etiqueta encima. */
+.contenido :global(.diagrama-ejes) {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: var(--weight-bold);
+  color: var(--color-muted-2);
+}
+
+.contenido :global(.diagrama-barras) :global(.diagrama-lista) {
+  display: grid;
+  gap: 10px;
+}
+
+.contenido :global(.diagrama-renglon) {
+  display: grid;
+  grid-template-columns: 9em minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+
+.contenido :global(.diagrama-etiqueta) {
+  color: var(--color-ink);
+}
+
+/* Rangos: la escala A1–C2 en doce medias celdas, con los tres grupos del
+   MCER encima de los niveles y una línea fina entre nivel y nivel. Cada área
+   repite la misma rejilla, así que su tramo cae debajo de sus niveles. */
+.contenido :global(.diagrama-escala),
+.contenido :global(.diagrama-pista) {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+.contenido :global(.diagrama-escala) {
+  row-gap: 4px;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.contenido :global(.diagrama-escala-grupo) {
+  grid-row: 1;
+  padding-bottom: 4px;
+  border-bottom: 2px solid var(--color-navy);
+  border-radius: 0;
+  font-size: 12px;
+  font-weight: var(--weight-bold);
+  color: var(--color-navy);
+}
+
+.contenido :global(.diagrama-escala-grupo) + :global(.diagrama-escala-grupo) {
+  margin-left: 4px;
+}
+
+.contenido :global(.diagrama-escala-nivel) {
+  grid-row: 2;
+  font-size: 14px;
+  font-weight: var(--weight-bold);
+  color: var(--color-ink);
+}
+
+.contenido :global(.diagrama-rangos) :global(.diagrama-lista) {
+  display: grid;
+  gap: 20px;
+}
+
+.contenido :global(.diagrama-area-nombre) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 12px;
+  margin-bottom: 6px;
+}
+
+.contenido :global(.diagrama-area-nombre) strong {
+  color: var(--color-navy);
+}
+
+.contenido :global(.diagrama-area-nivel) {
+  font-weight: var(--weight-bold);
+  color: var(--color-navy);
+}
+
+.contenido :global(.diagrama-pista) {
+  height: 24px;
+  background-image: linear-gradient(to right, rgba(26, 60, 77, 0.15) 1px, transparent 1px);
+  background-size: calc(100% / 6) 100%;
+  border-right: 1px solid rgba(26, 60, 77, 0.15);
+  border-radius: 0;
+}
+
+.contenido :global(.diagrama-tramo) {
+  grid-row: 1;
+  border-radius: 4px;
+}
+
+.contenido :global(.diagrama-area-datos) {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 2px 12px;
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.contenido :global(.diagrama-area-datos) dt {
+  font-weight: var(--weight-bold);
+  color: var(--color-muted-2);
+}
+
+@media (max-width: 699px) {
+  .contenido :global(.diagrama) {
+    padding: 16px;
+  }
+
+  .contenido :global(.diagrama-renglon) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .contenido :global(.diagrama-grupo-nombre),
+  .contenido :global(.diagrama-desglose) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  .contenido :global(.diagrama-escala-grupo) {
+    font-size: 11px;
+    line-height: 1.25;
+  }
+
+  .contenido :global(.diagrama-area-datos) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .contenido :global(.diagrama-area-datos) dd + dt {
+    margin-top: 6px;
+  }
+}
+
 /* ---------- Columna lateral ---------- */
 
 .ctaTitulo {
