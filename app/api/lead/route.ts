@@ -814,10 +814,12 @@ export async function POST(request: Request): Promise<Response> {
     return Response.json({ ok: true }, { status: 200, headers });
   }
 
-  // Validación mínima: nombre y correo son indispensables para un lead útil.
-  if (!nombre || !correo) {
+  /* Validación mínima: el nombre y al menos una forma de contactarlo. El
+     formulario principal exige el correo en el navegador; el de WhatsApp lo
+     deja opcional y exige el teléfono. */
+  if (!nombre || (!correo && !telefono)) {
     return Response.json(
-      { ok: false, error: "Faltan campos obligatorios (nombre y correo)" },
+      { ok: false, error: "Faltan campos obligatorios (nombre y correo o teléfono)" },
       { status: 400, headers }
     );
   }
@@ -843,7 +845,7 @@ export async function POST(request: Request): Promise<Response> {
     ["Página", pagina],
     ["Nombre", nombre],
     ["Empresa", empresa || noProporcionado],
-    ["Correo", correo],
+    ["Correo", correo || noProporcionado],
     ["Teléfono", telefono || noProporcionado],
     ["Puesto", puesto || noProporcionado],
     ["Mensaje", mensaje || noProporcionado],
@@ -960,8 +962,8 @@ export async function POST(request: Request): Promise<Response> {
         subject: asunto,
         html: correoLead.html,
         text: correoLead.texto,
-        // Responder al correo va directo al lead.
-        reply_to: correo,
+        // Responder al correo va directo al lead, si dejó correo.
+        ...(correo ? { reply_to: correo } : {}),
       }),
     });
 

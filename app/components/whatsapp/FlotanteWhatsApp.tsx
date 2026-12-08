@@ -50,14 +50,15 @@ const TELEFONO = "525585265520";
 /* El texto con el que se abre la conversación.
 
    Nombra el idioma que eligió el visitante en el formulario (o el de la
-   página, en modo landing, donde el campo va oculto). Quien atiende el chat
+   página, en las seis páginas de idioma, donde el campo va oculto). Quien atiende el chat
    necesita leerlo en el propio mensaje desde que el botón es de todo el sitio.
 
    El idioma llega en mayúscula inicial porque así viaja al CRM; aquí va en
    mitad de la frase y baja a minúscula. Dos opciones no caben en la frase
    general sin sonar raras: "Español para extranjeros" ya lleva su "para", y
    "Varios idiomas" no es un idioma. El genérico queda solo de respaldo, por si
-   el idioma no llegara. */
+   el idioma no llegara. El correo es opcional: si no lo dio, la frase del
+   correo no va. */
 function mensajeWhatsapp(
   nombre: string,
   telefono: string,
@@ -77,7 +78,7 @@ function mensajeWhatsapp(
 
   return (
     `Hola, soy ${nombre} (${telefono}). Me interesa conocer más sobre ` +
-    `${programas}. Mi correo es ${correo}.`
+    `${programas}.${correo ? ` Mi correo es ${correo}.` : ""}`
   );
 }
 
@@ -93,6 +94,10 @@ export default function FlotanteWhatsApp() {
   const primerCampo = useRef<HTMLInputElement>(null);
   const ruta = usePathname();
   const id = useId();
+  /* En las seis páginas de idioma, con o sin #landing, el idioma es el de la
+     página: no se pregunta y viaja oculto. En el resto se pregunta. */
+  const idiomaPagina = idiomaDeRuta(ruta);
+  const idiomaOculto = idiomaPagina !== NO_ESPECIFICADO;
   const visible = useTrasHero();
 
   const [estado, setEstado] = useState(ESTADO_INICIAL);
@@ -277,7 +282,7 @@ export default function FlotanteWhatsApp() {
               <div className={styles.cabecera}>
                 <button
                   type="button"
-                  className={styles.cerrar}
+                  className={`sp-modal-cerrar ${styles.cerrar}`}
                   aria-label="Cerrar"
                   onClick={cerrar}
                 >
@@ -306,27 +311,39 @@ export default function FlotanteWhatsApp() {
                       required
                     />
                   </div>
-                  <div className="sp-form-group">
-                    <label htmlFor={`${id}-telefono`}>Teléfono *</label>
-                    <CampoTelefono
-                      id={`${id}-telefono`}
-                      activo={abierto}
-                      toolparamdescription="Teléfono de contacto."
-                      required
-                    />
+                  {/* Teléfono y correo en una fila en escritorio; en
+                      celular, apilados. */}
+                  <div className={styles.fila}>
+                    <div className="sp-form-group">
+                      <label htmlFor={`${id}-telefono`}>Teléfono *</label>
+                      <CampoTelefono
+                        id={`${id}-telefono`}
+                        activo={abierto}
+                        toolparamdescription="Teléfono de contacto."
+                        required
+                      />
+                    </div>
+                    {/* Opcional, pero si lo escriben se valida como correo:
+                        type="email" sin required. */}
+                    <div className="sp-form-group">
+                      <label htmlFor={`${id}-correo`}>
+                        Correo electrónico{" "}
+                        <span className={styles.opcional}>(opcional)</span>
+                      </label>
+                      <input
+                        type="email"
+                        id={`${id}-correo`}
+                        name="correo"
+                        toolparamdescription="Correo electrónico de contacto. Opcional."
+                        autoComplete="email"
+                      />
+                    </div>
                   </div>
-                  <div className="sp-form-group">
-                    <label htmlFor={`${id}-correo`}>Correo electrónico *</label>
-                    <input
-                      type="email"
-                      id={`${id}-correo`}
-                      name="correo"
-                      toolparamdescription="Correo electrónico de contacto."
-                      autoComplete="email"
-                      required
-                    />
-                  </div>
-                  <CampoIdioma id={`${id}-idioma`} />
+                  {idiomaOculto ? (
+                    <input type="hidden" name="idioma" value={idiomaPagina} />
+                  ) : (
+                    <CampoIdioma id={`${id}-idioma`} />
+                  )}
                   {/* Campo trampa: invisible para una persona, irresistible
                       para un bot que rellena todo lo que encuentra. Si llega con
                       contenido, /api/lead/ descarta el envío. No lleva label ni

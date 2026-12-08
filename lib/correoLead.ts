@@ -224,7 +224,7 @@ export function plantillaCorreoLead(d: DatosCorreoLead): {
             <table role="presentation" class="bloque" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${BLOQUE}; border:1px solid ${FILETE}; border-left:4px solid ${NAVY}; border-radius:0;">
               <tr>
                 <td style="padding:16px 20px;">
-                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${fila("Nombre", `<strong>${esc(d.nombre)}</strong>`)}${fila("Empresa", esc(d.empresa))}${fila("Puesto", esc(d.puesto))}${fila("Correo", enlace(`mailto:${d.correo}`, d.correo))}${fila("Teléfono", telefonoHtml)}
+                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${fila("Nombre", `<strong>${esc(d.nombre)}</strong>`)}${fila("Empresa", esc(d.empresa))}${fila("Puesto", esc(d.puesto))}${fila("Correo", d.correo ? enlace(`mailto:${d.correo}`, d.correo) : esc("No proporcionado"))}${fila("Teléfono", telefonoHtml)}
                   </table>
                 </td>
               </tr>
@@ -292,7 +292,7 @@ export function plantillaCorreoLead(d: DatosCorreoLead): {
     `Nombre: ${d.nombre}`,
     `Empresa: ${d.empresa}`,
     `Puesto: ${d.puesto}`,
-    `Correo: ${d.correo}`,
+    `Correo: ${d.correo || "No proporcionado"}`,
     `Teléfono: ${d.telefono}`,
     ...(numero ? [`WhatsApp: https://wa.me/${numero}`] : []),
     "",

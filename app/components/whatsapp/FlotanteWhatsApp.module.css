@@ -83,11 +83,11 @@
    No usa .sp-modal-head, que es la barra azul del modal de contacto: este es
    más corto y la barra lo desequilibraba. */
 
-/* El relleno derecho deja sitio a la cruz de cerrar (30px a 16px del borde):
+/* El relleno derecho deja sitio a la cruz de cerrar (44px a 10px del borde):
    sin él, el título largo pasaba por debajo de ella en móvil. */
 .cabecera {
   position: relative;
-  padding: 26px 56px 24px 28px;
+  padding: 26px 64px 24px 28px;
   border-bottom: 1px solid var(--color-border);
 }
 
@@ -107,22 +107,16 @@
   color: var(--color-muted);
 }
 
+/* El tamaño es el de .sp-modal-cerrar (patrones.css), el mismo que la cruz
+   del modal de contacto. Aquí, la posición y el color: navy sobre el blanco
+   de la cabecera, más visible que el gris de antes. */
 .cerrar {
   position: absolute;
-  top: 16px;
-  right: 16px;
-  width: 30px;
-  height: 30px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: transparent;
-  border: none;
-  color: var(--color-muted);
-  font-size: 22px;
-  line-height: 1;
-  cursor: pointer;
-  transition: color var(--transition-fast);
+  top: 10px;
+  right: 10px;
+  margin: 0;
+  color: var(--color-ink-2);
+  opacity: 1;
 }
 
 .cerrar:hover {
@@ -131,12 +125,35 @@
 
 /* Sin padding propio: el del formulario es .sp-form, igual que en el modal de
    contacto. Con los dos sumados el contenido quedaba a 56px del borde. */
+/* Teléfono y correo: una columna en celular y dos desde 601px, el mismo corte
+   que el formulario principal. */
+.fila {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 16px;
+}
+
+@media (min-width: 601px) {
+  .fila {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* «(opcional)», como en el formulario principal (ModalContacto.module.css). */
+.opcional {
+  font-weight: var(--weight-normal);
+  color: var(--color-muted);
+}
+
 .cuerpo {
   padding: 0;
 }
 
+/* Texto navy sobre el verde: el blanco sobre este verde no llega al
+   contraste mínimo; el navy sí. */
 .enviar {
   background: #25d366;
+  color: var(--color-navy);
   margin-top: 6px;
 }
 
