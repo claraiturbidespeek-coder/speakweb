@@ -22,7 +22,7 @@ Imagine que su área de RH recibe tres cotizaciones para el mismo curso de ingl�
 
 No existe un precio único: depende de las horas que necesita el equipo, el tamaño de los grupos, el formato y lo que la propuesta incluya o cobre aparte.
 
-Piense en un área de RH que debe capacitar a un grupo de vendedores y a tres directivos con el mismo presupuesto. Lo más probable es que descubra que no son compras equivalentes. Como referencia, la tarifa de partida de S-Peak es desde $550 MXN por hora de instrucción; el costo final de cada [programa de inglés para empresas](https://s-peak.com/idioma/ingles-para-empresas/) se define según el equipo y el alcance. Para estimar cuántas horas necesita su equipo, consulte [cómo presupuestar un curso de inglés para su empresa](https://s-peak.com/precio-curso-ingles-empresas/).
+Piense en un área de RH que debe capacitar a un grupo de vendedores y a tres directivos con el mismo presupuesto. Lo más probable es que descubra que no son compras equivalentes. Como referencia, la tarifa de S-Peak es a partir de $550 MXN por hora de sesión más IVA; el costo final de cada [programa de inglés para empresas](https://s-peak.com/idioma/ingles-para-empresas/) se define según el equipo y el alcance. Para estimar cuántas horas necesita su equipo, consulte [cómo presupuestar un curso de inglés para su empresa](https://s-peak.com/precio-curso-ingles-empresas/).
 
 ### Las tres formas de cotizar, de un vistazo
 
@@ -32,7 +32,7 @@ Piense en un área de RH que debe capacitar a un grupo de vendedores y a tres di
 | Clases por hora | Tarifa por hora de instrucción, para un grupo o por persona | Qué pasa con las clases canceladas, el material y los exámenes |
 | Programa a la medida | Cotización por proyecto, por hora de consultoría o por iguala mensual | Alcance, contenido por puesto y forma de medir resultados |
 
-Fíjese que en el programa a la medida no hay un precio de lista: cada propuesta se arma según el equipo. Por eso conviene compararlas con los puntos de la siguiente sección y no solo con una cifra.
+Fíjese que en el programa a la medida cada propuesta se arma según el equipo. Por eso conviene compararlas con los puntos de la siguiente sección y no solo con una cifra.
 
 ¿Es el precio, entonces, lo que frena la capacitación? Los datos de INEGI sugieren que no necesariamente, aunque miden la capacitación en general y no el inglés en particular. La encuesta abarca 4,169,677 empresas, de las cuales 97.3 % son microempresas.
 
@@ -70,6 +70,8 @@ Barras: Subtotal de clases, Libros (10 personas), Exámenes de nivel (10 persona
 ```
 
 La propuesta con la tarifa más baja resulta la más cara cuando se suma lo que cobra aparte. Los montos son un ejemplo de cálculo, no tarifas de ningún proveedor.
+
+Al comparar una licencia barata con un programa con profesor, cuente también el costo de que no funcione: la licencia que nadie usa ya se pagó, la necesidad sigue ahí, y al contratar después un programa con profesor se paga la misma necesidad otra vez. Para revisar ese punto con calma, consulte cómo [evaluar a un proveedor de cursos de idiomas para empresas](https://s-peak.com/evaluar-proveedor-cursos-idiomas-empresas/).
 
 Si además quiere identificar las señales de un curso deficiente, revise [las causas reales por las que los equipos abandonan la capacitación de idiomas](https://s-peak.com/blog-capacitacion-en-ingles-programa-fantasma/).
 
