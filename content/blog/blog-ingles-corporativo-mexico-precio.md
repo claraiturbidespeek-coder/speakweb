@@ -1,5 +1,5 @@
 ---
-title: "¿Cuánto cuesta un curso de inglés corporativo en México? Cómo auditar una cotización"
+title: "Cómo auditar una cotización de inglés corporativo en México"
 slug: "blog-ingles-corporativo-mexico-precio"
 date: "2026-11-30T18:04:49"
 author: "Andrea Ríos"
@@ -9,7 +9,7 @@ categorySlug: "seleccion-de-proveedor"
 tags: []
 featuredImage: "/images/blog/portada-blog-ingles-corporativo-mexico-precio.webp"
 featuredImageAlt: "Ilustración isométrica de una cotización revisada con lupa, junto a una calculadora y una etiqueta de precio."
-seoTitle: "Costo del inglés corporativo: cómo auditar una cotización | %%sitename%%"
+seoTitle: "Cómo auditar una cotización de inglés corporativo | %%sitename%%"
 seoDescription: "Aprenda a comparar cotizaciones de inglés corporativo en México: qué debe incluir cada propuesta, cómo calcular el costo total y qué pedir por escrito."
 focusKeyword: "Inglés corporativo"
 readingTime: 6
@@ -18,11 +18,11 @@ hasLeadForm: true
 
 Imagine que su área de RH recibe tres cotizaciones para el mismo curso de inglés corporativo y ninguna se parece a las otras: una cobra por licencia, otra por hora de clase y otra por proyecto. Comparar solo el precio por hora casi nunca basta para decidir, porque cada propuesta puede incluir cosas distintas. Esta nota explica cómo se cotiza el inglés corporativo en México, qué puede exigir en cada propuesta y cómo calcular el costo total antes de firmar.
 
-## ¿Cuánto cuesta un curso de inglés corporativo en México?
+## ¿De qué depende el costo de un curso de inglés corporativo?
 
 No existe un precio único: depende de las horas que necesita el equipo, el tamaño de los grupos, el formato y lo que la propuesta incluya o cobre aparte.
 
-Piense en un área de RH que debe capacitar a un grupo de vendedores y a tres directivos con el mismo presupuesto. Lo más probable es que descubra que no son compras equivalentes. Como referencia, la tarifa de S-Peak es a partir de $550 MXN por hora de sesión más IVA; el costo final de cada [programa de inglés para empresas](https://s-peak.com/idioma/ingles-para-empresas/) se define según el equipo y el alcance. Para estimar cuántas horas necesita su equipo, consulte [cómo presupuestar un curso de inglés para su empresa](https://s-peak.com/precio-curso-ingles-empresas/).
+Piense en un área de RH que debe capacitar a un grupo de vendedores y a tres directivos con el mismo presupuesto. Lo más probable es que descubra que no son compras equivalentes. Como referencia, la tarifa de S-Peak es a partir de $550 MXN por hora de sesión más IVA, por grupo de 1 a 10 colaboradores, no por persona; el costo final de cada [programa de inglés para empresas](https://s-peak.com/idioma/ingles-para-empresas/) se define según el equipo y el alcance. Para estimar cuántas horas necesita su equipo, consulte [cuánto cuesta un curso de inglés para una empresa y cómo presupuestarlo](https://s-peak.com/precio-curso-ingles-empresas/).
 
 ### Las tres formas de cotizar, de un vistazo
 
