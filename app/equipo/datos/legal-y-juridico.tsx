@@ -213,12 +213,7 @@ const datos: DatosEquipo = {
             nearshoring traerá 500,000 empleos manufactureros nuevos y 50,000
             millones de dólares de inversión. Más inversión extranjera significa
             más coordinación del área legal con corporativos que operan en
-            inglés, y en alemán, italiano o portugués según el origen del grupo.{" "}
-            <strong>
-              El equipo legal que coordina con fluidez sostiene la relación; el
-              que depende de traducción reacciona tarde
-            </strong>
-            .
+            inglés, y en alemán, italiano o portugués según el origen del grupo.
           </>
         ),
       },

@@ -190,12 +190,7 @@ const datos: DatosEquipo = {
             Según la proyección vigente de la Secretaría de Economía, el
             nearshoring traerá 500,000 empleos manufactureros nuevos y 50,000
             millones de dólares de inversión. México se consolida como centro de
-            desarrollo para corporativos globales que coordinan en otro idioma.{" "}
-            <strong>
-              Las decisiones técnicas se toman sin su aporte cuando su equipo no
-              puede intervenir al ritmo de la junta
-            </strong>
-            .
+            desarrollo para corporativos globales que coordinan en otro idioma.
           </>
         ),
       },

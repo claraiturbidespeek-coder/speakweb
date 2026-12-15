@@ -265,8 +265,7 @@ const datos: DatosEquipo = {
           <>
             Ante los 50,000 millones de dólares de inversión que proyecta la
             Secretaría de Economía, se requieren equipos listos para dar soporte
-            en inglés, alemán, italiano o portugués.{" "}
-            <strong>Las empresas preparadas conservan las cuentas</strong>.
+            en inglés, alemán, italiano o portugués.
           </>
         ),
       },
