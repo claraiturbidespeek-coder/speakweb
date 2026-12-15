@@ -332,13 +332,9 @@ export default async function Nota(props: PageProps<"/[slug]">) {
 
             <aside className={`sp-lectura-lateral ${styles.lateral}`}>
               <div className="sp-lectura-sticky">
-                {/* La guía muestra en «Contenido» solo sus H2: los temas, el
-                    índice de notas, las preguntas y el cierre. */}
-                <IndiceContenidos
-                  encabezados={
-                    conGuia ? post.encabezados : post.encabezados.filter((e) => e.nivel === 2)
-                  }
-                />
+                {/* Por secciones: los H2 siempre y los H3 de la sección que
+                    está en pantalla (ver IndiceContenidos.tsx). */}
+                <IndiceContenidos encabezados={post.encabezados} porSecciones />
 
                 <div className="sp-cta-card">
                   <p className={styles.ctaTitulo}>¿Necesita un programa a la medida?</p>

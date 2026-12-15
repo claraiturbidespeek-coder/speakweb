@@ -101,3 +101,62 @@
     display: none;
   }
 }
+
+/* ---------- Por secciones (las notas del blog) ----------
+   La caja es el <nav>: lleva el borde y el fondo, y es lo que se desplaza
+   cuando la lista no cabe. Su alto máximo es el de la pantalla menos el
+   header fijo y el aire de .sp-lectura-sticky (92px arriba, 24px abajo). El
+   título «Contenido» se queda arriba mientras la lista se desplaza. Sin
+   overscroll-behavior: al llegar al final, la rueda sigue con la página. */
+.caja {
+  min-height: 0;
+  max-height: calc(100dvh - 116px);
+  overflow-y: auto;
+  border: 1px solid rgba(26, 60, 77, 0.15);
+  background: var(--color-white);
+  scrollbar-width: thin;
+}
+
+.caja .indice {
+  border: none;
+}
+
+.caja .resumen {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin: -20px -22px 0;
+  padding: 20px 22px 12px;
+  background: var(--color-white);
+}
+
+.caja .lista {
+  margin-top: 4px;
+}
+
+/* Los H3 de una sección: plegados, y desplegados mientras la sección está en
+   pantalla. La altura se anima con la fila de la rejilla (0fr a 1fr), el
+   mismo recurso que los acordeones del menú de celular. */
+.subsecciones {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.2s ease;
+}
+
+.subsecciones[data-abierta="si"] {
+  grid-template-rows: 1fr;
+}
+
+.sublista {
+  min-height: 0;
+  overflow: hidden;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .subsecciones {
+    transition: none;
+  }
+}

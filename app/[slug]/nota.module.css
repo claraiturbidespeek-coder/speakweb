@@ -150,6 +150,20 @@
   grid-row: 1 / span 2;
 }
 
+/* La columna fija (índice y tarjeta de cotización) no pasa del alto de la
+   pantalla menos el header y su aire: si el índice es largo, se encoge él
+   (se desplaza por dentro, ver IndiceContenidos) y la tarjeta sigue a la
+   vista. Solo donde la columna es fija: en una columna es estática. */
+@media (min-width: 961px) {
+  .lateral :global(.sp-lectura-sticky) {
+    max-height: calc(100dvh - 116px);
+  }
+
+  .lateral :global(.sp-cta-card) {
+    flex-shrink: 0;
+  }
+}
+
 /* ---------- Cuerpo ---------- */
 
 
