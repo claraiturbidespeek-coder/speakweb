@@ -11,7 +11,7 @@ import type { Root, Element } from "hast";
 import { dimensionesDe } from "./dimensiones";
 import { imagenResponsiva } from "./imagenes";
 import { diagramasDeNotas } from "./diagramas";
-import { ORDEN_CATEGORIAS } from "./categorias";
+import { ORDEN_CATEGORIAS, nombreDeCategoria } from "./categorias";
 
 const DIR_CONTENIDO = path.join(process.cwd(), "content/blog");
 const DIR_APP = path.join(process.cwd(), "app");
@@ -343,7 +343,7 @@ export function obtenerCategorias(): Categoria[] {
     if (actual) actual.total += 1;
     else
       porSlug.set(post.categorySlug, {
-        nombre: post.category,
+        nombre: nombreDeCategoria(post.categorySlug) ?? post.category,
         slug: post.categorySlug,
         total: 1,
       });

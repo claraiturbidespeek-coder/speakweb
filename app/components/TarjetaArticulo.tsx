@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Icono from "@/app/components/Icono";
+import { nombreDeCategoria } from "@/lib/categorias";
 
 /* La tarjeta de artículo del sitio: la del carrusel Centro de Recursos, la de
    los relacionados de una nota y la del índice del blog. Sin imagen: un bloque
@@ -27,17 +28,6 @@ const COLOR_POR_CATEGORIA: Record<string, Color> = {
 };
 
 const ROTACION: Color[] = ["navy", "rojo", "amarillo"];
-
-/* El antetítulo de la tarjeta: el nombre corto de la categoría, el mismo que
-   usa el mega menú de Recursos para cada tema. Una categoría que no esté aquí
-   no lleva antetítulo; la flecha sigue a la derecha. */
-const NOMBRE_CORTO: Record<string, string> = {
-  "resultados-y-roi": "ROI y resultados",
-  "diagnostico-de-necesidades": "Diagnóstico y nivel",
-  "seleccion-de-proveedor": "Proveedor y costos",
-  "implementacion-del-programa": "Implementación",
-  "nearshoring-y-expansion": "Nearshoring",
-};
 
 export function colorDeTarjeta(categoria: string | undefined, indice: number): Color {
   return (categoria && COLOR_POR_CATEGORIA[categoria]) || ROTACION[indice % ROTACION.length];
@@ -87,7 +77,10 @@ export default function TarjetaArticulo({
             círculo a la derecha. El texto va anclado abajo. */}
         <span className="sp-post-cabecera">
           <span className="sp-post-categoria">
-            {categoria ? NOMBRE_CORTO[categoria] : null}
+            {/* El nombre del tema, de la lista compartida (lib/categorias.ts).
+                Una categoría que no esté ahí no lleva antetítulo; la flecha
+                sigue a la derecha. */}
+            {nombreDeCategoria(categoria) ?? null}
           </span>
           <span className="sp-icono sp-icono--md sp-post-flecha">
             <Icono nombre="flechaEnlace" />

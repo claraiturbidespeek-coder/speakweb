@@ -174,10 +174,15 @@ export default function MenuCompleto() {
         </svg>
       </button>
 
+      {/* data-lenis-prevent: mientras el panel está abierto Lenis está detenido,
+          y detenido cancela todo gesto de scroll (touchmove y rueda) que no
+          venga de un elemento con este atributo. Sin él, en un teléfono el
+          panel no se dejaba desplazar y la tarjeta del final quedaba fuera. */}
       <dialog
         ref={dialogo}
         className={styles.panel}
         aria-label="Menú"
+        data-lenis-prevent
         onClick={(e) => {
           if (e.target === dialogo.current) cerrar();
         }}

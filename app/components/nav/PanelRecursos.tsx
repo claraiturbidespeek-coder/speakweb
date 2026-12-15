@@ -82,9 +82,14 @@ export default function PanelRecursos({ alElegir }: { alElegir?: () => void }) {
 
 /* La tarjeta navy del diagnóstico: la última columna de los mega menús de
    Recursos y de Servicios y, con `compacta`, el cierre de esos dos submenús en
-   el panel de celular (el mismo marcado en tamaño de teléfono). El botón es un
-   <span> con aspecto de botón y no un <button>: toda la tarjeta es el enlace,
-   y un control dentro de otro no es válido. */
+   el panel de celular. El botón es un <span> con aspecto de botón y no un
+   <button>: toda la tarjeta es el enlace, y un control dentro de otro no es
+   válido.
+
+   La compacta es una franja baja: el antetítulo y el título a la izquierda y
+   la flecha en su círculo a la derecha, como en las tarjetas de nota. Sin la
+   línea de texto ni el botón, para que en un teléfono el final del submenú
+   quepa en pantalla. */
 export function TarjetaDiagnostico({
   alElegir,
   compacta = false,
@@ -103,11 +108,19 @@ export function TarjetaDiagnostico({
       <span className={styles.recursosTarjetaCabecera}>
         <span className={styles.recursosAntetitulo}>{DIAGNOSTICO_RECURSOS.antetitulo}</span>
         <span className={styles.recursosTarjetaTitulo}>{DIAGNOSTICO_RECURSOS.titulo}</span>
-        <span className={styles.recursosTarjetaTexto}>{DIAGNOSTICO_RECURSOS.texto}</span>
+        {compacta ? null : (
+          <span className={styles.recursosTarjetaTexto}>{DIAGNOSTICO_RECURSOS.texto}</span>
+        )}
       </span>
-      <span className={`sp-btn sp-btn--rojo ${styles.recursosBoton}`}>
-        {DIAGNOSTICO_RECURSOS.accion}
-      </span>
+      {compacta ? (
+        <span className={`sp-icono sp-icono--md ${styles.diagnosticoFlecha}`} aria-hidden="true">
+          <Icono nombre="flechaEnlace" />
+        </span>
+      ) : (
+        <span className={`sp-btn sp-btn--rojo ${styles.recursosBoton}`}>
+          {DIAGNOSTICO_RECURSOS.accion}
+        </span>
+      )}
     </Link>
   );
 }

@@ -412,6 +412,10 @@ export default function ModalContacto({
       ref={dialogo}
       className={`sp-modal-overlay ${styles.overlay}`}
       aria-labelledby="modal-contacto-titulo"
+      // Lenis detenido cancela los gestos de scroll fuera de un elemento con
+      // este atributo: sin él, en un teléfono el formulario no se desplazaba.
+      // Ver MenuCompleto.tsx.
+      data-lenis-prevent
       onClick={alHacerClic}
     >
       <div className={`sp-modal ${styles.modal}`}>

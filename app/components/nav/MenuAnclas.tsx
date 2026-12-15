@@ -86,6 +86,9 @@ export default function MenuAnclas() {
         ref={dialogo}
         className={styles.panel}
         aria-label="Secciones de esta página"
+        // Lenis detenido cancela los gestos de scroll fuera de un elemento con
+        // este atributo. Ver MenuCompleto.tsx.
+        data-lenis-prevent
         onClick={(e) => {
           if (e.target === dialogo.current) cerrar();
         }}

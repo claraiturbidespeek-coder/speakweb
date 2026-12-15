@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Icono from "@/app/components/Icono";
+import { TEMAS_EN_LINEA } from "@/lib/categorias";
 
 /* La tarjeta fija de la guía completa: abre todo bloque de notas del sitio
    (el carrusel del Centro de Recursos, los relacionados de cada nota y el
@@ -10,7 +11,8 @@ export const GUIA = {
   slug: "capacitacion-de-idiomas-para-empresas",
   antetitulo: "Guía completa",
   titulo: "Capacitación de idiomas para empresas",
-  texto: "Nivel por área · proveedor y costos · implementación · ROI · nearshoring",
+  // Los cinco temas en orden, de lib/categorias.ts.
+  texto: TEMAS_EN_LINEA,
   accion: "Leer la guía",
   ruta: "/capacitacion-de-idiomas-para-empresas/",
 };

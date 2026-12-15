@@ -15,6 +15,7 @@ import {
 import styles from "./nota.module.css";
 import { atributosDimension } from "@/lib/dimensiones";
 import { imagenResponsiva } from "@/lib/imagenes";
+import { nombreDeCategoria } from "@/lib/categorias";
 
 const SITIO = "https://s-peak.com";
 
@@ -54,7 +55,7 @@ function datosEstructurados(post: PostRenderizado) {
         dateModified: post.date,
         author: { "@type": "Person", name: post.author },
         publisher: { "@id": `${SITIO}/#organizacion` },
-        articleSection: post.category,
+        articleSection: nombreDeCategoria(post.categorySlug) ?? post.category,
         inLanguage: "es-MX",
         ...(imagen ? { image: imagen } : {}),
       },
@@ -170,7 +171,7 @@ export default async function Nota(props: PageProps<"/[slug]">) {
                   className={styles.metaEnlace}
                   href={`/blog/?categoria=${post.categorySlug}`}
                 >
-                  {post.category}
+                  {nombreDeCategoria(post.categorySlug) ?? post.category}
                 </Link>
               </span>
               <span className={styles.metaItem}>

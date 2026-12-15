@@ -1,4 +1,4 @@
-import { ORDEN_CATEGORIAS, type SlugCategoria } from "@/lib/categorias";
+import { NOMBRE_CATEGORIA, ORDEN_CATEGORIAS, type SlugCategoria } from "@/lib/categorias";
 
 /* Los enlaces del menú del header, compartidos por la navegación en línea y
    por el panel a pantalla completa. */
@@ -80,18 +80,19 @@ export const DIAGNOSTICO_RECURSOS = {
   ruta: "/diagnostico/",
 };
 
-/* El texto y el icono de cada tema. El orden no va aquí: sale de
-   ORDEN_CATEGORIAS (lib/categorias.ts), el mismo de los filtros de /blog/. */
-const TEMAS_POR_CATEGORIA: Record<SlugCategoria, { nombre: string; icono: string }> = {
-  "diagnostico-de-necesidades": { nombre: "Diagnóstico y nivel por área", icono: "diana" },
-  "seleccion-de-proveedor": { nombre: "Elegir proveedor y costos", icono: "balanza" },
-  "implementacion-del-programa": { nombre: "Implementación", icono: "bandera" },
-  "resultados-y-roi": { nombre: "ROI y resultados", icono: "tendencia" },
-  "nearshoring-y-expansion": { nombre: "Nearshoring", icono: "globo" },
+/* El icono de cada tema. El orden y el nombre no van aquí: salen de
+   lib/categorias.ts, los mismos de los filtros de /blog/ y de las tarjetas. */
+const ICONO_POR_CATEGORIA: Record<SlugCategoria, string> = {
+  "diagnostico-de-necesidades": "diana",
+  "seleccion-de-proveedor": "balanza",
+  "implementacion-del-programa": "bandera",
+  "resultados-y-roi": "tendencia",
+  "nearshoring-y-expansion": "globo",
 };
 
 export const TEMAS_RECURSOS = ORDEN_CATEGORIAS.map((slug) => ({
-  ...TEMAS_POR_CATEGORIA[slug],
+  nombre: NOMBRE_CATEGORIA[slug],
+  icono: ICONO_POR_CATEGORIA[slug],
   ruta: `/blog/?categoria=${slug}`,
 }));
 

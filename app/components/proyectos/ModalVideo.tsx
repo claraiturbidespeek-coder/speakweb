@@ -69,6 +69,9 @@ export default function ModalVideo({ id, titulo, abierto, alCerrar }: Props) {
     <dialog
       ref={dialogo}
       className={`sp-modal-overlay ${styles.modalVideo}`}
+      // Lenis detenido cancela los gestos de scroll fuera de un elemento con
+      // este atributo. Ver MenuCompleto.tsx.
+      data-lenis-prevent
       role="dialog"
       aria-modal="true"
       aria-label={nombre}

@@ -610,13 +610,16 @@
 }
 
 /* Arriba, 68px para la X sobre la lista principal; en un submenú, «Volver»
-   ocupa esa franja a la altura de la X. Abajo, aire suficiente para
-   que lo último se vea entero, también sobre la barra del sistema. */
+   ocupa esa franja a la altura de la X. Abajo, 96px más la zona segura del
+   sistema: lo último se ve entero y con aire aunque la barra del navegador
+   quede encima del panel. El panel (.panel) es lo único que se desplaza:
+   ocupa la altura visible, sin overflow oculto ni radio, y nada va fijo al
+   pie ni con sticky. */
 .panelInner {
   position: relative;
   max-width: var(--container-max);
   margin: 0 auto;
-  padding: 68px var(--space-gutter) calc(48px + env(safe-area-inset-bottom));
+  padding: 68px var(--space-gutter) calc(96px + env(safe-area-inset-bottom));
 }
 
 .panelInner[data-detalle="si"] {
@@ -905,32 +908,37 @@
   color: var(--color-red);
 }
 
-/* El diagnóstico: TarjetaDiagnostico del mega menú con `compacta`. Sobre el
-   panel, que ya es navy, va en navy oscuro con un borde fino; el relleno, el
-   título y el botón bajan al tamaño de las filas. El :hover de la tarjeta
-   (sombra y botón más oscuro) solo donde hay cursor: en táctil se pegaba. */
+/* El diagnóstico: TarjetaDiagnostico del mega menú con `compacta`, en una
+   franja baja: antetítulo y título a la izquierda, la flecha en su círculo a
+   la derecha (la de las tarjetas de nota, .sp-post-flecha). Sin texto ni
+   botón. Sobre el panel, que ya es navy, va en navy oscuro con un borde fino.
+   El :hover de la tarjeta (sombra) solo donde hay cursor: en táctil se
+   pegaba. */
 .diagnosticoCompacto {
-  gap: 4px;
-  padding: 16px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 16px;
   background: var(--color-navy-dark);
   border: 1px solid rgba(255, 255, 255, 0.12);
   -webkit-tap-highlight-color: transparent;
 }
 
 .diagnosticoCompacto .recursosTarjetaCabecera {
-  gap: 4px;
+  gap: 2px;
+  min-width: 0;
 }
 
 .diagnosticoCompacto .recursosTarjetaTitulo {
-  font-size: 17px;
+  font-size: 16px;
 }
 
-.diagnosticoCompacto .recursosTarjetaTexto {
-  font-size: 14px;
-}
-
-.diagnosticoCompacto .recursosBoton {
-  margin-top: 8px;
+.diagnosticoFlecha {
+  flex-shrink: 0;
+  color: var(--color-white);
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
 }
 
 .diagnosticoCompacto:active {
@@ -947,9 +955,6 @@
     box-shadow: none;
   }
 
-  .diagnosticoCompacto:hover .recursosBoton {
-    background: var(--color-red);
-  }
 }
 
 .oculto {
