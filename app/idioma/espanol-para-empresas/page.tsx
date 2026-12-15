@@ -2,6 +2,7 @@
 
 import AnimacionesEntrada from "@/app/components/AnimacionesEntrada";
 import BandaLogos from "@/app/components/BandaLogos";
+import EnlaceNota from "@/app/components/EnlaceNota";
 import CentroDeRecursos from "@/app/components/CentroDeRecursos";
 import CasosDeExito from "@/app/components/proyectos/CasosDeExito";
 import FranjaIdiomas from "@/app/components/FranjaIdiomas";
@@ -245,7 +246,7 @@ export default function Page() {
           1. ¿Cómo sé que de verdad funciona? ¿Qué recibe Recursos Humanos?
           <span className="sp-faq-icono">+</span>
         </summary>
-        <div className="sp-faq-respuesta">Cada programa avanza por Sprints, 26 horas enfocadas en un dominio del puesto, que cierran con evidencia real (una junta con el equipo, un recorrido por piso, una llamada con un proveedor), evaluada con rúbrica y documentada en una <strong>Tarjeta de Resultados</strong> que usted presenta a Dirección. Cada participante avanza por dominio comprobado, no por horas cursadas. <em>Solicite una propuesta y le mostramos un ejemplo de Tarjeta.</em></div>
+        <div className="sp-faq-respuesta">Cada programa avanza por Sprints, 26 horas enfocadas en un dominio del puesto, que cierran con evidencia real (una junta con el equipo, un recorrido por piso, una llamada con un proveedor), evaluada con rúbrica y documentada en una <strong>Tarjeta de Resultados</strong> que usted presenta a Dirección. Cada participante <EnlaceNota nota="blog-errores-cursos-idiomas-empresas">avanza por dominio comprobado, no por horas cursadas</EnlaceNota>. <em>Solicite una propuesta y le mostramos un ejemplo de Tarjeta.</em></div>
       </details>
       {/* TODO (datos): la respuesta 2 de la landing de inglés cita una
           referencia de tiempo para pasar de B1 a B2. Esa cifra es del programa

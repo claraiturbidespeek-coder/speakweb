@@ -2,6 +2,7 @@
 
 import AnimacionesEntrada from "@/app/components/AnimacionesEntrada";
 import BandaLogos from "@/app/components/BandaLogos";
+import EnlaceNota from "@/app/components/EnlaceNota";
 import CentroDeRecursos from "@/app/components/CentroDeRecursos";
 import CasosDeExito from "@/app/components/proyectos/CasosDeExito";
 import FranjaIdiomas from "@/app/components/FranjaIdiomas";
@@ -149,7 +150,7 @@ export default function Page() {
     <div className={`${styles.areasLeft} reveal`}>
       <div className="sp-eyebrow">Inglés de negocios</div>
       <h2>Prepare a su talento con un programa de inglés para el mercado global</h2>
-      <p>Cada departamento enfrenta retos distintos en inglés: ventas negocia, finanzas reporta a casa matriz, operaciones coordina con proveedores. Por eso cada programa de inglés empresarial <strong>se adapta al rol y al contexto real del puesto</strong>. Medimos el avance con <strong>indicadores verificables</strong> y entregamos reportes que le permiten <strong>decidir sobre su inversión</strong>.</p>
+      <p>Cada departamento enfrenta retos distintos en inglés: ventas negocia, finanzas reporta a casa matriz, operaciones coordina con proveedores. Por eso cada programa de inglés empresarial <strong><EnlaceNota nota="como-implementar-capacitacion-en-ingles-empresas">se adapta al rol y al contexto real del puesto</EnlaceNota></strong>. Medimos el avance con <strong>indicadores verificables</strong> y entregamos reportes que le permiten <strong>decidir sobre su inversión</strong>.</p>
       <button className="sp-btn sp-btn--rojo" onClick={abrir}>Solicite una Cotización</button>
     </div>
   </div>
@@ -164,7 +165,7 @@ export default function Page() {
       El inglés es el idioma con el que más nos buscan, porque es el estándar de
       la mayoría de las operaciones internacionales. Pero si su equipo trata con
       Brasil, Alemania, Francia o Italia, capacitamos en{" "}
-      <strong>la lengua que realmente usa esa relación</strong>. En el
+      <strong><EnlaceNota nota="mejores-idiomas-para-empresas">la lengua que realmente usa esa relación</EnlaceNota></strong>. En el
       diagnóstico definimos cuál.
     </>
   }
@@ -203,7 +204,7 @@ export default function Page() {
     <div className={`${styles.procesoLeft} reveal`}>
       <div className="sp-eyebrow">El método <span className={styles.marca}>S-Peak</span></div>
       <h2>5 razones por las que las empresas líderes en México eligen <span className={styles.marca}>S-Peak</span></h2>
-      <p className={styles.procesoIntro}>El inglés de un curso general no alcanza para negociar, reportar y presentar en el puesto. Así es como <strong>S-Peak</strong> cierra esa brecha.</p>
+      <p className={styles.procesoIntro}><EnlaceNota nota="blog-errores-cursos-idiomas-empresas">El inglés de un curso general no alcanza</EnlaceNota> para negociar, reportar y presentar en el puesto. Así es como <strong>S-Peak</strong> cierra esa brecha.</p>
     </div>
     <div className="reveal">
       <CicloMetodo pasos={PASOS} />
@@ -263,7 +264,7 @@ export default function Page() {
           5. ¿Qué pasa si un colaborador falta, se rezaga o deja la empresa?
           <span className="sp-faq-icono">+</span>
         </summary>
-        <div className="sp-faq-respuesta">Cubierto en los tres casos. Si falta, le enviamos la grabación y los temas para que no pierda el ritmo. Si se rezaga, lo detectamos a tiempo y ajustamos. Y si deja la empresa, reasignamos su lugar a otro colaborador del mismo dominio, <strong>sin perder lo invertido</strong>. <em>Lo dejamos definido en la propuesta desde el inicio.</em></div>
+        <div className="sp-faq-respuesta">Cubierto en los tres casos. Si falta, le enviamos la grabación y los temas para que no pierda el ritmo. <EnlaceNota nota="capacitacion-personal-programa-idiomas">Si se rezaga, lo detectamos a tiempo y ajustamos</EnlaceNota>. Y si deja la empresa, reasignamos su lugar a otro colaborador del mismo dominio, <strong>sin perder lo invertido</strong>. <em>Lo dejamos definido en la propuesta desde el inicio.</em></div>
       </details>
       <details className="sp-faq-item" name="faq-ingles">
         <summary className="sp-faq-pregunta">
@@ -277,7 +278,7 @@ export default function Page() {
           7. ¿Cuánto cuesta y cómo se cobra?
           <span className="sp-faq-icono">+</span>
         </summary>
-        <div className="sp-faq-respuesta">Se cotiza <strong>por grupo completo, no por persona</strong>. Cada grupo es de 1 a 10 colaboradores; si son más, armamos varios grupos. A más participantes, menor el costo por colaborador. La frecuencia (sesiones por semana) define el ritmo de avance y la inversión mensual; más sesiones significan avanzar más rápido, no pagar más caro por hora. Por eso no manejamos precio de lista: armamos la propuesta según cómo opere su empresa. <em>Solicite su cotización y le damos el número para su caso.</em></div>
+        <div className="sp-faq-respuesta">Se cotiza <strong><EnlaceNota nota="blog-ingles-corporativo-mexico-precio">por grupo completo, no por persona</EnlaceNota></strong>. Cada grupo es de 1 a 10 colaboradores; si son más, armamos varios grupos. A más participantes, menor el costo por colaborador. La frecuencia (sesiones por semana) define el ritmo de avance y la inversión mensual; más sesiones significan avanzar más rápido, no pagar más caro por hora. Por eso no manejamos precio de lista: armamos la propuesta según cómo opere su empresa. <em>Solicite su cotización y le damos el número para su caso.</em></div>
       </details>
       <details className="sp-faq-item" name="faq-ingles">
         <summary className="sp-faq-pregunta">

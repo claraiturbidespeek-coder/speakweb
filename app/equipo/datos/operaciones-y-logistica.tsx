@@ -1,3 +1,4 @@
+import EnlaceNota from "@/app/components/EnlaceNota";
 import { IDIOMAS, type DatosEquipo } from "../tipos";
 
 /* Contenido de /equipo/operaciones-y-logistica/, del documento del cliente.
@@ -273,10 +274,13 @@ const datos: DatosEquipo = {
       {
         pregunta:
           "¿Enseñan vocabulario técnico específico (calidad, automotriz, comercio exterior, aduanas)?",
-        respuesta:
-          "Sí. Sustituimos los libros genéricos por terminología específica de su proceso: estándares de calidad, sector automotriz, comercio internacional y documentación aduanal.",
+        respuesta: (
+          <>
+            Sí. Sustituimos los libros genéricos por terminología específica de su proceso: estándares de calidad, sector automotriz, comercio internacional y documentación aduanal. En una operación de nearshoring, no unificar esa terminología con el cliente es uno de los <EnlaceNota nota="errores-comunicacion-nearshoring-en-mexico">errores de comunicación más frecuentes del primer año</EnlaceNota>.
+          </>
+        ),
         respuestaPlana:
-          "Sí. Sustituimos los libros genéricos por terminología específica de su proceso: estándares de calidad, sector automotriz, comercio internacional y documentación aduanal.",
+          "Sí. Sustituimos los libros genéricos por terminología específica de su proceso: estándares de calidad, sector automotriz, comercio internacional y documentación aduanal. En una operación de nearshoring, no unificar esa terminología con el cliente es uno de los errores de comunicación más frecuentes del primer año.",
       },
       {
         pregunta:
@@ -296,8 +300,11 @@ const datos: DatosEquipo = {
       {
         pregunta:
           "¿Trabajan tanto con plantas de manufactura como con áreas de logística y comercio exterior?",
-        respuesta:
-          "Sí. Capacitamos a personal de planta, calidad y producción, así como a equipos de cadena de suministro, logística y comercio exterior, alineando el programa tras el diagnóstico inicial.",
+        respuesta: (
+          <>
+            Sí. Capacitamos a personal de planta, calidad y producción, así como a equipos de cadena de suministro, logística y comercio exterior, <EnlaceNota nota="capacitacion-idiomas-personalizada">alineando el programa tras el diagnóstico inicial</EnlaceNota>.
+          </>
+        ),
         respuestaPlana:
           "Sí. Capacitamos a personal de planta, calidad y producción, así como a equipos de cadena de suministro, logística y comercio exterior, alineando el programa tras el diagnóstico inicial.",
       },

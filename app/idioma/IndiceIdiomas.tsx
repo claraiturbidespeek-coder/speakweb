@@ -2,6 +2,7 @@
 
 import AnimacionesEntrada from "@/app/components/AnimacionesEntrada";
 import BandaLogos from "@/app/components/BandaLogos";
+import EnlaceNota from "@/app/components/EnlaceNota";
 import CentroDeRecursos from "@/app/components/CentroDeRecursos";
 import CasosDeExito from "@/app/components/proyectos/CasosDeExito";
 import Icono from "@/app/components/Icono";
@@ -85,12 +86,13 @@ export default function IndiceIdiomas() {
   const { abrir } = useContacto();
   const landing = useModoLanding();
 
-  /* Los idiomas que nombra la segunda pregunta enlazan a su página, salvo en
-     modo landing, que no ofrece salidas: ahí quedan como texto, igual que las
-     tarjetas de la sección de idiomas. */
+  /* Los idiomas que nombra la segunda pregunta enlazan a su página, con el
+     estilo de enlace en texto del sitio (.sp-enlace-texto), el mismo de los
+     enlaces a notas. En modo landing, que no ofrece salidas, quedan como
+     texto, igual que las tarjetas de la sección de idiomas. */
   const enlaceFaq = (ruta: string, texto: string) =>
     landing ? texto : (
-      <Link className={indice.faqEnlace} href={ruta}>
+      <Link className="sp-enlace-texto" href={ruta}>
         {texto}
       </Link>
     );
@@ -166,7 +168,7 @@ export default function IndiceIdiomas() {
   <div className="sp-seccion-top reveal">
     <div className="sp-eyebrow" style={{ justifyContent: "center" }}>Idiomas</div>
     <h2>Inglés, francés, alemán, italiano, portugués y español para empresas</h2>
-    <p>Cada programa se diseña para el idioma que su operación realmente usa: inglés para la mayoría de las relaciones internacionales; francés, alemán, italiano o portugués cuando su equipo trabaja con esos mercados, y español para los colaboradores extranjeros que se integran a su operación en México. Si su empresa necesita más de un idioma, los coordinamos con la misma metodología, el mismo seguimiento y los mismos reportes para Dirección.</p>
+    <p>Cada programa se diseña para el idioma que su operación realmente usa: inglés para la mayoría de las relaciones internacionales; francés, alemán, italiano o portugués cuando su equipo trabaja con esos mercados, y español para los colaboradores extranjeros que se integran a su operación en México. Si su empresa <EnlaceNota nota="capacitacion-de-idiomas-para-empresas">necesita más de un idioma</EnlaceNota>, los coordinamos con la misma metodología, el mismo seguimiento y los mismos reportes para Dirección.</p>
   </div>
   <ul className={`sp-inner ${indice.idiomas} reveal`}>
     {ENLACES_IDIOMAS.map((e) => {
@@ -216,7 +218,7 @@ export default function IndiceIdiomas() {
     <div className={`${styles.areasLeft} reveal`}>
       <div className="sp-eyebrow">Idioma de negocios</div>
       <h2>Prepare a su talento con un programa de idiomas para el mercado global</h2>
-      <p>Cada departamento enfrenta retos distintos en otro idioma: ventas negocia, finanzas reporta a casa matriz, operaciones coordina con proveedores. Por eso cada programa <strong>se adapta al rol, al idioma y al contexto real del puesto</strong>. Medimos el avance con <strong>indicadores verificables</strong> y entregamos reportes que le permiten <strong>decidir sobre su inversión</strong>.</p>
+      <p>Cada departamento enfrenta retos distintos en otro idioma: ventas negocia, finanzas reporta a casa matriz, operaciones coordina con proveedores. Por eso cada programa <strong>se adapta al rol, al idioma y al contexto real del puesto</strong>. Medimos el avance con <strong>indicadores verificables</strong> y entregamos reportes que le permiten <strong><EnlaceNota nota="roi-capacitacion-idiomas">decidir sobre su inversión</EnlaceNota></strong>.</p>
       <button className="sp-btn sp-btn--rojo" onClick={abrir}>Solicite una Cotización</button>
     </div>
   </div>
@@ -254,7 +256,7 @@ export default function IndiceIdiomas() {
     <div className={`${styles.procesoLeft} reveal`}>
       <div className="sp-eyebrow">El método <span className={styles.marca}>S-Peak</span></div>
       <h2>5 razones por las que las empresas líderes en México eligen <span className={styles.marca}>S-Peak</span></h2>
-      <p className={styles.procesoIntro}>Lo que se aprende en un curso general de idiomas no alcanza para negociar, reportar y presentar en el puesto. Así es como <strong>S-Peak</strong> cierra esa brecha.</p>
+      <p className={styles.procesoIntro}>Lo que se aprende en <EnlaceNota nota="blog-clases-idiomas-empresas-proveedor">un curso general de idiomas</EnlaceNota> no alcanza para negociar, reportar y presentar en el puesto. Así es como <strong>S-Peak</strong> cierra esa brecha.</p>
     </div>
     <div className="reveal">
       <CicloMetodo pasos={PASOS} />
@@ -300,14 +302,14 @@ export default function IndiceIdiomas() {
           3. ¿En qué cambia el programa de un idioma a otro?
           <span className="sp-faq-icono">+</span>
         </summary>
-        <div className="sp-faq-respuesta">El método es el mismo; lo que cambia es el contexto. Cada programa se ancla a las situaciones reales en que su equipo usa ese idioma: la casa matriz, los clientes, los proveedores o la planta con la que trabaja. Por eso el diagnóstico define tanto el idioma como el contenido de cada Sprint.</div>
+        <div className="sp-faq-respuesta">El método es el mismo; lo que cambia es el contexto. <EnlaceNota nota="capacitacion-idiomas-personalizada">Cada programa se ancla a las situaciones reales en que su equipo usa ese idioma</EnlaceNota>: la casa matriz, los clientes, los proveedores o la planta con la que trabaja. Por eso el diagnóstico define tanto el idioma como el contenido de cada Sprint.</div>
       </details>
       <details className="sp-faq-item" name="faq-indice">
         <summary className="sp-faq-pregunta">
           4. ¿Cómo sé que de verdad funciona? ¿Qué recibe Recursos Humanos?
           <span className="sp-faq-icono">+</span>
         </summary>
-        <div className="sp-faq-respuesta">Cada programa avanza por Sprints, 26 horas enfocadas en un dominio del puesto, que cierran con evidencia real (una simulación, un correo, una presentación), evaluada con rúbrica y documentada en una <strong>Tarjeta de Resultados</strong> que usted presenta a Dirección. Su equipo avanza por dominio comprobado, no por horas cursadas. <em>Solicite una propuesta y le mostramos un ejemplo de Tarjeta.</em></div>
+        <div className="sp-faq-respuesta">Cada programa avanza por Sprints, 26 horas enfocadas en un dominio del puesto, que cierran con evidencia real (una simulación, un correo, una presentación), evaluada con rúbrica y documentada en una <strong>Tarjeta de Resultados</strong> que usted presenta a Dirección. Su equipo <EnlaceNota nota="blog-errores-cursos-idiomas-empresas">avanza por dominio comprobado, no por horas cursadas</EnlaceNota>. <em>Solicite una propuesta y le mostramos un ejemplo de Tarjeta.</em></div>
       </details>
       <details className="sp-faq-item" name="faq-indice">
         <summary className="sp-faq-pregunta">
@@ -342,7 +344,7 @@ export default function IndiceIdiomas() {
           9. ¿Cómo encaja el programa sin frenar la operación?
           <span className="sp-faq-icono">+</span>
         </summary>
-        <div className="sp-faq-respuesta">Las sesiones se agendan en los horarios que le convengan a su equipo, en la modalidad que elija: en sus instalaciones, en línea en vivo o híbrida. Y como la operación trae imprevistos, manejamos reposición ágil: si se atraviesa una junta o una urgencia, <strong>la sesión se repone sin trámites</strong>, para que el avance no se detenga. <em>Cuéntenos cómo opera su equipo.</em></div>
+        <div className="sp-faq-respuesta">Las sesiones se agendan en los horarios que le convengan a su equipo, en la modalidad que elija: <EnlaceNota nota="modalidad-capacitacion-idiomas-empresas">en sus instalaciones, en línea en vivo o híbrida</EnlaceNota>. Y como la operación trae imprevistos, manejamos reposición ágil: si se atraviesa una junta o una urgencia, <strong>la sesión se repone sin trámites</strong>, para que el avance no se detenga. <em>Cuéntenos cómo opera su equipo.</em></div>
       </details>
       <details className="sp-faq-item" name="faq-indice">
         <summary className="sp-faq-pregunta">

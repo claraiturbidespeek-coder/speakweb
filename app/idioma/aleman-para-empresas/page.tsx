@@ -2,6 +2,7 @@
 
 import AnimacionesEntrada from "@/app/components/AnimacionesEntrada";
 import BandaLogos from "@/app/components/BandaLogos";
+import EnlaceNota from "@/app/components/EnlaceNota";
 import CentroDeRecursos from "@/app/components/CentroDeRecursos";
 import CasosDeExito from "@/app/components/proyectos/CasosDeExito";
 import FranjaIdiomas from "@/app/components/FranjaIdiomas";
@@ -81,7 +82,7 @@ export default function Page() {
     <div>
       <div className="sp-etiqueta">Alemán corporativo · México</div>
       <h1><strong>Cursos de alemán para empresas</strong> con matriz o cliente en Alemania.</h1>
-      <p className="sp-hero-sub">Cuando la auditoría llega de Stuttgart, la especificación viene en alemán y el corporativo espera el reporte en su idioma, el inglés de en medio deja de alcanzar. En <strong>S-Peak</strong> diseñamos programas de alemán para empresas por puesto, para que sus colaboradores <strong>reporten, sustenten y coordinen</strong> directamente en alemán, con seguimiento continuo y evidencia verificable del avance.</p>
+      <p className="sp-hero-sub">Cuando la auditoría llega de Stuttgart, la especificación viene en alemán y el corporativo espera el reporte en su idioma, <EnlaceNota nota="aprender-idiomas-nearshoring-mexico">el inglés de en medio deja de alcanzar</EnlaceNota>. En <strong>S-Peak</strong> diseñamos programas de alemán para empresas por puesto, para que sus colaboradores <strong>reporten, sustenten y coordinen</strong> directamente en alemán, con seguimiento continuo y evidencia verificable del avance.</p>
       <div className={styles.fakeForm} onClick={abrir} role="button" tabIndex={0}>
         <span className={styles.fakeFormIcon}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
@@ -160,7 +161,7 @@ export default function Page() {
       auditoría o un cliente alemán de por medio. Pero pocas plantas tratan con
       una sola geografía: cuando el mismo equipo también reporta a Estados
       Unidos, Francia o Brasil, capacitamos en{" "}
-      <strong>la lengua que realmente usa cada relación</strong>. En el
+      <strong><EnlaceNota nota="mejores-idiomas-para-empresas">la lengua que realmente usa cada relación</EnlaceNota></strong>. En el
       diagnóstico definimos cuáles.
     </>
   }
@@ -242,7 +243,7 @@ export default function Page() {
           1. ¿Cómo sé que de verdad funciona? ¿Qué recibe Recursos Humanos?
           <span className="sp-faq-icono">+</span>
         </summary>
-        <div className="sp-faq-respuesta">Cada programa avanza por Sprints, 26 horas enfocadas en un dominio del puesto, que cierran con evidencia real (una simulación, un correo, una presentación), evaluada con rúbrica y documentada en una <strong>Tarjeta de Resultados</strong> que usted presenta a Dirección. Su equipo avanza por dominio comprobado, no por horas cursadas. <em>Solicite una propuesta y le mostramos un ejemplo de Tarjeta.</em></div>
+        <div className="sp-faq-respuesta">Cada programa avanza por Sprints, 26 horas enfocadas en un dominio del puesto, que cierran con evidencia real (una simulación, un correo, una presentación), evaluada con rúbrica y documentada en una <strong>Tarjeta de Resultados</strong> que usted presenta a Dirección. Su equipo <EnlaceNota nota="blog-errores-cursos-idiomas-empresas">avanza por dominio comprobado, no por horas cursadas</EnlaceNota>. <em>Solicite una propuesta y le mostramos un ejemplo de Tarjeta.</em></div>
       </details>
       {/* TODO (datos): la respuesta 2 de la landing de inglés cita una
           referencia de tiempo para pasar de B1 a B2. Esa cifra es del programa

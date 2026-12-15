@@ -1,3 +1,4 @@
+import EnlaceNota from "@/app/components/EnlaceNota";
 import { IDIOMAS, type DatosEquipo } from "../tipos";
 
 /* Contenido de /equipo/atencion-a-clientes/, del documento del cliente.
@@ -298,8 +299,11 @@ const datos: DatosEquipo = {
       {
         icono: "diana",
         titulo: "Diseñado para la operación de atención",
-        texto:
-          "Sin cursos genéricos; entrenamos llamadas, soporte técnico, seguimiento y gestión de quejas, que son los escenarios donde realmente se retiene al cliente.",
+        texto: (
+          <>
+            <EnlaceNota nota="capacitacion-idiomas-personalizada">Sin cursos genéricos</EnlaceNota>; entrenamos llamadas, soporte técnico, seguimiento y gestión de quejas, que son los escenarios donde realmente se retiene al cliente.
+          </>
+        ),
       },
       {
         icono: "reloj",

@@ -1,3 +1,4 @@
+import EnlaceNota from "@/app/components/EnlaceNota";
 import { IDIOMAS, type DatosEquipo } from "../tipos";
 
 /* Contenido de /equipo/directivos/, del documento del cliente.
@@ -293,8 +294,11 @@ const datos: DatosEquipo = {
       {
         pregunta:
           "¿En cuánto tiempo un director estará listo para conducir reuniones en otro idioma?",
-        respuesta:
-          "Depende del nivel inicial. Avanzar de un nivel intermedio (B1) a uno apto para juntas y negociaciones (B2) toma de 6 a 9 meses. Desde un nivel básico (A2), el plazo requerido es de 12 a 18 meses.",
+        respuesta: (
+          <>
+            Depende del nivel inicial. Avanzar de un nivel intermedio (B1) a <EnlaceNota nota="blog-nivel-ingles-empresas-areas">uno apto para juntas y negociaciones</EnlaceNota> (B2) toma de 6 a 9 meses. Desde un nivel básico (A2), el plazo requerido es de 12 a 18 meses.
+          </>
+        ),
         respuestaPlana:
           "Depende del nivel inicial. Avanzar de un nivel intermedio (B1) a uno apto para juntas y negociaciones (B2) toma de 6 a 9 meses. Desde un nivel básico (A2), el plazo requerido es de 12 a 18 meses.",
       },
@@ -307,10 +311,13 @@ const datos: DatosEquipo = {
       },
       {
         pregunta: "¿Pueden trabajar con un solo directivo o solo con grupos?",
-        respuesta:
-          "Ambos. Diseñamos programas de coaching ejecutivo individual (1-a-1) o cursos grupales para mandos directivos con un límite de 10 participantes por sesión.",
+        respuesta: (
+          <>
+            Ambos. Diseñamos programas de coaching ejecutivo individual (1-a-1) o cursos grupales para mandos directivos con un límite de 10 participantes por sesión. Además, cuando la dirección participa, es más fácil <EnlaceNota nota="capacitacion-idiomas-cultura-corporativa">integrar los idiomas en la cultura de toda la empresa</EnlaceNota>.
+          </>
+        ),
         respuestaPlana:
-          "Ambos. Diseñamos programas de coaching ejecutivo individual (1-a-1) o cursos grupales para mandos directivos con un límite de 10 participantes por sesión.",
+          "Ambos. Diseñamos programas de coaching ejecutivo individual (1-a-1) o cursos grupales para mandos directivos con un límite de 10 participantes por sesión. Además, cuando la dirección participa, es más fácil integrar los idiomas en la cultura de toda la empresa.",
       },
       {
         pregunta: "¿Qué idiomas ofrecen para la dirección?",
@@ -345,8 +352,11 @@ const datos: DatosEquipo = {
       {
         pregunta:
           "¿Cómo garantizan que un directivo con poco tiempo realmente avance?",
-        respuesta:
-          "Diseñamos el plan en torno a su agenda con monitoreo proactivo. Ante ausencias consecutivas, notificamos a la empresa para reajustar las sesiones y proteger la inversión. El enfoque práctico en su día a día asegura un avance constante.",
+        respuesta: (
+          <>
+            <EnlaceNota nota="como-aprende-ingles-un-ejecutivo-ocupado-metodologia-tiempos-y-expectativas-reales">Diseñamos el plan en torno a su agenda</EnlaceNota> con monitoreo proactivo. Ante ausencias consecutivas, notificamos a la empresa para reajustar las sesiones y proteger la inversión. El enfoque práctico en su día a día asegura un avance constante.
+          </>
+        ),
         respuestaPlana:
           "Diseñamos el plan en torno a su agenda con monitoreo proactivo. Ante ausencias consecutivas, notificamos a la empresa para reajustar las sesiones y proteger la inversión. El enfoque práctico en su día a día asegura un avance constante.",
       },

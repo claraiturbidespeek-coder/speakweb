@@ -1,3 +1,4 @@
+import EnlaceNota from "@/app/components/EnlaceNota";
 import { IDIOMAS, type DatosEquipo } from "../tipos";
 
 /* Contenido de /equipo/tecnologia-e-ingenieria/, del documento del cliente.
@@ -284,10 +285,13 @@ const datos: DatosEquipo = {
       },
       {
         pregunta: "¿Enseñan vocabulario técnico específico?",
-        respuesta:
-          "Trabajamos el vocabulario funcional con que su equipo coordina y comunica: reuniones de proyecto, reportes de avance, coordinación con proveedores, comunicación con casa matriz. El vocabulario propio de su tecnología o disciplina lo afinamos en el diagnóstico, con el contexto que su equipo aporta. No enseñamos el contenido técnico de la especialidad, que es competencia de su equipo.",
+        respuesta: (
+          <>
+            Trabajamos el vocabulario funcional con que su equipo coordina y comunica: reuniones de proyecto, reportes de avance, coordinación con proveedores, comunicación con casa matriz. El vocabulario propio de su tecnología o disciplina lo afinamos en el diagnóstico, con el contexto que su equipo aporta. En proyectos de nearshoring, no unificar ese vocabulario entre equipos es uno de los <EnlaceNota nota="errores-comunicacion-nearshoring-en-mexico">errores de comunicación más frecuentes del primer año</EnlaceNota>. No enseñamos el contenido técnico de la especialidad, que es competencia de su equipo.
+          </>
+        ),
         respuestaPlana:
-          "Trabajamos el vocabulario funcional con que su equipo coordina y comunica: reuniones de proyecto, reportes de avance, coordinación con proveedores, comunicación con casa matriz. El vocabulario propio de su tecnología o disciplina lo afinamos en el diagnóstico, con el contexto que su equipo aporta. No enseñamos el contenido técnico de la especialidad, que es competencia de su equipo.",
+          "Trabajamos el vocabulario funcional con que su equipo coordina y comunica: reuniones de proyecto, reportes de avance, coordinación con proveedores, comunicación con casa matriz. El vocabulario propio de su tecnología o disciplina lo afinamos en el diagnóstico, con el contexto que su equipo aporta. En proyectos de nearshoring, no unificar ese vocabulario entre equipos es uno de los errores de comunicación más frecuentes del primer año. No enseñamos el contenido técnico de la especialidad, que es competencia de su equipo.",
       },
       {
         pregunta:
@@ -295,8 +299,7 @@ const datos: DatosEquipo = {
         respuesta: (
           <>
             Depende del nivel de partida. Un colaborador con nivel A2 tarda
-            entre <strong>12 y 18 meses</strong> en alcanzar B2 (suficiente para
-            reuniones de proyecto y coordinación). Un equipo que parte de B1
+            entre <strong>12 y 18 meses</strong> en alcanzar B2 (<EnlaceNota nota="blog-nivel-ingles-empresas-areas">suficiente para reuniones de proyecto y coordinación</EnlaceNota>). Un equipo que parte de B1
             puede llegar a B2 en 6 a 9 meses con sesiones enfocadas. Reportamos
             avance con evidencias comprobables.
           </>
@@ -314,8 +317,11 @@ const datos: DatosEquipo = {
       {
         pregunta:
           "¿Trabajan con equipos de TI y también con equipos de ingeniería?",
-        respuesta:
-          "Sí. Formamos a equipos de desarrollo, datos, infraestructura y soporte, y a equipos de ingeniería de producto, proceso y proyecto. En el diagnóstico enfocamos el programa según con quién coordina cada equipo.",
+        respuesta: (
+          <>
+            Sí. Formamos a equipos de desarrollo, datos, infraestructura y soporte, y a equipos de ingeniería de producto, proceso y proyecto. En el diagnóstico <EnlaceNota nota="capacitacion-idiomas-personalizada">enfocamos el programa según con quién coordina cada equipo</EnlaceNota>.
+          </>
+        ),
         respuestaPlana:
           "Sí. Formamos a equipos de desarrollo, datos, infraestructura y soporte, y a equipos de ingeniería de producto, proceso y proyecto. En el diagnóstico enfocamos el programa según con quién coordina cada equipo.",
       },

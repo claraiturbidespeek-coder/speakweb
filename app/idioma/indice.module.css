@@ -54,11 +54,6 @@
   color: var(--color-muted);
 }
 
-/* Los enlaces a cada idioma en la respuesta de la pregunta 2. */
-.faqEnlace {
-  text-decoration: underline;
-}
-
 .bandera {
   flex-shrink: 0;
   width: 40px;

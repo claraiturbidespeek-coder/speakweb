@@ -844,6 +844,25 @@
   opacity: 1;
 }
 
+/* ========== Enlace en el texto ==========
+   El enlace dentro de un párrafo o de una respuesta, como los del cuerpo de
+   las notas y los de las respuestas de .sp-faq-bloque: rojo y subrayado,
+   porque base.css deja los enlaces sin subrayado y con el color del texto.
+   Lo usan los enlaces a notas de las páginas de /idioma/ y /equipo/
+   (EnlaceNota.tsx) y los enlaces a cada idioma de la segunda pregunta de
+   /idioma/ (IndiceIdiomas.tsx). Sobre fondo navy (la franja de idiomas) va en blanco, como
+   .sp-franja-todos: el rojo no da contraste ahí. */
+.sp-enlace-texto {
+  color: var(--color-red);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: color var(--transition-fast);
+}
+
+.sp-enlace-texto:hover {
+  color: var(--color-red-dark);
+}
+
 /* ========== Franja de idiomas ==========
    La banda azul con las lenguas en pastillas, al pie de la sección de
    competencias. Las siete páginas de Soluciones por Equipo la llevan, y es
@@ -908,6 +927,11 @@
 }
 
 /* El enlace al índice de idiomas, en su propia línea debajo de las píldoras. */
+.sp-franja .sp-enlace-texto,
+.sp-franja .sp-enlace-texto:hover {
+  color: var(--color-white);
+}
+
 .sp-franja-todos {
   flex-basis: 100%;
   margin-top: 6px;

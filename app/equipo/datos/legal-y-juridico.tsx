@@ -1,3 +1,4 @@
+import EnlaceNota from "@/app/components/EnlaceNota";
 import { IDIOMAS, type DatosEquipo } from "../tipos";
 
 /* Contenido de /equipo/legal-y-juridico/, del documento del cliente.
@@ -245,8 +246,11 @@ const datos: DatosEquipo = {
       {
         icono: "diana",
         titulo: "Idioma de negocios, no curso general",
-        texto:
-          "No adaptamos un curso de conversación. Trabajamos el idioma con que su equipo legal coordina con corporativo y despachos. No enseñamos derecho ni redacción jurídica: su equipo ya tiene el criterio legal.",
+        texto: (
+          <>
+            No adaptamos un curso de conversación. <EnlaceNota nota="capacitacion-idiomas-personalizada">Trabajamos el idioma con que su equipo legal coordina con corporativo y despachos</EnlaceNota>. No enseñamos derecho ni redacción jurídica: su equipo ya tiene el criterio legal.
+          </>
+        ),
       },
       {
         icono: "escudo",

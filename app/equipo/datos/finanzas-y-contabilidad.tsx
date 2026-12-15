@@ -1,3 +1,4 @@
+import EnlaceNota from "@/app/components/EnlaceNota";
 import { IDIOMAS, type DatosEquipo } from "../tipos";
 
 /* Contenido de /equipo/finanzas-y-contabilidad/, del documento del cliente.
@@ -314,8 +315,11 @@ const datos: DatosEquipo = {
       },
       {
         pregunta: "¿Trabajan con el área de contabilidad, control y tesorería?",
-        respuesta:
-          "Sí. Capacitamos a colaboradores de contabilidad, contraloría, tesorería y planeación financiera. El enfoque es el idioma de negocios con que se comunican y reportan, no el lenguaje técnico de cada especialidad. En el diagnóstico ajustamos el vocabulario según con quién interactúa cada equipo: corporativo, auditores o casa matriz.",
+        respuesta: (
+          <>
+            Sí. Capacitamos a colaboradores de contabilidad, contraloría, tesorería y planeación financiera. El enfoque es el idioma de negocios con que se comunican y reportan, no el lenguaje técnico de cada especialidad. En el diagnóstico <EnlaceNota nota="capacitacion-idiomas-personalizada">ajustamos el vocabulario según con quién interactúa cada equipo</EnlaceNota>: corporativo, auditores o casa matriz.
+          </>
+        ),
         respuestaPlana:
           "Sí. Capacitamos a colaboradores de contabilidad, contraloría, tesorería y planeación financiera. El enfoque es el idioma de negocios con que se comunican y reportan, no el lenguaje técnico de cada especialidad. En el diagnóstico ajustamos el vocabulario según con quién interactúa cada equipo: corporativo, auditores o casa matriz.",
       },

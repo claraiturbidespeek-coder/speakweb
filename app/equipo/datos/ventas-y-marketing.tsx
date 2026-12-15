@@ -1,3 +1,4 @@
+import EnlaceNota from "@/app/components/EnlaceNota";
 import { IDIOMAS, type DatosEquipo } from "../tipos";
 
 /* Contenido de /equipo/ventas-y-marketing/, la referencia de diseño.
@@ -284,7 +285,7 @@ const datos: DatosEquipo = {
         respuesta: (
           <>
             Depende del nivel de partida. En promedio, pasar de un nivel al
-            siguiente (por ejemplo, de B1 a B2, el nivel apto para negociar)
+            siguiente (por ejemplo, de B1 a B2, <EnlaceNota nota="blog-nivel-ingles-empresas-areas">el nivel apto para negociar</EnlaceNota>)
             toma <strong>alrededor de 9 meses</strong> con dos sesiones
             semanales de hora y media.{" "}
             <strong>
@@ -344,7 +345,7 @@ const datos: DatosEquipo = {
             y revisar textos de campaña, dar briefs a agencias o proveedores en
             el extranjero, y adaptar mensajes a otro mercado sin traducir
             literal. El programa se arma{" "}
-            <strong>según la función de cada colaborador.</strong>{" "}
+            <strong><EnlaceNota nota="capacitacion-idiomas-personalizada">según la función de cada colaborador</EnlaceNota>.</strong>{" "}
             <strong>
               Cuéntenos cómo trabaja su equipo y lo armamos a la medida.
             </strong>
