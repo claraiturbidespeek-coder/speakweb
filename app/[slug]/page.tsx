@@ -35,12 +35,15 @@ const SITIO = "https://s-peak.com";
    fecha de modificación: no se inventa una posterior, que le diría a Google que
    el contenido se revisó cuando no es cierto.
 
-   La miga de pan lleva tres escalones —Inicio › Centro de Recursos › la nota—
-   y no cuatro: el nivel de categoría existe como ruta, pero hoy es un esqueleto
-   con noindex, y una miga no debe apuntar a una página que pedimos no indexar. */
+   La miga de pan de una nota lleva cuatro escalones —Inicio › Centro de
+   Recursos › la guía › la nota—: cada nota es parte de la guía completa. La
+   de la guía lleva tres. `dateModified` es el `updated` del frontmatter si lo
+   hay. La guía declara además su FAQPage, con las preguntas que se ven en su
+   sección de preguntas frecuentes (renderizarPost las recoge del HTML). */
 function datosEstructurados(post: PostRenderizado) {
   const url = `${SITIO}/${post.slug}/`;
   const imagen = post.featuredImage ? `${SITIO}${post.featuredImage}` : undefined;
+  const esGuia = post.slug === GUIA.slug;
 
   return JSON.stringify({
     "@context": "https://schema.org",
@@ -52,7 +55,7 @@ function datosEstructurados(post: PostRenderizado) {
         headline: post.title,
         description: post.seoDescription ?? post.resumen,
         datePublished: post.date,
-        dateModified: post.date,
+        dateModified: post.updated ?? post.date,
         author: { "@type": "Person", name: post.author },
         publisher: { "@id": `${SITIO}/#organizacion` },
         // Sin tema (la guía), sin articleSection.
@@ -72,9 +75,32 @@ function datosEstructurados(post: PostRenderizado) {
             name: "Centro de Recursos",
             item: `${SITIO}/blog/`,
           },
-          { "@type": "ListItem", position: 3, name: post.title, item: url },
+          ...(esGuia
+            ? []
+            : [
+                {
+                  "@type": "ListItem",
+                  position: 3,
+                  name: GUIA.titulo,
+                  item: `${SITIO}${GUIA.ruta}`,
+                },
+              ]),
+          { "@type": "ListItem", position: esGuia ? 3 : 4, name: post.title, item: url },
         ],
       },
+      ...(esGuia && post.preguntas.length > 0
+        ? [
+            {
+              "@type": "FAQPage",
+              "@id": `${url}#preguntas`,
+              mainEntity: post.preguntas.map((p) => ({
+                "@type": "Question",
+                name: p.pregunta,
+                acceptedAnswer: { "@type": "Answer", text: p.respuesta },
+              })),
+            },
+          ]
+        : []),
     ],
   });
 }
@@ -200,6 +226,48 @@ export default async function Nota(props: PageProps<"/[slug]">) {
                 </svg>
                 <time dateTime={post.date}>{formatearFecha(post.date)}</time>
               </span>
+              {/* La fecha de actualización, solo si la nota la trae. */}
+              {post.updated ? (
+                <span className={styles.metaItem}>
+                  <svg
+                    className={styles.icono}
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M21 12a9 9 0 1 1-2.64-6.36M21 4v5h-5" />
+                  </svg>
+                  <span>
+                    Actualizada: <time dateTime={post.updated}>{formatearFecha(post.updated)}</time>
+                  </span>
+                </span>
+              ) : null}
+              {/* Cada nota es parte de la guía completa; la guía no lo dice de
+                  sí misma. */}
+              {conGuia ? (
+                <span className={styles.metaItem}>
+                  <svg
+                    className={styles.icono}
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z" />
+                    <path d="M4 21V5" />
+                  </svg>
+                  <Link className={styles.metaEnlace} href={GUIA.ruta}>
+                    Parte de la guía: {GUIA.titulo}
+                  </Link>
+                </span>
+              ) : null}
             </p>
 
             {/* Titular y tiempo de lectura van juntos: entre ellos la separación
@@ -264,7 +332,13 @@ export default async function Nota(props: PageProps<"/[slug]">) {
 
             <aside className={`sp-lectura-lateral ${styles.lateral}`}>
               <div className="sp-lectura-sticky">
-                <IndiceContenidos encabezados={post.encabezados} />
+                {/* La guía muestra en «Contenido» solo sus H2: los temas, el
+                    índice de notas, las preguntas y el cierre. */}
+                <IndiceContenidos
+                  encabezados={
+                    conGuia ? post.encabezados : post.encabezados.filter((e) => e.nivel === 2)
+                  }
+                />
 
                 <div className="sp-cta-card">
                   <p className={styles.ctaTitulo}>¿Necesita un programa a la medida?</p>

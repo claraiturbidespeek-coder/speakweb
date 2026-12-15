@@ -465,6 +465,72 @@
   color: var(--color-muted);
 }
 
+/* Las tarjetas de temas de la guía, después de su apertura: el nombre del
+   tema, pequeño en rojo, y su pregunta en navy, con ancla a la sección. Tres
+   por fila y las dos últimas centradas debajo (3 + 2): a cinco por fila, en la
+   columna de lectura, cada tarjeta quedaba de unos 130px y la pregunta se
+   partía palabra por palabra. Las de una fila miden lo mismo. En celular, una
+   debajo de otra. */
+.contenido :global(.temas-guia) {
+  margin: 8px 0 40px;
+}
+
+.contenido :global(.temas-guia-lista) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contenido :global(.temas-guia-lista) li {
+  display: flex;
+  flex: 0 0 calc((100% - 2 * 16px) / 3);
+  min-width: 0;
+  margin: 0;
+}
+
+.contenido :global(.temas-guia-tarjeta) {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 20px;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-grande);
+  color: var(--color-navy);
+  text-decoration: none;
+  transition: border-color var(--transition-fast);
+}
+
+.contenido :global(.temas-guia-tarjeta):hover {
+  border-color: var(--color-navy);
+}
+
+.contenido :global(.temas-guia-nombre) {
+  font-size: 11px;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--color-red);
+}
+
+.contenido :global(.temas-guia-pregunta) {
+  font-size: 16px;
+  font-weight: var(--weight-semibold);
+  line-height: 1.4;
+}
+
+@media (max-width: 699px) {
+  .contenido :global(.temas-guia-lista) li {
+    flex-basis: 100%;
+  }
+}
+
 .contenido :global(.indice-temas) {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));

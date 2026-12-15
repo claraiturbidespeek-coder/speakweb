@@ -12,7 +12,7 @@ import { dimensionesDe } from "./dimensiones";
 import { imagenResponsiva } from "./imagenes";
 import { diagramasDeNotas } from "./diagramas";
 import { ORDEN_CATEGORIAS, nombreDeCategoria } from "./categorias";
-import { marcasDeNotas } from "./marcasNotas";
+import { anclasTemasGuia, marcasDeNotas } from "./marcasNotas";
 
 const DIR_CONTENIDO = path.join(process.cwd(), "content/blog");
 const DIR_APP = path.join(process.cwd(), "app");
@@ -23,6 +23,9 @@ export type Post = {
   slug: string;
   title: string;
   date: string;
+  /* Fecha de actualización, opcional. Si existe, la nota la muestra junto a
+     la de publicación y es el dateModified de sus datos estructurados. */
+  updated?: string;
   author: string;
   excerpt?: string;
   /* Sin tema: la guía completa (TarjetaGuia.tsx) no pertenece a ninguno. */
@@ -41,9 +44,13 @@ export type Post = {
 
 export type Categoria = { nombre: string; slug: string; total: number };
 
+/* Una pregunta frecuente de la nota en texto plano, para el FAQPage. */
+export type PreguntaFrecuente = { pregunta: string; respuesta: string };
+
 export type PostRenderizado = Post & {
   html: string;
   encabezados: Encabezado[];
+  preguntas: PreguntaFrecuente[];
 };
 
 // Los posts se sirven desde la raíz del dominio, así que un slug que coincida con
@@ -315,12 +322,41 @@ function textoDe(nodo: Element): string {
   return salida.trim();
 }
 
+/* Las preguntas frecuentes de la nota: bajo el H2 que empieza con «Preguntas
+   frecuentes», cada H3 es una pregunta y su respuesta es el texto de lo que
+   sigue hasta el siguiente encabezado. Del mismo árbol que produce el HTML,
+   así que el FAQPage dice exactamente lo que se ve. */
+function recogerPreguntas(destino: PreguntaFrecuente[]) {
+  return () => (arbol: Root) => {
+    let dentro = false;
+    let actual: PreguntaFrecuente | null = null;
+    const cerrar = () => {
+      if (actual && actual.respuesta) destino.push({ ...actual, respuesta: actual.respuesta.trim() });
+      actual = null;
+    };
+    for (const hijo of arbol.children) {
+      if (hijo.type !== "element") continue;
+      if (hijo.tagName === "h2") {
+        cerrar();
+        dentro = textoDe(hijo).startsWith("Preguntas frecuentes");
+      } else if (dentro && hijo.tagName === "h3") {
+        cerrar();
+        actual = { pregunta: textoDe(hijo), respuesta: "" };
+      } else if (actual) {
+        actual.respuesta += ` ${textoDe(hijo)}`;
+      }
+    }
+    cerrar();
+  };
+}
+
 export async function renderizarPost(slug: string): Promise<PostRenderizado | null> {
   const ruta = path.join(DIR_CONTENIDO, `${slug}.md`);
   if (!fs.existsSync(ruta)) return null;
 
   const { data, content } = matter(fs.readFileSync(ruta, "utf8"));
   const encabezados: Encabezado[] = [];
+  const preguntas: PreguntaFrecuente[] = [];
 
   const archivo = await unified()
     .use(remarkParse)
@@ -329,8 +365,10 @@ export async function renderizarPost(slug: string): Promise<PostRenderizado | nu
     .use(marcasDeNotas(obtenerPosts()))
     .use(remarkRehype)
     .use(rehypeSlug)
+    .use(anclasTemasGuia())
     .use(prepararImagenes())
     .use(recogerEncabezados(encabezados))
+    .use(recogerPreguntas(preguntas))
     .use(marcarEnlacesPestanaNueva())
     .use(prepararTablas())
     .use(rehypeStringify)
@@ -341,6 +379,7 @@ export async function renderizarPost(slug: string): Promise<PostRenderizado | nu
     slug,
     html: String(archivo),
     encabezados,
+    preguntas,
   };
 }
 
