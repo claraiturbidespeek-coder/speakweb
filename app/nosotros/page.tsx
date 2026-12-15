@@ -413,10 +413,12 @@ export default function Nosotros() {
                 <p>
                   Con la información pasaba lo mismo. Las empresas con las que
                   platicábamos nos contaban que tenían que perseguir a su proveedor para
-                  recibir sus reportes, y para que llegaran correctos. Por eso decidimos
-                  invertir en nuestro propio sistema de información: para que, sin
-                  importar el tamaño del programa, los datos sean precisos y cada cliente
-                  tenga sus reportes en el momento en que los pide.
+                  recibir sus reportes, y para que llegaran correctos.
+                </p>
+                <p>
+                  Por eso decidimos invertir en nuestro propio sistema de información:
+                  para que, sin importar el tamaño del programa, los datos sean precisos
+                  y cada cliente tenga sus reportes en el momento en que los pide.
                 </p>
               </div>
               <img
