@@ -20,8 +20,9 @@ import Script from "next/script";
      Next lo inyecta después de la hidratación, así que no compite por el hilo
      principal durante el primer pintado y no entra en la ruta crítica. Es la
      estrategia que Next recomienda para los gestores de etiquetas.
-   - El único guion que corre antes es el inicializador del dataLayer, de una
-     línea: crea el array y nada más. No pide red ni toca el DOM.
+   - El único guion que corre antes es el inicializador del dataLayer: crea el
+     array y, solo en una visita interna, empuja su marca. No pide red ni toca
+     el DOM.
    - El <noscript> es un iframe que solo existe para navegadores sin
      JavaScript; los demás lo ignoran por completo.
 
@@ -52,10 +53,16 @@ export default function GoogleTagManager() {
       </noscript>
 
       {/* El array, disponible desde el primer momento. Es lo único que corre
-          antes de la hidratación y no hace más que esto. */}
+          antes de la hidratación. Si el navegador lleva la marca de visita
+          interna (la cookie sp_interno=1, que pone proxy.ts con ?interno=1),
+          manda además `traffic_type: "internal"`, antes de que cargue el
+          contenedor, para que Analytics la excluya. Sin la cookie no manda
+          nada. */}
       <script
         dangerouslySetInnerHTML={{
-          __html: "window.dataLayer = window.dataLayer || [];",
+          __html:
+            'window.dataLayer = window.dataLayer || [];' +
+            'if (/(?:^|; )sp_interno=1(?:;|$)/.test(document.cookie)) window.dataLayer.push({ traffic_type: "internal" });',
         }}
       />
 
