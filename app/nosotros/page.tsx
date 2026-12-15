@@ -602,9 +602,13 @@ export default function Nosotros() {
                   Ahora imagine a esa misma gerente, con nosotros
                 </h3>
                 <p>
-                  Esta vez el proveedor trabaja para ella. Al cerrar el año no llega a
-                  Dirección con listas de asistencia: llega con el avance de cada gerente
-                  en la escala del Marco Común Europeo y su Tarjeta de Resultados.
+                  Esta vez el proveedor trabaja para ella. Cuando llegan los cierres de
+                  mes y los viajes, las sesiones se pueden{" "}
+                  <strong>cancelar con aviso y reponer</strong>, dentro de reglas
+                  acordadas desde el arranque, y las reposiciones aparecen en su reporte
+                  mensual. Al cerrar el año no llega a Dirección con listas de
+                  asistencia: llega con el avance de cada gerente en la escala del Marco
+                  Común Europeo y su Tarjeta de Resultados.
                 </p>
                 <BotonContacto className="sp-btn sp-btn--rojo">{CTA}</BotonContacto>
               </div>

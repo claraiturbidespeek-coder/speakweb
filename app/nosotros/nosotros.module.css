@@ -461,6 +461,13 @@
   color: rgba(255, 255, 255, 0.85);
 }
 
+/* La negrita sobre navy, la misma de «Lo que sigue» (.hitoSiguiente p strong):
+   en blanco pleno sobre el 85% del párrafo. */
+.despuesTexto p strong {
+  font-weight: var(--weight-bold);
+  color: var(--color-white);
+}
+
 @media (min-width: 960px) {
   .despues {
     grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
