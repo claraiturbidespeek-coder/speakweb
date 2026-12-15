@@ -83,6 +83,15 @@ const RUBRICA = [
      870 a 1920). Se declara el tope redondeado. */
 const SIZES_MISION = "(max-width: 959px) calc(min(92vw, 760px) * 4 / 3), 900px";
 
+/* La del instructor (#origen) va junto a tres párrafos desde que se sumó el
+   del sistema de información: su columna de texto es más alta y la foto,
+   estirada a ese alto, se pinta más ancha que la de la gerente. Medido en el
+   navegador desde 960px: 1250 a 960, 1206 a 1000, 1121 a 1100, 1133 a 1200,
+   1045 a 1280, 1006 a 1366 y 1440, 957 desde 1600. Por debajo de 960px es la
+   misma caja 4:3 de SIZES_MISION. */
+const SIZES_INSTRUCTOR =
+  "(max-width: 959px) calc(min(92vw, 760px) * 4 / 3), (max-width: 1279px) 1250px, 1050px";
+
 const MOSTRAR_OBJECIONES = false;
 
 /* Oculta mientras tanto: la sección «Si algo se complica, se lo avisamos
@@ -401,10 +410,18 @@ export default function Nosotros() {
                   las dos era común. No lo hicimos por modernos: era la forma de que el
                   programa cupiera en la operación de nuestros clientes.
                 </p>
+                <p>
+                  Con la información pasaba lo mismo. Las empresas con las que
+                  platicábamos nos contaban que tenían que perseguir a su proveedor para
+                  recibir sus reportes, y para que llegaran correctos. Por eso decidimos
+                  invertir en nuestro propio sistema de información: para que, sin
+                  importar el tamaño del programa, los datos sean precisos y cada cliente
+                  tenga sus reportes en el momento en que los pide.
+                </p>
               </div>
               <img
                 className={`${styles.fotoMision} ${styles.fotoInstructor} reveal`}
-                {...imagenResponsiva("/images/nosotros/nosotros-uno.webp", SIZES_MISION)}
+                {...imagenResponsiva("/images/nosotros/nosotros-uno.webp", SIZES_INSTRUCTOR)}
                 alt="Un instructor explica frente a un rotafolio a un grupo de colaboradores sentados alrededor de una mesa con laptops y cuadernos"
                 width="2048"
                 height="1152"
