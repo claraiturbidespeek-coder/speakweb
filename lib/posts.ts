@@ -12,6 +12,7 @@ import { dimensionesDe } from "./dimensiones";
 import { imagenResponsiva } from "./imagenes";
 import { diagramasDeNotas } from "./diagramas";
 import { ORDEN_CATEGORIAS, nombreDeCategoria } from "./categorias";
+import { marcasDeNotas } from "./marcasNotas";
 
 const DIR_CONTENIDO = path.join(process.cwd(), "content/blog");
 const DIR_APP = path.join(process.cwd(), "app");
@@ -204,7 +205,12 @@ function recogerEncabezados(destino: Encabezado[]) {
     const visitar = (nodo: Root | Element) => {
       for (const hijo of nodo.children) {
         if (hijo.type !== "element") continue;
-        if (hijo.tagName === "h2" || hijo.tagName === "h3") {
+        // `data-fuera-del-indice`: los títulos de un bloque (los temas del
+        // índice de notas, lib/marcasNotas.ts) no entran a «Contenido».
+        if (
+          (hijo.tagName === "h2" || hijo.tagName === "h3") &&
+          hijo.properties?.dataFueraDelIndice === undefined
+        ) {
           const id = String(hijo.properties?.id ?? "");
           const texto = textoDe(hijo);
           if (id && texto) {
@@ -320,6 +326,7 @@ export async function renderizarPost(slug: string): Promise<PostRenderizado | nu
     .use(remarkParse)
     .use(remarkGfm)
     .use(diagramasDeNotas())
+    .use(marcasDeNotas(obtenerPosts()))
     .use(remarkRehype)
     .use(rehypeSlug)
     .use(prepararImagenes())

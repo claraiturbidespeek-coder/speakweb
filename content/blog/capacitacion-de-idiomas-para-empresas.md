@@ -37,6 +37,11 @@ Para que un entrenamiento de idiomas empresarial sea exitoso, debe considerar es
 
 Para que la capacitación de idiomas para empresas funcione, conviene dedicar periodos cortos y frecuentes en lugar de sesiones maratónicas que agotan al colaborador. Un metaanálisis de Cepeda y colaboradores sobre experimentos de laboratorio de recuerdo de información verbal reunió 839 evaluaciones de práctica distribuida en 317 experimentos y encontró que el intervalo entre sesiones que producía mayor retención aumentaba cuanto más tiempo se quería conservar lo aprendido ([Cepeda et al., 2006](https://www.evullab.org/pdf/CepedaPashlerVulWixtedRohrer-PB-2006.pdf)). El hallazgo apoya el principio de espaciar las sesiones.
 
+```profundizar
+como-implementar-capacitacion-en-ingles-empresas
+capacitacion-personal-programa-idiomas
+```
+
 ### 2\. Integración de la cultura en los negocios
 
 Dominar un idioma implica entender su cultura. Un informe de The Economist Intelligence Unit, patrocinado por EF Education First, proveedor de formación en idiomas, preguntó a 572 ejecutivos de empresas con presencia o planes internacionales por el efecto de las barreras de idioma y cultura.
@@ -45,13 +50,28 @@ Dominar un idioma implica entender su cultura. Un informe de The Economist Intel
 
 Las empresas de los encuestados tenían sede en varias regiones (51 % en Norteamérica y 8 % en América Latina). En la misma encuesta, 47 % de los ejecutivos dijo que su empresa no ofrece suficiente capacitación en idiomas y comunicación. Incluir la cultura en la formación busca reducir esas fricciones y malentendidos.
 
+```profundizar
+capacitacion-idiomas-cultura-corporativa
+errores-comunicacion-nearshoring-en-mexico
+```
+
 ### 3\. Tecnología y personalización del aprendizaje
 
 Una capacitación de idiomas para empresas puede apoyarse en tecnología para adaptarse al ritmo y al puesto de cada colaborador. Esa adaptación del contenido a cada equipo se desarrolla en [capacitación de idiomas personalizada](https://s-peak.com/capacitacion-idiomas-personalizada/).
 
+```profundizar
+capacitacion-idiomas-personalizada
+modalidad-capacitacion-idiomas-empresas
+```
+
 ### 4\. Más allá del inglés: El valor del multilingüismo
 
 El inglés es el estándar, pero no es el único idioma que abre mercados. El estudio ELAN, encargado por la Comisión Europea y realizado con pymes exportadoras europeas, encontró que el inglés es clave para acceder a mercados de exportación, aunque el panorama es más complejo: el ruso se usa ampliamente en Europa del Este, el francés en áreas de África y el español en América Latina ([CILT para la Comisión Europea, ELAN, 2006](https://ec.europa.eu/assets/eac/languages/policy/strategic-framework/documents/elan_en.pdf)). Esto ilustra por qué la [elección de idiomas para empresas](https://s-peak.com/idioma/) debe seguir a los mercados de cada empresa.
+
+```profundizar
+mejores-idiomas-para-empresas
+aprender-idiomas-nearshoring-mexico
+```
 
 ### 5\. Retención de talento y salario emocional
 
@@ -61,11 +81,20 @@ Los colaboradores pueden percibir la capacitación como una inversión en su cre
 
 En México, el IMCO estima, a partir de los cálculos de Delgado (2013), que los profesionales que dominan el inglés pueden obtener un sueldo aproximadamente 28 % superior al de quienes no lo dominan ([IMCO, 2015](https://imco.org.mx/wp-content/uploads/2019/11/2015_Documento_completo_Ingles_es_posible.pdf)). Para medir el retorno del programa, consulte [beneficios y ROI de la capacitación de idiomas](https://s-peak.com/roi-capacitacion-idiomas/).
 
+```profundizar
+roi-capacitacion-idiomas
+```
+
 ### 6\. Un nivel de idioma parejo se asocia con mejor desempeño en equipos multinacionales
 
 En un equipo donde se trabaja en un idioma común, no todas las personas lo dominan igual. Un estudio de Li y colaboradores con 204 estudiantes de posgrado de una universidad de Estados Unidos examinó qué ocurre con la participación y el desempeño cuando esas diferencias de nivel existen.
 
 > **Dato clave:** En un experimento con **51 equipos** multinacionales, quienes tenían más nivel de idioma hablaban más y eran percibidos como más competentes, y una mayor diferencia de nivel entre los integrantes se asoció con menor desempeño del equipo ([Li et al., 2018](https://foster.uw.edu/wp-content/uploads/2023/07/Li-Yuan-Bazarova-Bell-2018-GOM.pdf)).
+
+```profundizar
+blog-nivel-ingles-empresas-areas
+evaluacion-de-ingles-ejecutivos
+```
 
 ### 7\. Toma de decisiones en un segundo idioma
 
@@ -82,6 +111,18 @@ La formación lingüística puede mejorar la comprensión intercultural y, con e
 > **Dato clave:** **11 %** de las pymes exportadoras europeas encuestadas (195 de casi 2,000) había perdido un contrato por falta de competencias en idiomas ([CILT para la Comisión Europea, ELAN, 2006](https://ec.europa.eu/assets/eac/languages/policy/strategic-framework/documents/elan_en.pdf)).
 
 La cifra recoge los contratos perdidos que las propias empresas reconocieron. Además, según el estudio, las alianzas comerciales de largo plazo dependen de construir y gestionar relaciones, para lo cual son esenciales el conocimiento cultural y lingüístico del país de destino. Para decidir cómo impartir el programa, revise [las modalidades de capacitación en idiomas para empresas](https://s-peak.com/modalidad-capacitacion-idiomas-empresas/) y [cómo estructurar una capacitación en inglés que su equipo no abandone](https://s-peak.com/como-implementar-capacitacion-en-ingles-empresas/).
+
+```profundizar
+nearshoring-mexico-ingles-empresas
+expansion-global-empresas-claves
+```
+
+## Todas las notas, por tema
+
+Cada tema reúne las notas que lo contestan a fondo.
+
+```indice-temas
+```
 
 ## Preguntas frecuentes sobre la capacitación de idiomas para empresas
 
