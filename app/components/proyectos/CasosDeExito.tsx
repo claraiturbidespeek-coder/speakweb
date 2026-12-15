@@ -78,17 +78,29 @@ const CELDAS_PROYECTOS: CeldaProyecto[] = [
     cliente: "Bolloré Logistics",
     logo: { src: "/images/logos/bollore.webp", caja: [81, 60, 438, 180] },
   },
-  /* F es la celda destacada (navy), sea cual sea su contenido. El
-     testimonio de Fernanda D. es el del home (sección de casos), con su
-     título y su foto. */
+  /* F es la celda destacada (navy), sea cual sea su contenido. Lleva dos
+     testimonios que se turnan (TestimoniosRotativos.tsx). El de Fernanda D.
+     es el del home (sección de casos), con su título y su foto. El de
+     Simohamed Mamdouh, sin título ni foto: lleva estrellas e iniciales. Su
+     rol es provisional, «Curso de español», mientras se confirman su puesto y
+     su empresa. */
   {
     area: "F",
-    tipo: "testimonio",
-    titulo: "Claridad y contexto corporativo en cada sesión",
-    cita: "S-Peak es una organización sumamente dinámica. Su capacidad para entender nuestras necesidades específicas y adaptar sus mejores recursos a nuestros objetivos de negocio es su gran diferencial.",
-    nombre: "Fernanda D.",
-    rol: "Alumna, Chedraui",
-    foto: "/images/home/testimonio-fernanda.webp",
+    tipo: "testimonios",
+    testimonios: [
+      {
+        titulo: "Claridad y contexto corporativo en cada sesión",
+        cita: "S-Peak es una organización sumamente dinámica. Su capacidad para entender nuestras necesidades específicas y adaptar sus mejores recursos a nuestros objetivos de negocio es su gran diferencial.",
+        nombre: "Fernanda D.",
+        rol: "Alumna, Chedraui",
+        foto: "/images/home/testimonio-fernanda.webp",
+      },
+      {
+        cita: "En estos cursos de español aprendí mucho más que un idioma: descubrí la cultura mexicana y a un profesor con quien platicar de temas sociales e históricos. Hoy me siento más integrado en el país y en mi empresa, y tengo más impacto en mi trabajo.",
+        nombre: "Simohamed Mamdouh",
+        rol: "Curso de español",
+      },
+    ],
   },
   /* Video B: Covestro. Clip de 6 s del segundo 32 (Erika Cárdenas hablando
      a cámara); la portada es su primer fotograma. */

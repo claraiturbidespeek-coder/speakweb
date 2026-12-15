@@ -79,7 +79,7 @@ export default function MenuCompleto() {
   const landing = useModoLanding();
 
   const grupos: Grupo[] = [
-    { clave: "servicios", etiqueta: "Servicios" },
+    { clave: "servicios", etiqueta: "Soluciones" },
     { clave: "recursos", etiqueta: "Recursos" },
   ];
 
@@ -272,8 +272,8 @@ export default function MenuCompleto() {
                     lectores de pantalla no lo leen. */}
                 <ul className={styles.listaItems}>
                   {[
-                    { clave: "idiomas" as const, etiqueta: "Soluciones por idioma" },
-                    { clave: "equipos" as const, etiqueta: "Soluciones por equipo" },
+                    { clave: "idiomas" as const, etiqueta: "Por idioma" },
+                    { clave: "equipos" as const, etiqueta: "Por equipo" },
                   ].map((a) => {
                     const abiertoA = acordeon === a.clave;
                     const id = `${idAcordeon}-${a.clave}`;

@@ -586,7 +586,7 @@ export default function ModalContacto({
                     className={`sp-form-group${idiomaOculto ? ` ${styles.anchoCompleto}` : ""}`}
                   >
                     <label htmlFor="contactoColaboradores">
-                      ¿Cuántas personas? *
+                      ¿Cuántas personas capacitaremos? *
                     </label>
                     <select
                       id="contactoColaboradores"

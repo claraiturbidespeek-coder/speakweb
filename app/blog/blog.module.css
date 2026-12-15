@@ -44,10 +44,13 @@
   padding-top: var(--space-section-mobile);
 }
 
-/* El panel enmarca el listado sobre el fondo de la página. */
+/* El panel enmarca el listado sobre el fondo de la página. Con el radio de
+   las tarjetas del sitio. Es el contenedor `listado`: la rejilla de
+   ListadoBlog.module.css ajusta su separación según el ancho de la fila. */
 .panel {
+  container: listado / inline-size;
   background: var(--color-off-white);
-  border-radius: 0;
+  border-radius: var(--radius-grande);
   padding: var(--space-inset);
 }
 
@@ -60,11 +63,10 @@
   color: var(--color-navy);
 }
 
-/* En el índice las tarjetas son cuadradas, más bajas que el 4 / 5 del
-   patrón (.sp-post-card), que se queda en el carrusel y en los relacionados. */
+/* Las tarjetas son las del sistema, con su proporción 4 / 5, como en el
+   carrusel y en los relacionados: aquí solo se les quita el margen del <li>. */
 .tarjeta {
   margin: 0;
-  aspect-ratio: 1 / 1;
 }
 
 @media (max-width: 960px) {

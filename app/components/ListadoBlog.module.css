@@ -44,13 +44,40 @@
   opacity: 0.65;
 }
 
+/* Cuatro columnas como mucho, y una menos cada vez que la tarjeta quedaría por
+   debajo de 259px: el ancho mínimo en que una nota de título largo cabe en
+   su proporción 4 / 5 (el mismo umbral del Centro de Recursos, ver
+   patrones.css). Lo decide el ancho de la fila y no el de la pantalla: cuatro
+   desde 4 × 259 + 3 × 30 = 1126px de fila, tres desde 837, dos desde 548 y
+   una por debajo. `auto-fill` y no `auto-fit`: con un filtro de pocas notas
+   las columnas vacías se conservan y las tarjetas no se estiran. El `min` con
+   el 100% evita que, en un celular de menos de 355px, la única columna se
+   salga de la fila. */
 .rejilla {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(100%, max(259px, (100% - 3 * 30px) / 4)), 1fr)
+  );
   gap: 30px;
   list-style: none;
   margin: 0;
   padding: 0;
+}
+
+/* Cuatro columnas también donde, con 30px de separación, no cabrían por poco:
+   de 1096 a 1125px de fila (1280px de pantalla da 1122). Ahí la separación
+   se encoge lo justo para que cada tarjeta mida exactamente 259px, de 20px
+   (4 × 259 + 3 × 20 = 1096) a 30. Fuera de ese tramo sigue en 30px.
+   `cqi` es el ancho de la fila: el contenedor `listado` es el panel del
+   índice (blog.module.css), y su caja de contenido es la fila. Las columnas
+   van fijas a cuatro y no con auto-fill, que con la separación al límite
+   podría quedarse en tres por un redondeo. */
+@container listado (min-width: 1096px) and (max-width: 1125px) {
+  .rejilla {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: calc((100cqi - 4 * 259px) / 3);
+  }
 }
 
 /* ---------- Carga progresiva ----------
@@ -61,8 +88,8 @@
    expansión 4. La guía (capacitacion-de-idiomas-para-empresas, de
    Implementación) no cuenta: va aparte como tarjeta fija. */
 
-.rejilla[data-filtro="todos"][data-visibles="9"] > *:nth-child(n + 10),
-.rejilla[data-filtro="todos"][data-visibles="18"] > *:nth-child(n + 19) {
+.rejilla[data-filtro="todos"][data-visibles="12"] > *:nth-child(n + 13),
+.rejilla[data-filtro="todos"][data-visibles="24"] > *:nth-child(n + 25) {
   display: none;
 }
 
@@ -86,16 +113,4 @@
   display: flex;
   justify-content: center;
   margin-top: 40px;
-}
-
-@media (max-width: 960px) {
-  .rejilla {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 600px) {
-  .rejilla {
-    grid-template-columns: 1fr;
-  }
 }

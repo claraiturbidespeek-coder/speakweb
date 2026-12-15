@@ -7,7 +7,9 @@ import type { Categoria } from "@/lib/posts";
 import styles from "./ListadoBlog.module.css";
 
 const TODOS = "todos";
-const PASO = 9;
+/* Doce tarjetas por tanda, la guía incluida: 12 se reparte en filas completas
+   con 4, 3, 2 y 1 columnas. */
+const PASO = 12;
 const PARAMETRO = "categoria";
 
 /* La categoría viene también en la URL, `/blog/?categoria=<slug>`, para que el
@@ -136,7 +138,7 @@ export default function ListadoBlog({
       </div>
 
       {/* Sin JavaScript el estado nunca cambia y solo se verían las primeras
-          nueve. Esto devuelve las 22 a la vista. */}
+          doce. Esto devuelve las 22 a la vista. */}
       <noscript>
         <style>{`.${styles.rejilla} > * { display: block !important }`}</style>
       </noscript>

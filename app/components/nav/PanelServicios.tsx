@@ -20,7 +20,7 @@ export default function PanelServicios() {
     <div className={styles.recursos}>
       <div className={styles.recursosNav}>
         <div className={styles.recursosColumna}>
-          <p className={styles.recursosTitulo}>Soluciones por idioma</p>
+          <p className={styles.recursosTitulo}>Por idioma</p>
           <ul className={styles.recursosLista}>
             {ENLACES_IDIOMAS.map((e) => (
               <li key={e.ruta}>
@@ -46,7 +46,7 @@ export default function PanelServicios() {
         </div>
 
         <div className={styles.recursosColumna}>
-          <p className={styles.recursosTitulo}>Soluciones por equipo</p>
+          <p className={styles.recursosTitulo}>Por equipo</p>
           <ul className={styles.recursosLista}>
             {ENLACES_EQUIPOS.map((e) => (
               <li key={e.ruta}>

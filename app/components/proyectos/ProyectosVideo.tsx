@@ -3,6 +3,7 @@ import Icono from "@/app/components/Icono";
 import { imagenResponsiva } from "@/lib/imagenes";
 import CeldaVideo, { type VideoProyecto } from "./CeldaVideo";
 import RejillaContorno from "./RejillaContorno";
+import TestimoniosRotativos from "./TestimoniosRotativos";
 import styles from "./ProyectosVideo.module.css";
 
 /* Sección de proyectos: videos de YouTube, cifras y testimonios en una
@@ -78,6 +79,9 @@ export type CeldaProyecto = { area: AreaProyecto } & (
   | ({ tipo: "video" } & VideoProyecto)
   | ({ tipo: "cifra" } & CifraProyecto)
   | ({ tipo: "testimonio" } & TestimonioProyecto)
+  /* Varios testimonios que se turnan en la misma celda
+     (TestimoniosRotativos.tsx). Hoy solo en la destacada, F. */
+  | { tipo: "testimonios"; testimonios: TestimonioProyecto[] }
 );
 
 type Props = {
@@ -174,18 +178,10 @@ function TarjetaCifra({
 }
 
 /* Las piezas de las tarjetas de testimonio del sitio (.sp-estrellas,
-   .sp-testi-quote, .sp-testi-autor…), sobre la superficie de la celda. */
-function TarjetaTestimonio({
-  cita,
-  nombre,
-  rol,
-  logo,
-  empresa,
-  titulo,
-  foto,
-  destacado,
-  className,
-}: TestimonioProyecto & DeCelda) {
+   .sp-testi-quote, .sp-testi-autor…): el título o las estrellas, la cita y la
+   firma. Las monta TarjetaTestimonio sobre la superficie de la celda, y
+   TestimoniosRotativos una vez por testimonio. */
+function PiezasTestimonio({ cita, nombre, rol, logo, empresa, titulo, foto }: TestimonioProyecto) {
   const iniciales = nombre
     .split(" ")
     .map((palabra) => palabra[0])
@@ -194,13 +190,7 @@ function TarjetaTestimonio({
     .toUpperCase();
 
   return (
-    <figure
-      className={
-        destacado
-          ? `${styles.testimonio} ${styles.destacado} ${className}`
-          : `sp-tarjeta ${styles.testimonio} ${className}`
-      }
-    >
+    <>
       {titulo ? (
         <h3 className={styles.testiTitulo}>{titulo}</h3>
       ) : (
@@ -238,6 +228,24 @@ function TarjetaTestimonio({
           <div className="sp-autor-rol">{rol}</div>
         </div>
       </figcaption>
+    </>
+  );
+}
+
+function TarjetaTestimonio({
+  destacado,
+  className,
+  ...testimonio
+}: TestimonioProyecto & DeCelda) {
+  return (
+    <figure
+      className={
+        destacado
+          ? `${styles.testimonio} ${styles.destacado} ${className}`
+          : `sp-tarjeta ${styles.testimonio} ${className}`
+      }
+    >
+      <PiezasTestimonio {...testimonio} />
       {destacado ? null : <Contorno />}
     </figure>
   );
@@ -272,6 +280,16 @@ export default function ProyectosVideo({
             const destacado = celda.area === "F";
             if (celda.tipo === "video")
               return <CeldaVideo key={key} {...celda} className={clase} />;
+            if (celda.tipo === "testimonios")
+              return (
+                <TestimoniosRotativos
+                  key={key}
+                  className={`${styles.testimonio} ${styles.destacado} ${styles.rotativo} ${clase}`}
+                  diapositivas={celda.testimonios.map((t) => (
+                    <PiezasTestimonio key={t.nombre} {...t} />
+                  ))}
+                />
+              );
             if (celda.tipo === "cifra")
               return (
                 <TarjetaCifra key={key} {...celda} className={clase} destacado={destacado} />

@@ -66,7 +66,7 @@ export default function Navegacion() {
     <nav className={`${styles.nav} sp-menu`} aria-label="Principal">
       <ul className={styles.list}>
         <li className={`${styles.item} ${styles.itemMega}`}>
-          <Desplegable etiqueta="Servicios" abrirAlPasar>
+          <Desplegable etiqueta="Soluciones" abrirAlPasar>
             <PanelServicios />
           </Desplegable>
         </li>

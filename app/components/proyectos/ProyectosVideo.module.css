@@ -328,6 +328,102 @@
   color: rgba(255, 255, 255, 0.45);
 }
 
+/* ---------- Testimonios que se turnan en la destacada ----------
+   TestimoniosRotativos.tsx. La celda es la tarjeta (superficie, relleno y
+   disposición de .testimonio y .destacado); dentro, los testimonios se apilan
+   en la misma celda de un grid y solo se ve el activo, así que la tarjeta
+   mide lo que el más alto. Cada uno estira al alto común y lleva la firma
+   abajo, alineada entre todos.
+
+   Todas las citas van a 16px, como la de Fernanda D. con su título: el
+   tamaño de 22px del destacado sin título haría que la cita larga creciera
+   la fila. Los puntos van abajo a la derecha, a la altura de la firma, para
+   no añadir alto: la firma deja libre su sitio. */
+.rotativo {
+  position: relative;
+}
+
+.diapositivas {
+  display: grid;
+  flex: 1;
+  touch-action: pan-y;
+}
+
+.diapositiva {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.6s ease, visibility 0s linear 0.6s;
+}
+
+.diapositivaActiva {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.6s ease, visibility 0s;
+}
+
+.rotativo :global(.sp-testi-quote) {
+  margin-bottom: 12px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.rotativo :global(.sp-testi-autor) {
+  padding-right: 56px;
+}
+
+/* Cada botón mide 24px para que sea fácil de tocar; el punto, 10px. La fila
+   mide lo que la foto de la firma (44px) y se centra con ella. */
+.indicadores {
+  position: absolute;
+  right: 16px;
+  bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 44px;
+}
+
+.indicador {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.indicador::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  transition: background var(--transition-fast);
+}
+
+.indicadorActivo::before {
+  background: var(--color-white);
+}
+
+.indicador:focus-visible {
+  outline: 2px solid var(--color-white);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .diapositiva,
+  .diapositivaActiva {
+    transition: none;
+  }
+}
+
 /* Cifra en la destacada: la celda es ancha, así que la cifra crece (56px, el
    tamaño de los contadores del home en tablet) y el descriptor va a su lado
    en vez de debajo, para que la tarjeta no gane alto. */

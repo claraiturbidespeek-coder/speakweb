@@ -26,10 +26,13 @@
 
 /* Vidrio claro casi opaco: lleva un formulario y se tiene que leer igual sobre
    cualquier fondo. El brillo del borde superior es la sombra interior blanca.
-   Ancho fijo, el de .sp-modal. El alto es el de su contenido. La
-   caja no hace scroll: si no cabe, lo hace solo el cuerpo, así que cabecera y
-   pie quedan siempre a la vista. */
+   Ancho fijo: 16px más que el de .sp-modal (600px), que comparte el modal de
+   WhatsApp. Es lo justo para que «¿Cuántas personas capacitaremos? *» (264px
+   medidos) quepa en un renglón en su media fila: a 600px la columna medía
+   263. El alto es el de su contenido. La caja no hace scroll: si no cabe, lo
+   hace solo el cuerpo, así que cabecera y pie quedan siempre a la vista. */
 .modal {
+  max-width: 616px;
   position: relative;
   display: flex;
   flex-direction: column;

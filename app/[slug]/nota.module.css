@@ -249,10 +249,20 @@
    En escritorio, tabla: encabezado navy con texto blanco, filas alternadas
    muy suaves y bordes finos. La envuelve un <div data-tabla> (lo pone
    prepararTablas en lib/posts.ts) que la deja desplazarse dentro de su caja
-   si alguna no cupiera, sin mover la página. */
+   si alguna no cupiera, sin mover la página.
+
+   El redondeo y el borde exterior son de la envoltura, con el radio de las
+   tarjetas, y su `overflow` recorta la tabla en las esquinas. Con
+   `border-collapse: collapse` una tabla no admite radio, y el radio global
+   de base.css redondeaba cada celda por su cuenta: dejaba huecos entre las
+   celdas del encabezado. Aquí ninguna parte de la tabla va redondeada. Las
+   celdas solo pintan las líneas interiores: las de los bordes de la tabla se
+   quitan para no doblar el borde de la envoltura. */
 .contenido [data-tabla] {
   margin: 0 0 24px;
   overflow-x: auto;
+  border: 1px solid rgba(26, 60, 77, 0.15);
+  border-radius: var(--radius-grande);
 }
 
 .contenido table {
@@ -260,6 +270,15 @@
   border-collapse: collapse;
   font-size: 15px;
   line-height: 1.5;
+}
+
+.contenido table,
+.contenido thead,
+.contenido tbody,
+.contenido tr,
+.contenido th,
+.contenido td {
+  border-radius: 0;
 }
 
 .contenido th,
@@ -270,11 +289,30 @@
   vertical-align: top;
 }
 
+.contenido tr > :first-child {
+  border-left: none;
+}
+
+.contenido tr > :last-child {
+  border-right: none;
+}
+
+.contenido thead th {
+  border-top: none;
+}
+
+.contenido tbody tr:last-child > * {
+  border-bottom: none;
+}
+
+/* El mismo relleno que las filas, con el texto centrado en el alto de la
+   fila del encabezado. */
 .contenido th {
   background: var(--color-navy);
   border-color: var(--color-navy);
   color: var(--color-white);
   font-weight: var(--weight-bold);
+  vertical-align: middle;
 }
 
 .contenido tbody tr:nth-child(even) {
@@ -287,8 +325,11 @@
    el HTML, fuera de la vista. Una celda vacía (`data-vacia`, una columna para
    llenar) se ve como un renglón para escribir. */
 @media (max-width: 699px) {
+  /* Cada fila lleva su propio borde y su radio: la envoltura ya no. */
   .contenido [data-tabla] {
     overflow-x: visible;
+    border: none;
+    border-radius: 0;
   }
 
   .contenido table,
@@ -313,7 +354,7 @@
     margin-bottom: 12px;
     padding: 16px;
     border: 1px solid rgba(26, 60, 77, 0.15);
-    border-radius: var(--radius);
+    border-radius: var(--radius-grande);
     background: var(--color-white);
   }
 
