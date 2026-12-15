@@ -112,6 +112,11 @@ export default function FlotanteWhatsApp() {
     setEnlace(null);
     setAbierto(true);
     dialogo.current?.showModal();
+    // El fondo se bloquea como en el modal de contacto: overflow para el
+    // scroll nativo y Lenis detenido para el suave. No mueve la página: al
+    // cerrar sigue en la misma posición.
+    document.body.style.overflow = "hidden";
+    window.__lenis?.stop();
     // El foco al primer campo espera al frame en que el diálogo ya es visible.
     requestAnimationFrame(() => primerCampo.current?.focus());
   };
@@ -124,6 +129,8 @@ export default function FlotanteWhatsApp() {
     const el = dialogo.current;
     if (!el) return;
     const alCerrar = () => {
+      document.body.style.overflow = "";
+      window.__lenis?.start();
       formulario.current?.reset();
       setEstado(ESTADO_INICIAL);
       setEnlace(null);
@@ -227,6 +234,10 @@ export default function FlotanteWhatsApp() {
         ref={dialogo}
         className={`sp-modal-overlay ${styles.overlay}`}
         aria-labelledby={`${id}-titulo`}
+        // Lenis detenido cancela los gestos de scroll fuera de un elemento con
+        // este atributo: sin él, el formulario no se desplazaba en un
+        // teléfono. Ver MenuCompleto.tsx.
+        data-lenis-prevent
         onClick={alHacerClic}
       >
         <div className={`sp-modal ${styles.modal}`}>
