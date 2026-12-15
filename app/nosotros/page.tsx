@@ -102,8 +102,8 @@ const MOSTRAR_AVISO = false;
 /* Oculto mientras tanto: el bloque del tablero de Trazabilidad al final de
    #metodologia (la columna de texto con la etiqueta de ejemplo, el h3 y su
    botón, y el panel rotativo). Para que vuelva a verse, ponerlo en true: el
-   código, los datos (TABLERO) y los estilos siguen en su sitio, y la escalera
-   recupera su margen de abajo (.pactoSinTablero deja de aplicarse). */
+   código, los datos (TABLERO) y los estilos siguen en su sitio, y el ciclo
+   recupera su margen de abajo (.cicloSinTablero deja de aplicarse). */
 const MOSTRAR_TABLERO = false;
 
 const DOLORES = [
@@ -139,8 +139,8 @@ const DOLORES = [
   },
 ];
 
-/* Los cinco pasos de la metodología, en orden: cada uno es un escalón más
-   alto que el anterior. */
+/* Los cinco pasos de la metodología, en orden. C, T y O forman el ciclo que
+   se repite en cada etapa de 26 horas (ver el ciclo en #metodologia). */
 const PACTO = [
   {
     letra: "P",
@@ -744,23 +744,22 @@ export default function Nosotros() {
               </p>
             </div>
 
-            {/* Los pasos son la lista ordenada: el contenido real. Desde 960px
-                cada paso es una columna con su peldaño (un dibujo oculto para
-                lectores de pantalla, con solo la letra), su nombre y su
-                párrafo, y cada columna sube un escalón más que la anterior.
-                El isotipo que brinca va fuera de la lista, sobre las columnas. Por debajo
-                de 960px no hay peldaños: la lista lleva la letra al lado. */}
-            {/* Sin el tablero, la escalera cierra la sección: sin margen de
+            {/* El ciclo PACTO. Los pasos son la lista ordenada: el contenido
+                real. Desde 960px, cinco tarjetas en una fila, del mismo alto;
+                debajo, la flecha de regreso de Optimización a Competencias:
+                C, T y O se repiten en cada etapa de 26 horas y P y A pasan una
+                sola vez. Por debajo de 960px las tarjetas van una debajo de
+                otra y el regreso es una flecha vertical al costado. La flecha
+                es dibujo (aria-hidden); el ciclo se anuncia en texto, en la
+                frase oculta que sigue a la lista. */}
+            {/* Sin el tablero, el ciclo cierra la sección: sin margen de
                 abajo, para que solo quede el relleno de la sección. */}
             <div
-              className={`${styles.pacto}${MOSTRAR_TABLERO ? "" : ` ${styles.pactoSinTablero}`} reveal`}
+              className={`${styles.ciclo}${MOSTRAR_TABLERO ? "" : ` ${styles.cicloSinTablero}`} reveal`}
             >
-              <ol className={styles.pasos}>
+              <ol className={`${styles.pasos} stagger`}>
                 {PACTO.map((p) => (
-                  <li key={p.letra} className={styles.paso}>
-                    <div className={styles.escalon} aria-hidden="true">
-                      {p.letra}
-                    </div>
+                  <li key={p.letra} className={`sp-tarjeta ${styles.paso}`}>
                     <span className={styles.pasoLetra} aria-hidden="true">
                       {p.letra}
                     </span>
@@ -769,17 +768,20 @@ export default function Nosotros() {
                   </li>
                 ))}
               </ol>
-              <span className={styles.marcador} aria-hidden="true">
-                <span className={styles.bolita}>
-                  <img
-                    className={styles.isotipo}
-                    src="/images/isotype.svg"
-                    alt=""
-                    width="1587"
-                    height="907"
-                  />
+              <p className={styles.oculto}>
+                Después de Optimización, la siguiente etapa vuelve a Competencias.
+              </p>
+              <div className={styles.regreso} aria-hidden="true">
+                <span className={styles.regresoTramo} aria-hidden="true">
+                  <svg className={styles.regresoPunta} viewBox="0 0 12 8">
+                    <path d="M1 7 6 2l5 5" />
+                  </svg>
                 </span>
-              </span>
+                <span className={styles.regresoCierre} aria-hidden="true" />
+                <span className={styles.regresoTexto} aria-hidden="true">
+                  Siguiente etapa
+                </span>
+              </div>
             </div>
 
             {/* Con `rotativo` el tablero no pinta su etiqueta de ejemplo: va
