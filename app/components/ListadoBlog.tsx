@@ -113,8 +113,6 @@ export default function ListadoBlog({
         />
       </Suspense>
 
-      {/* TODO: cuando existan las páginas de categoría, estos botones pasan a
-          <Link href={`/category/${c.slug}/`}> y el filtrado deja de ser local. */}
       <div className={styles.filtro} role="group" aria-label="Filtrar por categoría">
         <button
           type="button"

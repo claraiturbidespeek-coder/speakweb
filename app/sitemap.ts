@@ -8,8 +8,7 @@ import { obtenerPosts } from "@/lib/posts";
 
    - /clientes/, oculta por decisión y ya con robots noindex.
    - /gracias/, que dispara la conversión y por su naturaleza no se indexa.
-   - Las cinco de /category/, hoy esqueletos. Entran cuando el listado por
-     categoría esté construido.
+   - /category/<tema>/, que redirige a /blog/?categoria=<tema> (next.config.ts).
    - Las cinco rutas heredadas que ahora redirigen —/landing/ingles-para-empresas/,
      las dos de Google Ads, /mcer/ y /convenios/—: una redirección no es una
      página y no se declara en un sitemap.

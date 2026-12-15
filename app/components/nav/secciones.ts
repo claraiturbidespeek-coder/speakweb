@@ -1,3 +1,5 @@
+import { ORDEN_CATEGORIAS, type SlugCategoria } from "@/lib/categorias";
+
 /* Los enlaces del menú del header, compartidos por la navegación en línea y
    por el panel a pantalla completa. */
 
@@ -51,7 +53,7 @@ export const ENLACE_CLIENTES = { nombre: "Clientes", ruta: "/#proyectos" };
    pinta PanelRecursos.tsx, y en el panel de celular es un submenú más
    (MenuCompleto.tsx).
 
-   Tres columnas: la tarjeta de la guía completa; «Por tema», un enlace por
+   Tres columnas: la tarjeta de la guía completa; «Para profundizar», un enlace por
    categoría del blog que abre /blog/ con el filtro ya puesto (`?categoria=`,
    que ListadoBlog lee de la URL), y la tarjeta del diagnóstico. Solo la
    columna de temas lleva título; las dos tarjetas no. El texto de cada tema
@@ -78,13 +80,20 @@ export const DIAGNOSTICO_RECURSOS = {
   ruta: "/diagnostico/",
 };
 
-export const TEMAS_RECURSOS = [
-  { nombre: "ROI y resultados", ruta: "/blog/?categoria=resultados-y-roi", icono: "tendencia" },
-  { nombre: "Diagnóstico y nivel por área", ruta: "/blog/?categoria=diagnostico-de-necesidades", icono: "diana" },
-  { nombre: "Elegir proveedor y costos", ruta: "/blog/?categoria=seleccion-de-proveedor", icono: "balanza" },
-  { nombre: "Implementación", ruta: "/blog/?categoria=implementacion-del-programa", icono: "bandera" },
-  { nombre: "Nearshoring", ruta: "/blog/?categoria=nearshoring-y-expansion", icono: "globo" },
-];
+/* El texto y el icono de cada tema. El orden no va aquí: sale de
+   ORDEN_CATEGORIAS (lib/categorias.ts), el mismo de los filtros de /blog/. */
+const TEMAS_POR_CATEGORIA: Record<SlugCategoria, { nombre: string; icono: string }> = {
+  "diagnostico-de-necesidades": { nombre: "Diagnóstico y nivel por área", icono: "diana" },
+  "seleccion-de-proveedor": { nombre: "Elegir proveedor y costos", icono: "balanza" },
+  "implementacion-del-programa": { nombre: "Implementación", icono: "bandera" },
+  "resultados-y-roi": { nombre: "ROI y resultados", icono: "tendencia" },
+  "nearshoring-y-expansion": { nombre: "Nearshoring", icono: "globo" },
+};
+
+export const TEMAS_RECURSOS = ORDEN_CATEGORIAS.map((slug) => ({
+  ...TEMAS_POR_CATEGORIA[slug],
+  ruta: `/blog/?categoria=${slug}`,
+}));
 
 export const ENLACE_TODOS_ARTICULOS = { nombre: "Todos los artículos", ruta: "/blog/" };
 

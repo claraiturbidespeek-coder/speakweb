@@ -168,7 +168,7 @@ export default async function Nota(props: PageProps<"/[slug]">) {
                 </svg>
                 <Link
                   className={styles.metaEnlace}
-                  href={`/category/${post.categorySlug}/`}
+                  href={`/blog/?categoria=${post.categorySlug}`}
                 >
                   {post.category}
                 </Link>

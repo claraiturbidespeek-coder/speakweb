@@ -233,6 +233,22 @@ const nextConfig: NextConfig = {
         destination: "/blog/",
         statusCode: 301,
       },
+      /* Los listados por categoría no existen como páginas: cada tema es el
+         índice del blog con su filtro puesto (`?categoria=`, que ListadoBlog
+         lee de la URL), el mismo destino que el mega menú de Recursos. Una
+         categoría que no sea una de las cinco va al índice sin filtro. La
+         query de la visita (utm, gclid) se suma a la del destino. */
+      {
+        source:
+          "/category/:tema(diagnostico-de-necesidades|seleccion-de-proveedor|implementacion-del-programa|resultados-y-roi|nearshoring-y-expansion)",
+        destination: "/blog/?categoria=:tema",
+        statusCode: 301,
+      },
+      {
+        source: "/category/:resto*",
+        destination: "/blog/",
+        statusCode: 301,
+      },
       {
         source: "/clases-de-idiomas-para-empresas",
         destination: "/",

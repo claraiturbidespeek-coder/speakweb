@@ -11,6 +11,7 @@ import type { Root, Element } from "hast";
 import { dimensionesDe } from "./dimensiones";
 import { imagenResponsiva } from "./imagenes";
 import { diagramasDeNotas } from "./diagramas";
+import { ORDEN_CATEGORIAS } from "./categorias";
 
 const DIR_CONTENIDO = path.join(process.cwd(), "content/blog");
 const DIR_APP = path.join(process.cwd(), "app");
@@ -37,15 +38,6 @@ export type Post = {
 };
 
 export type Categoria = { nombre: string; slug: string; total: number };
-
-// Orden de presentación del filtro: el recorrido del lector, no alfabético.
-const ORDEN_CATEGORIAS = [
-  "diagnostico-de-necesidades",
-  "seleccion-de-proveedor",
-  "implementacion-del-programa",
-  "resultados-y-roi",
-  "nearshoring-y-expansion",
-];
 
 export type PostRenderizado = Post & {
   html: string;
@@ -357,7 +349,9 @@ export function obtenerCategorias(): Categoria[] {
       });
   }
   const posicion = (slug: string) => {
-    const i = ORDEN_CATEGORIAS.indexOf(slug);
+    // Orden de presentación del filtro: el de lib/categorias.ts, compartido
+    // con el mega menú de Recursos.
+    const i = (ORDEN_CATEGORIAS as readonly string[]).indexOf(slug);
     return i === -1 ? ORDEN_CATEGORIAS.length : i;
   };
   return [...porSlug.values()].sort(

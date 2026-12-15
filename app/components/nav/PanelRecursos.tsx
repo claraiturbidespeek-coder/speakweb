@@ -50,7 +50,7 @@ export default function PanelRecursos({ alElegir }: { alElegir?: () => void }) {
         </div>
 
         <div className={styles.recursosColumna}>
-          <p className={styles.recursosTitulo}>Por tema</p>
+          <p className={styles.recursosTitulo}>Para profundizar</p>
           <ul className={styles.recursosLista}>
             {TEMAS_RECURSOS.map((t) => (
               <li key={t.ruta}>

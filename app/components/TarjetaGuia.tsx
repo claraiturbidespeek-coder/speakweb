@@ -10,7 +10,7 @@ export const GUIA = {
   slug: "capacitacion-de-idiomas-para-empresas",
   antetitulo: "Guía completa",
   titulo: "Capacitación de idiomas para empresas",
-  texto: "ROI · nivel por área · proveedor y costos · implementación",
+  texto: "Nivel por área · proveedor y costos · implementación · ROI · nearshoring",
   accion: "Leer la guía",
   ruta: "/capacitacion-de-idiomas-para-empresas/",
 };
