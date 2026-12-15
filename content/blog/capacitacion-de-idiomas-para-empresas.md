@@ -1,15 +1,13 @@
 ---
-title: "8 claves para poner en marcha su capacitación de idiomas para empresas"
+title: "La guía completa para poner en marcha su capacitación de idiomas para empresas"
 slug: "capacitacion-de-idiomas-para-empresas"
 date: "2026-11-30T13:35:59"
 author: "Andrea Ríos"
-category: "Implementación del programa"
-categorySlug: "implementacion-del-programa"
 tags: []
 excerpt: "Ocho claves para poner en marcha la capacitación de idiomas en una empresa, y qué dicen los estudios disponibles sobre cada una."
 featuredImage: "/images/blog/portada-capacitacion-de-idiomas-para-empresas.webp"
 featuredImageAlt: "Ilustración isométrica de un cohete, libros, un calendario, una lista de tareas y un globo de diálogo."
-seoTitle: "Capacitación de idiomas para empresas: 8 claves | %%sitename%%"
+seoTitle: "La guía completa para poner en marcha su capacitación de idiomas para empresas | %%sitename%%"
 seoDescription: "Ocho claves para poner en marcha la capacitación de idiomas en su empresa y qué dicen los estudios sobre ellas. Hable con un asesor sobre su equipo."
 focusKeyword: "Capacitación de idiomas para empresas"
 readingTime: 6

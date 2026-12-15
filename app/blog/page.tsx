@@ -32,13 +32,11 @@ export const metadata: Metadata = {
 
 export default function Blog() {
   /* La guía abre la rejilla como tarjeta fija (TarjetaGuia) y se ve con
-     cualquier filtro, así que sale de la lista de notas y de los totales del
-     filtro: los números cuentan solo las notas. */
+     cualquier filtro, así que sale de la lista de notas. No tiene tema, así
+     que tampoco cuenta en los totales del filtro: los números cuentan solo
+     las notas. */
   const posts = obtenerPosts().filter((p) => p.slug !== GUIA.slug);
-  const guia = obtenerPosts().find((p) => p.slug === GUIA.slug);
-  const categorias = obtenerCategorias()
-    .map((c) => (c.slug === guia?.categorySlug ? { ...c, total: c.total - 1 } : c))
-    .filter((c) => c.total > 0);
+  const categorias = obtenerCategorias().filter((c) => c.total > 0);
 
   return (
     <main>

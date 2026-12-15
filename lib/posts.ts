@@ -24,8 +24,9 @@ export type Post = {
   date: string;
   author: string;
   excerpt?: string;
-  category: string;
-  categorySlug: string;
+  /* Sin tema: la guía completa (TarjetaGuia.tsx) no pertenece a ninguno. */
+  category?: string;
+  categorySlug?: string;
   featuredImage?: string;
   featuredImageAlt?: string;
   seoTitle?: string;
@@ -339,11 +340,13 @@ export async function renderizarPost(slug: string): Promise<PostRenderizado | nu
 export function obtenerCategorias(): Categoria[] {
   const porSlug = new Map<string, Categoria>();
   for (const post of obtenerPosts()) {
+    // Una nota sin tema (la guía) no suma a ningún filtro.
+    if (!post.categorySlug) continue;
     const actual = porSlug.get(post.categorySlug);
     if (actual) actual.total += 1;
     else
       porSlug.set(post.categorySlug, {
-        nombre: nombreDeCategoria(post.categorySlug) ?? post.category,
+        nombre: nombreDeCategoria(post.categorySlug) ?? post.category ?? post.categorySlug,
         slug: post.categorySlug,
         total: 1,
       });
@@ -361,9 +364,9 @@ export function obtenerCategorias(): Categoria[] {
 
 // Tres de la misma categoría, sin el actual. Si no llegan a tres,
 // se completa con los más recientes de cualquier categoría.
-export function obtenerRelacionados(slug: string, categorySlug: string): Post[] {
+export function obtenerRelacionados(slug: string, categorySlug?: string): Post[] {
   const todos = obtenerPosts().filter((p) => p.slug !== slug);
-  const mismos = todos.filter((p) => p.categorySlug === categorySlug);
+  const mismos = categorySlug ? todos.filter((p) => p.categorySlug === categorySlug) : [];
   if (mismos.length >= 3) return mismos.slice(0, 3);
   const yaElegidos = new Set(mismos.map((p) => p.slug));
   const relleno = todos.filter((p) => !yaElegidos.has(p.slug));

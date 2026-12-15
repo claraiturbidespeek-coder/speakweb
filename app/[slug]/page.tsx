@@ -55,7 +55,10 @@ function datosEstructurados(post: PostRenderizado) {
         dateModified: post.date,
         author: { "@type": "Person", name: post.author },
         publisher: { "@id": `${SITIO}/#organizacion` },
-        articleSection: nombreDeCategoria(post.categorySlug) ?? post.category,
+        // Sin tema (la guía), sin articleSection.
+        ...(post.categorySlug
+          ? { articleSection: nombreDeCategoria(post.categorySlug) ?? post.category }
+          : {}),
         inLanguage: "es-MX",
         ...(imagen ? { image: imagen } : {}),
       },
@@ -137,10 +140,14 @@ export default async function Nota(props: PageProps<"/[slug]">) {
   /* El color de la barra es el de la tarjeta de esta nota. La posición solo
      cuenta si la categoría no tiene color propio, y entonces es la misma que
      en el índice del blog, que pinta las notas en el orden de obtenerPosts(). */
-  const color = colorDeTarjeta(
-    post.categorySlug,
-    obtenerPosts().findIndex((p) => p.slug === post.slug),
-  );
+  /* La guía no tiene tema: conserva el navy que tenía como nota de
+     Implementación, en vez de tomar el que le tocaría por su posición. */
+  const color = conGuia
+    ? colorDeTarjeta(
+        post.categorySlug,
+        obtenerPosts().findIndex((p) => p.slug === post.slug),
+      )
+    : "navy";
 
   return (
     <main>
@@ -154,6 +161,8 @@ export default async function Nota(props: PageProps<"/[slug]">) {
         <header className={`sp-seccion ${styles.cabecera} ${styles[color]}`}>
           <div className={`sp-inner ${styles.cabeceraInner}`}>
             <p className={styles.meta}>
+              {/* La etiqueta del tema. La guía no tiene tema: no la lleva. */}
+              {post.categorySlug ? (
               <span className={styles.metaItem}>
                 <svg
                   className={styles.icono}
@@ -171,9 +180,10 @@ export default async function Nota(props: PageProps<"/[slug]">) {
                   className={styles.metaEnlace}
                   href={`/blog/?categoria=${post.categorySlug}`}
                 >
-                  {nombreDeCategoria(post.categorySlug) ?? post.category}
+                  {nombreDeCategoria(post.categorySlug) ?? post.category ?? post.categorySlug}
                 </Link>
               </span>
+              ) : null}
               <span className={styles.metaItem}>
                 <svg
                   className={styles.icono}

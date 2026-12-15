@@ -83,10 +83,10 @@
 /* ---------- Carga progresiva ----------
    Solo aplica al estado "Todos". Con un filtro activo se muestran todas las
    coincidencias: ninguna categoría pasa de 7 notas, más la guía fija delante.
-   Hoy son 21 notas: Diagnóstico de necesidades 3, Selección de proveedor 4,
-   Implementación del programa 7, Resultados y ROI 3 y Nearshoring y
-   expansión 4. La guía (capacitacion-de-idiomas-para-empresas, de
-   Implementación) no cuenta: va aparte como tarjeta fija. */
+   Hoy son 21 notas: Nivel por área 3, Proveedor y costos 5, Implementación 7,
+   Retorno de inversión 2 y Trabajar con otros países 4. La guía
+   (capacitacion-de-idiomas-para-empresas) no tiene tema ni cuenta: va aparte
+   como tarjeta fija. */
 
 .rejilla[data-filtro="todos"][data-visibles="12"] > *:nth-child(n + 13),
 .rejilla[data-filtro="todos"][data-visibles="24"] > *:nth-child(n + 25) {
