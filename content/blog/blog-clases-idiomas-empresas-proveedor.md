@@ -66,6 +66,8 @@ Debe poder mostrar, con evidencia que usted pueda revisar, cinco característica
 -   **Flexibilidad operativa:** horarios y modalidades que se ajustan a turnos y viajes.
 -   **Cotización clara:** cada concepto aparece por escrito antes de firmar.
 
+Además, conviene que un ejecutivo de cuenta asignado, y no una mesa de ayuda, lleve las altas y bajas, las fechas de examen y el reporte mensual de horas.
+
 El seguimiento también tiene un respaldo en el sistema oficial de registro de la capacitación.
 
 > **Dato clave:** El Sistema de Registro de la Capacitación Empresarial (SIRCE) permite a las empresas registrar **listas de constancias de competencias o de habilidades laborales** que acreditan la capacitación otorgada conforme al último plan y programa de capacitación de la empresa
