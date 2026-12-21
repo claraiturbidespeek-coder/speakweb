@@ -2,7 +2,7 @@
 title: "Capacitación de idiomas para empresas: la guía completa para ponerla en marcha"
 slug: "capacitacion-de-idiomas-para-empresas"
 date: "2026-11-30T13:35:59"
-updated: "2026-12-15T09:00:00"
+updated: "2026-12-21T12:00:00"
 author: "Andrea Ríos"
 tags: []
 excerpt: "Qué nivel necesita cada equipo, cómo elegir proveedor y comparar cotizaciones, cómo evitar que el programa se abandone, cómo justificarlo ante la Dirección y cómo trabajar con otros países."
@@ -25,7 +25,7 @@ La escribimos desde la experiencia de S-Peak, que desde 2006 imparte capacitaci�
 
 ## Nivel por área: ¿qué nivel necesita cada equipo?
 
-No todas las áreas necesitan el mismo nivel. Cada equipo debe alcanzar el que le permite cumplir en el idioma las tareas diarias de su puesto: las áreas técnicas suelen operar con un nivel intermedio centrado en lectura y escritura, Ventas necesita un nivel avanzado con énfasis oral y Dirección, el más alto. El punto de partida es un diagnóstico de cada persona.
+No todas las áreas necesitan el mismo nivel. Cada equipo debe alcanzar el que le permite cumplir en el idioma las tareas diarias de su puesto: las áreas técnicas suelen operar con un nivel intermedio centrado en lectura y escritura, Ventas necesita un nivel avanzado con énfasis oral y Dirección, el más alto. El punto de partida es un diagnóstico de cada persona. Para ver el detalle por puesto, siga con [qué nivel de inglés necesita cada área de la empresa](https://s-peak.com/blog-nivel-ingles-empresas-areas/).
 
 Los niveles se describen con el Marco Común Europeo de Referencia para las Lenguas (MCER), que va de A1 a C2:
 
@@ -71,7 +71,7 @@ Antes de firmar, pida por escrito:
 - **Contenido por puesto:** si el temario se diseña para su equipo o es el mismo curso para todos.
 - **Constancia de capacitación (DC-3):** si el proveedor tiene registro ante la STPS para emitirla.
 
-La diferencia de fondo está entre un proveedor de contenido, que entrega clases o licencias, y un aliado que diseña el programa por puesto y da seguimiento a quien se rezaga. Las tarifas y condiciones de S-Peak están en las [preguntas frecuentes de inglés para empresas](https://s-peak.com/idioma/ingles-para-empresas/#faq).
+La diferencia de fondo está entre un proveedor de contenido, que entrega clases o licencias, y un aliado que diseña el programa por puesto y da seguimiento a quien se rezaga. Para revisar propuestas punto por punto, vea [cómo evaluar a un proveedor de capacitación de idiomas](https://s-peak.com/evaluar-proveedor-cursos-idiomas-empresas/). Las tarifas y condiciones de S-Peak están en las [preguntas frecuentes de inglés para empresas](https://s-peak.com/idioma/ingles-para-empresas/#faq).
 
 ```profundizar
 evaluar-proveedor-cursos-idiomas-empresas
@@ -82,7 +82,7 @@ blog-clases-idiomas-empresas-proveedor
 
 ## Implementación: ¿cómo hago que el programa funcione y no se abandone?
 
-Un programa sobrevive a las agendas llenas cuando tiene sesiones cortas y frecuentes, un contenido ligado a las tareas reales de cada puesto y un seguimiento que mide lo que cada persona puede hacer en el idioma, no solo si asistió. Se pone en marcha en cinco pasos:
+Un programa sobrevive a las agendas llenas cuando tiene sesiones cortas y frecuentes, un contenido ligado a las tareas reales de cada puesto y un seguimiento que mide lo que cada persona puede hacer en el idioma, no solo si asistió. Se pone en marcha en cinco pasos, que [cómo implementar la capacitación en inglés en una empresa](https://s-peak.com/como-implementar-capacitacion-en-ingles-empresas/) desarrolla uno por uno:
 
 1. Auditar qué necesita cada puesto en el idioma.
 2. Evaluar el nivel real de cada persona en situaciones de trabajo.
@@ -94,11 +94,7 @@ Un programa sobrevive a las agendas llenas cuando tiene sesiones cortas y frecue
 
 **Contenido a la medida de cada puesto.** La capacitación puede apoyarse en tecnología para adaptarse al ritmo y al puesto de cada colaborador. Esa adaptación se desarrolla en [capacitación de idiomas personalizada](https://s-peak.com/capacitacion-idiomas-personalizada/).
 
-**La cultura, dentro del programa.** Dominar un idioma implica entender su cultura. Un informe de The Economist Intelligence Unit, patrocinado por EF Education First, proveedor de formación en idiomas, preguntó a 572 ejecutivos de empresas con presencia o planes internacionales por el efecto de las barreras de idioma y cultura.
-
-> **Dato clave:** Alrededor de la **mitad** de los 572 ejecutivos encuestados admitió que una comunicación ineficaz o una colaboración insuficiente había obstaculizado transacciones internacionales importantes ([The Economist Intelligence Unit, 2012](https://www.ibs-b.hu/documents/278/Economist_Intelligence_Unit_-_Competing_across_borders_2012.pdf)).
-
-Las empresas de los encuestados tenían sede en varias regiones (51 % en Norteamérica y 8 % en América Latina). En la misma encuesta, 47 % de los ejecutivos dijo que su empresa no ofrece suficiente capacitación en idiomas y comunicación.
+**La cultura, dentro del programa.** Dominar un idioma implica entender su cultura.
 
 ### ¿Por qué se abandonan los programas de idiomas?
 
@@ -122,7 +118,7 @@ como-aprende-ingles-un-ejecutivo-ocupado-metodologia-tiempos-y-expectativas-real
 
 ## Retorno de inversión: ¿cómo justifico la inversión ante la Dirección?
 
-Con evidencia en los frentes que le importan a la Dirección: retención de talento, contratos y productividad. El retorno se calcula comparando los beneficios netos del programa con sus costos: ROI (%) = (beneficios netos del programa ÷ costos del programa) × 100. Para que el cálculo se sostenga, los indicadores se definen antes de empezar y se miden desde el primer mes.
+Con evidencia en los frentes que le importan a la Dirección: retención de talento, contratos y productividad. El retorno se calcula comparando los beneficios netos del programa con sus costos: ROI (%) = (beneficios netos del programa ÷ costos del programa) × 100. Para que el cálculo se sostenga, los indicadores se definen antes de empezar y se miden desde el primer mes. El cálculo paso a paso está en [cómo medir el ROI de la capacitación de idiomas](https://s-peak.com/roi-capacitacion-idiomas/).
 
 **Qué medir.** La asistencia muestra constancia, pero no avance. Los indicadores que sostienen el cálculo son:
 
@@ -154,7 +150,9 @@ blog-errores-cursos-idiomas-empresas
 
 Necesita el idioma de cada relación, no solo inglés, y la preparación cultural para usarlo. El inglés es el estándar para exportar, pero el estudio ELAN encontró que el ruso se usa ampliamente en Europa del Este, el francés en áreas de África y el español en América Latina ([CILT para la Comisión Europea, ELAN, 2006](https://ec.europa.eu/assets/eac/languages/policy/strategic-framework/documents/elan_en.pdf)). Por eso la [elección de idiomas para empresas](https://s-peak.com/idioma/) debe seguir a los mercados, la casa matriz y los socios de cada organización.
 
-En México, con el nearshoring, eso significa preparar a los equipos que coordinan con la casa matriz, los clientes y los auditores en el idioma en que esa relación realmente ocurre. Ahí el inglés conversacional no basta: la operación exige el vocabulario técnico del sector, distinguir un «sí» de cortesía de un compromiso y sostener llamadas y reuniones en tiempo real.
+En México, con [el nearshoring y la exigencia de inglés empresarial](https://s-peak.com/nearshoring-mexico-ingles-empresas/), eso significa preparar a los equipos que coordinan con la casa matriz, los clientes y los auditores en el idioma en que esa relación realmente ocurre. Ahí el inglés conversacional no basta: la operación exige el vocabulario técnico del sector, distinguir un «sí» de cortesía de un compromiso y sostener llamadas y reuniones en tiempo real.
+
+Para seguir leyendo: [5 errores de comunicación en el primer año de nearshoring](https://s-peak.com/errores-comunicacion-nearshoring-en-mexico/) muestra dónde se rompe la coordinación con la casa matriz; [qué idiomas sumar además del inglés](https://s-peak.com/aprender-idiomas-nearshoring-mexico/) ayuda a decidir qué más enseñar al equipo; y [las 4 claves de una estrategia de expansión global con idiomas](https://s-peak.com/expansion-global-empresas-claves/) sirve a quien abre mercados.
 
 ```profundizar
 nearshoring-mexico-ingles-empresas
