@@ -41,7 +41,7 @@ No conviene porque cada área usa el inglés para tareas distintas, y pagar un n
 
 > **Dato clave:** en el EF English Proficiency Index 2026, México ocupa el puesto 96 de 117 países y regiones, con 431 puntos y un nivel de dominio "muy bajo", el último entre los 20 países latinoamericanos del ranking. El índice se basa en los resultados de 2.3 millones de adultos que rindieron el EF SET en 2025 ([EF EPI 2026](https://www.ef.com/assetscdn/cefcom-epi-site/reports/2026/ef-epi-2026-english.pdf)).
 
-Con un punto de partida así, conviene priorizar primero las áreas donde el inglés define resultados: las que generan ingresos o sostienen la continuidad de la operación. El resto del programa se dimensiona después, con bandas de nivel más ajustadas a lo que cada puesto hace en inglés.
+Con un punto de partida así, conviene priorizar primero las áreas donde el inglés define resultados: las que generan ingresos o sostienen la continuidad de la operación. El resto del programa se dimensiona después, con bandas de nivel más ajustadas a lo que cada puesto hace en inglés. Para decidir qué idiomas conviene enseñar además del inglés, siga con [qué idiomas conviene enseñar en una empresa](https://s-peak.com/mejores-idiomas-para-empresas/).
 
 ## ¿Qué nivel de inglés necesita cada área?
 
@@ -109,7 +109,7 @@ Una prueba escrita de opción múltiple o un "inglés 80 %" en un currículum no
 
 ### Paso 3: Asignar bandas de nivel y priorizar el presupuesto
 
-Con las tareas y los resultados, defina una banda de nivel por departamento y destine el presupuesto primero a las áreas que generan ingresos o sostienen la continuidad de la operación. Si aún no tiene el nivel de cada persona, un [diagnóstico de nivel para equipos](https://s-peak.com/diagnostico/) lo entrega por colaborador y propone grupos por nivel. Si va a contratar un proveedor, revise antes [los errores más comunes al contratar cursos de idiomas para empresas](https://s-peak.com/blog-errores-cursos-idiomas-empresas/).
+Con las tareas y los resultados, defina una banda de nivel por departamento y destine el presupuesto primero a las áreas que generan ingresos o sostienen la continuidad de la operación. Si aún no tiene el nivel de cada persona, un [diagnóstico de nivel para equipos](https://s-peak.com/diagnostico/) lo entrega por colaborador y propone grupos por nivel. Si el presupuesto solo alcanza para un grupo, dentro del área que priorizó reduzca el alcance en lugar de mezclar niveles muy distintos: empiece con el grupo de nivel más bajo, complételo con personas de ese nivel y sume a los más avanzados cuando ese grupo los alcance. Si va a contratar un proveedor, revise antes [los errores más comunes al contratar cursos de idiomas para empresas](https://s-peak.com/blog-errores-cursos-idiomas-empresas/).
 
 ## Preguntas frecuentes sobre el nivel de inglés por área
 
