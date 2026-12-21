@@ -9,7 +9,7 @@ tags: []
 excerpt: "En qué frentes puede una empresa esperar retorno de la capacitación en idiomas y cómo calcularlo con la fórmula estándar, con fuentes verificables."
 featuredImage: "/images/blog/portada-roi-capacitacion-idiomas.webp"
 featuredImageAlt: "Ilustración isométrica de gráficas de barras con flecha ascendente, monedas, una calculadora y una diana."
-seoTitle: "Cómo medir el ROI de la formación en idiomas en su empresa | %%sitename%%"
+seoTitle: "Cómo medir el ROI de la formación en idiomas | %%sitename%%"
 seoDescription: "Aprenda cómo medir el ROI de la formación en idiomas: beneficios, fórmula y qué datos reunir. Hable con un asesor sobre el programa de su equipo."
 focusKeyword: "cómo medir el ROI de la formación en idiomas"
 readingTime: 6
@@ -17,7 +17,13 @@ readingTime: 6
 
 Imagine que la Dirección le pide a su área de RH justificar el presupuesto del programa de idiomas antes de aprobarlo para el siguiente año, y la única evidencia disponible es la lista de asistencia. El ROI de capacitación de idiomas es la relación entre los beneficios que una empresa puede atribuir a un programa de idiomas y lo que invirtió en él. En esta nota le explicamos en qué frentes suelen aparecer esos beneficios (errores de comunicación, productividad, retención y mercados), qué dicen las fuentes disponibles y cómo medir el ROI de la formación en idiomas con la fórmula estándar. La preparamos desde la experiencia de S-Peak, que ofrece [programas de idiomas para empresas](https://s-peak.com/idioma/).
 
-Medir el ROI de la capacitación de idiomas permite a una empresa decidir con datos si el programa justifica lo que cuesta. Para un área de RH, esa medición ayuda a tratar la capacitación como una decisión financiera y a sustentarla ante la Dirección.
+Medir el ROI de la capacitación de idiomas permite a una empresa decidir con datos si el programa justifica lo que cuesta. Para un área de RH, esa medición ayuda a tratar la capacitación como una decisión financiera y a sustentarla ante la Dirección. Para ver el programa completo, siga con [la guía completa de capacitación de idiomas para empresas](https://s-peak.com/capacitacion-de-idiomas-para-empresas/).
+
+## Qué pasa si algo sale mal
+
+-   **Bajas:** Si alguien deja la empresa, se integra otra persona con un nivel similar al del grupo. Conviene tener una lista de candidatos para sumar a alguien rápido y abrir convocatorias varias veces al año.
+-   **Sesiones canceladas:** Basta con avisar con anticipación y la sesión se repone en otro horario de común acuerdo con el grupo.
+-   **Salida del contrato:** La empresa puede terminar el programa respetando el plazo acordado en su contrato.
 
 ## ¿Qué beneficios estratégicos aporta la capacitación en idiomas a una empresa?
 
@@ -38,12 +44,6 @@ Los errores de comunicación representan costos ocultos para las empresas. La ca
 
 -   **Reducción de errores:** Las empresas que invierten en capacitación lingüística pueden reducir los errores en comunicaciones, evitando malentendidos y retrasos.
 -   **Impacto medible:** Menos errores pueden traducirse en ahorros operativos y mayor eficiencia.
-
-¿Qué tan frecuente es que la comunicación entre idiomas y culturas afecte un negocio? Un informe de The Economist Intelligence Unit, patrocinado por EF Education First, proveedor de formación en idiomas, lo preguntó a ejecutivos de empresas con presencia o planes internacionales.
-
-> **Dato clave:** Alrededor de la **mitad** de los 572 ejecutivos encuestados admitió que una comunicación ineficaz o una colaboración insuficiente había obstaculizado transacciones internacionales importantes ([The Economist Intelligence Unit, 2012](https://www.ibs-b.hu/documents/278/Economist_Intelligence_Unit_-_Competing_across_borders_2012.pdf)).
-
-Las empresas de los encuestados tenían sede en varias regiones (51 % en Norteamérica y 8 % en América Latina). En la misma encuesta, 47 % de los ejecutivos dijo que su empresa no ofrece suficiente capacitación en idiomas y comunicación.
 
 ### Productividad en reuniones y negociaciones
 
@@ -79,6 +79,8 @@ Capacitar a los equipos en idiomas abre oportunidades en mercados globales:
 La cifra recoge los contratos perdidos que las propias empresas reconocieron.
 
 ## ¿Cómo se mide el ROI de la formación en idiomas?
+
+Antes de calcular el retorno conviene saber qué se mide, y para eso sirven los cuatro niveles de evaluación de [Kirkpatrick](https://kirkpatrickpartners.com/the-kirkpatrick-model/): reacción, aprendizaje, aplicación en el puesto y resultados. El reporte de accesos o minutos de una plataforma no llega ni al segundo: dice que la persona entró, no qué aprendió. El retorno se calcula con lo que pasa en el tercero y el cuarto.
 
 El ROI de capacitación de idiomas se calcula comparando los beneficios netos del programa con sus costos, en porcentaje: ROI (%) = (beneficios netos del programa ÷ costos del programa) × 100. Esa es la fórmula de la metodología de Jack J. Phillips, que [Training Industry](https://trainingindustry.com/wiki/measurement-and-analytics/phillips-roi-methodology/) describe junto con tres condiciones: aislar el efecto de la capacitación, convertir los resultados a términos monetarios y contabilizar todos los costos, incluidos desarrollo, impartición y el tiempo de los participantes.
 
