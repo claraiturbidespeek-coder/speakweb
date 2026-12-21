@@ -20,7 +20,7 @@ Imagine que Dirección le pide a su área de Recursos Humanos contratar clases d
 
 ## ¿En qué se diferencia un proveedor genérico de un aliado corporativo?
 
-Un proveedor genérico ofrece un programa estándar para un público amplio, mientras que un aliado corporativo diseña el programa a partir de las tareas de cada puesto y le da seguimiento. La diferencia se aprecia en cómo se diseña el contenido, cómo se reporta el avance y quién absorbe la gestión administrativa.
+Un proveedor genérico ofrece un programa estándar para un público amplio, mientras que un aliado corporativo diseña el programa a partir de las tareas de cada puesto y le da seguimiento. La diferencia se aprecia en cómo se diseña el contenido, cómo se reporta el avance y quién absorbe la gestión administrativa. Para ver el panorama completo del programa, siga con [la guía completa de capacitación de idiomas para empresas](https://s-peak.com/capacitacion-de-idiomas-para-empresas/).
 
 En términos generales, la comparación se resume así:
 

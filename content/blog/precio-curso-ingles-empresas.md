@@ -22,7 +22,7 @@ Imagine que la Dirección le pide a su área de RH un presupuesto de capacitaci�
 
 El costo total depende de cuántas horas de instrucción necesita el programa, y nuestra tarifa es a partir de $550 MXN por hora de sesión más IVA, por grupo de 1 a 10 colaboradores, no por persona. Para estimar un presupuesto, multiplique las horas del programa por la tarifa por hora y por el número de grupos, y sume lo que cada propuesta incluya aparte, como evaluaciones o reportes.
 
-La cifra final cambia con los factores de la siguiente sección, y por eso conviene comparar siempre qué incluye cada propuesta y no solo la tarifa.
+La cifra final cambia con los factores de la siguiente sección, y por eso conviene comparar siempre qué incluye cada propuesta y no solo la tarifa. Para ubicar el costo dentro del programa completo, siga con [la guía completa de capacitación de idiomas para empresas](https://s-peak.com/capacitacion-de-idiomas-para-empresas/).
 
 ## ¿Qué factores determinan el precio de un curso de inglés para empresas?
 

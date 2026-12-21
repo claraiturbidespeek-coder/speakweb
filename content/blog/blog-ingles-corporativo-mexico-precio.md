@@ -32,7 +32,7 @@ Piense en un área de RH que debe capacitar a un grupo de vendedores y a tres di
 | Clases por hora | Tarifa por hora de instrucción, para un grupo o por persona | Qué pasa con las clases canceladas, el material y los exámenes |
 | Programa a la medida | Cotización por proyecto, por hora de consultoría o por iguala mensual | Alcance, contenido por puesto y forma de medir resultados |
 
-Fíjese que en el programa a la medida cada propuesta se arma según el equipo. Por eso conviene compararlas con los puntos de la siguiente sección y no solo con una cifra.
+Fíjese que en el programa a la medida cada propuesta se arma según el equipo. Por eso conviene compararlas con los puntos de la siguiente sección y no solo con una cifra. Para ver cómo encaja el costo en el programa completo, siga con [la guía completa de capacitación de idiomas para empresas](https://s-peak.com/capacitacion-de-idiomas-para-empresas/).
 
 ¿Es el precio, entonces, lo que frena la capacitación? Los datos de INEGI sugieren que no necesariamente, aunque miden la capacitación en general y no el inglés en particular. La encuesta abarca 4,169,677 empresas, de las cuales 97.3 % son microempresas.
 
