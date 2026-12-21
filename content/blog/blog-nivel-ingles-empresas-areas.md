@@ -39,9 +39,7 @@ Una etiqueta como B2 describe el nivel general, pero no dice qué tan bien se de
 
 No conviene porque cada área usa el inglés para tareas distintas, y pagar un nivel que el puesto no usa encarece el programa sin mejorar el desempeño.
 
-> **Dato clave:** en el EF English Proficiency Index 2026, México ocupa el puesto 96 de 117 países y regiones, con 431 puntos y un nivel de dominio "muy bajo", el último entre los 20 países latinoamericanos del ranking. El índice se basa en los resultados de 2.3 millones de adultos que rindieron el EF SET en 2025 ([EF EPI 2026](https://www.ef.com/assetscdn/cefcom-epi-site/reports/2026/ef-epi-2026-english.pdf)).
-
-Con un punto de partida así, conviene priorizar primero las áreas donde el inglés define resultados: las que generan ingresos o sostienen la continuidad de la operación. El resto del programa se dimensiona después, con bandas de nivel más ajustadas a lo que cada puesto hace en inglés. Para decidir qué idiomas conviene enseñar además del inglés, siga con [qué idiomas conviene enseñar en una empresa](https://s-peak.com/mejores-idiomas-para-empresas/).
+Conviene priorizar primero las áreas donde el inglés define resultados: las que generan ingresos o sostienen la continuidad de la operación. El resto del programa se dimensiona después, con bandas de nivel más ajustadas a lo que cada puesto hace en inglés. Para decidir qué idiomas conviene enseñar además del inglés, siga con [qué idiomas conviene enseñar en una empresa](https://s-peak.com/mejores-idiomas-para-empresas/).
 
 ## ¿Qué nivel de inglés necesita cada área?
 
